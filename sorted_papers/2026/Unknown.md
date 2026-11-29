@@ -1,10 +1,174 @@
 # 未知会议 2026
 
-> **最后更新**： 2026-11-01 04:31:45
+> **最后更新**： 2026-11-29 05:38:28
 
 本页面包含 2026 年 未知会议 会议的论文列表。
 
-## 1. L3G-World: Real-Time Infinite World Generation with Latent 3D Gaussian Memory
+## 1. SprintGS: Eliminating Redundancy for Fast 3D Gaussian Splatting Training
+
+- **作者**: Ryosuke Watanabe, Tomoaki Konno
+- **发布时间**: 2026-11-25
+- **arXiv链接**: [arXiv:2611.33796v1](http://arxiv.org/abs/2611.33796v1)
+- **英文摘要**: 3D Gaussian Splatting (3DGS) renders photorealistic novel views in real time, but its per-scene training (optimization) remains slow. Recent fast training methods such as FastGS shorten training to a few minutes by reducing the number of Gaussians. Profiling FastGS, we find two costs that remain even in its compact model. First, rasterization is still the largest cost, and redundant work remains in it. Second, the loss computation does not shrink with the number of Gaussians, so its share of the training time grows as the model becomes compact. We present SprintGS, a training framework built on FastGS that keeps the model compact and reduces both costs. For rasterization, scheduled tile culling limits each Gaussian to the tiles where it matters, using a coarse footprint that is annealed to the exact one before training ends; convergence-aware pruning removes converged, nearly transparent Gaussians; and a shuffle-efficient backward pass reduces the data exchanged between GPU threads. For the loss, a fused loss computes the loss and its image gradient in the forward pass without a loss map, removing most of its cost. SprintGS trains 2.15x faster than FastGS at comparable quality, and 1.81x faster in its high-quality setting. It also accelerates other fast training methods and dynamic, sparse-view, and surface reconstruction.
+
+---
+
+## 2. VersionGS: Compact and Motion-Robust Dynamic Gaussian Splatting via Versioned Gaussians
+
+- **作者**: Shihang Wei, Yichi Zhang, Fengqing Zhu
+- **发布时间**: 2026-11-24
+- **arXiv链接**: [arXiv:2611.33374v1](http://arxiv.org/abs/2611.33374v1)
+- **说明**: 16 pages, 6 figures, 12 tables, including supplementary material
+- **英文摘要**: Recent dynamic Gaussian splatting methods encode temporal change, either as smooth functions of time or as constrained updates between frames. We observe that their reconstruction quality degrades significantly under fast motion. In challenging dance sequences, their PSNR drops by 1.1-4.0 dB on high-motion frames compared to low-motion frames. To overcome this limitation, we propose VersionGS, a method that directly encodes per-frame Gaussian states and uses motion estimation only to guide reconstruction. Within each group of frames, unchanged Gaussians keep their current versions in a shared dictionary, while modified Gaussians are appended as new versions. To maximize version reuse, we introduce selective sequential construction, which refines the Gaussians selected by optical flow, photograph differences or rendering errors and leaves the others unchanged. The dictionary is then pruned, fine-tuned with simulated quantization and encoded as images. Adjusting the pruning ratio trades off storage and quality without rebuilding the dictionary. On the fast dance sequences of DanceNet3D, VersionGS improves foreground PSNR by 2.7 dB over the best baseline, and its PSNR decreases by less than 0.3 dB on the highest-motion frames. On N3DV and Technicolor, it requires 6.0x and 5.7x less storage than TAD-GS, the strongest baseline overall, while achieving even higher PSNR. Finally, playback is fast and requires no motion model or neural network, only a 3DGS rasterizer.
+
+---
+
+## 3. AnyPrune: Optimization-Free Pruning for Any Feedforward 3D Gaussian Splatting Pipeline
+
+- **作者**: Nicola Leonetti, Federico Stella, Aoxiang Fan et al.
+- **发布时间**: 2026-11-24
+- **arXiv链接**: [arXiv:2611.32735v1](http://arxiv.org/abs/2611.32735v1)
+- **英文摘要**: Feedforward 3D Gaussian Splatting (3DGS) pipelines reconstruct a scene from images in a single forward pass, representing it as real-time-renderable 3D Gaussians. However, the resulting representations contain far more Gaussians than are needed to render the scene faithfully, especially when there are many input views. This drastically increases memory and storage requirements. Existing pruning methods either require costly re-optimization, which defeats the purpose of a single forward pass, or rely on simple strategies that do not exploit all the available information. We present AnyPrune, a transformer-based, optimization-free pruning module designed to work on top of any feedforward 3DGS pipeline. To remove unnecessary Gaussians, AnyPrune learns and exploits pipeline-specific redundancy patterns through a short single-GPU training on the frozen target feedforward pipeline. AnyPrune achieves better rendering quality than existing optimization-free pruning methods in most settings and generalizes to unseen datasets, as shown through extensive experiments across multiple feedforward pipelines, datasets, and input view counts. It prunes a 1.6M-Gaussian field in about $5\,\mathrm{s}$ on a consumer GPU, faster than every method that merges Gaussians or re-optimizes the field. It can also be combined with the pruning built into feedforward pipelines, pruning further at moderate ratios while preserving or improving rendering quality. Finally, it can even suggest a scene-specific p...
+
+---
+
+## 4. Completion-Aware Compression for Progressive 3D Gaussian Splatting
+
+- **作者**: Reagan Koo, Yeong-Gyu Kim, Eun-Seok Ryu
+- **发布时间**: 2026-11-24
+- **arXiv链接**: [arXiv:2611.32628v1](http://arxiv.org/abs/2611.32628v1)
+- **说明**: 23 pages, 6 main-paper figures and 4 supplementary figures
+- **英文摘要**: 3D Gaussian Splatting (3DGS) enables high-quality novel-view rendering, but its large scene representations are costly to transmit. Pruning and compression reduce file sizes, yet progressive delivery also requires usable reconstructions before the full scene arrives. Existing progressive representations provide partial scenes, but level-based updates are limited by predefined coding boundaries. This paper presents a progressive 3DGS codec that balances attribute fidelity with the image benefit of making Gaussians available earlier. Its single compact stream supports partial 3D reconstruction and adds newly decoded Gaussians as more bytes arrive. The stream supports fine-grained updates at arbitrary received-byte budgets, without separate encodings or later attribute refinement. At matched complete-file sizes and received bytes, completion-aware allocation improves 1/8 PSNR over attribute-only allocation by 0.48-1.43 dB. The proposed codec compresses original 3DGS representations by 62-88 times while retaining near-reference Full PSNR. Under the evaluated 50-Mbps delivery model, partial reconstruction becomes available in approximately 0.2 s.
+
+---
+
+## 5. GOLD-SLAM: Gaussian-splatting Omnidirectional LiDAR-Depth SLAM
+
+- **作者**: Weicong Zhang, Yuan Huang, Yu Zheng et al.
+- **发布时间**: 2026-11-24
+- **arXiv链接**: [arXiv:2611.32335v2](http://arxiv.org/abs/2611.32335v2)
+- **说明**: The project repository is available at https://github.com/InSAI-Lab/GOLD-SLAM
+- **英文摘要**: Panoramic cameras capture nearly the entire spherical field of view in a single frame. However, the mismatch between this panoramic coverage and the field of view of LiDAR poses a substantial challenge for panoramic Gaussian splatting SLAM that relies on LiDAR depth priors. We introduce GOLD-SLAM, a Gaussian-splatting Omnidirectional LiDAR-Depth SLAM system that combines high-quality rendering with accurate geometric reconstruction. It performs tracking and mapping in the spherical domain and uses tracked visual features in regions without LiDAR coverage to improve pose estimation. To address insufficient coverage of newly observed surfaces and floating artifacts during incremental mapping, we introduce Depth-Aware Map Extension and Pruning (DAEP). To enable broader evaluation, we collect a new dataset, WHOLE, using a UAV platform across Weak-geometry, High-dynamic, Omnidirectional, Low-light, and Easy scenarios. Extensive experiments on public benchmarks and WHOLE demonstrate competitive rendering quality and improved geometric accuracy relative to perspective systems. Compared with existing panoramic baselines, GOLD-SLAM improves mean PSNR by 5.56-9.10 dB and reduces mean Depth-L1 by 71.9-83.9%. To assess deployment feasibility on resource-constrained platforms such as UAVs, we evaluate an embedded configuration of GOLD-SLAM on a Jetson Orin NX (16 GB), demonstrating online operation at the cost of reconstruction quality.
+
+---
+
+## 6. SplatTok: Data-Driven Compression of 3D Gaussian Splats with Scene-Level Tokens
+
+- **作者**: Sai Karthikey Pentapati, Shashank Nelamangala Sridhara, Birendra Kathariya et al.
+- **发布时间**: 2026-11-24
+- **arXiv链接**: [arXiv:2611.32202v1](http://arxiv.org/abs/2611.32202v1)
+- **英文摘要**: 3D Gaussian splats enable real-time rendering but require substantial storage. Existing compression methods either encode the primitives of a given splat or optimize a compact representation independently for each scene. Yet a Gaussian splat is only one realization of a scene: different arrangements of primitives can produce nearly identical rendered views. We exploit this freedom on the decoding side with SplatTok, a learned scene-resynthesis codec. Trained across thousands of real-world scenes, a transformer encodes an existing splat into compact, spatially anchored latent tokens, and a shared decoder synthesizes a new set of standard Gaussian primitives without preserving correspondence to the input. The representation is learned through rendering supervision rather than primitive reconstruction. At compression time, a quantization-aware latent search refines only the scene code, keeping the networks frozen, and closes most of the encoder's remaining error. On standard benchmarks, using only renders of the input splat for the latent search, without the original training images, SplatTok matches the PSNR of the feed-forward codec FCGS with 4 to 6.5 times smaller files, compressing input splats about 75 to 110 times. With the training images, it exceeds the PSNR of the per-scene method HAC++ with 13 to 41% smaller files. A single model trained on DL3DV generalizes to unseen scenes with millions of Gaussians and supports multiple target rates without retraining.
+
+---
+
+## 7. LMnOP: Pruning 3D Gaussian Splatting via Leave-Many-Out Importance
+
+- **作者**: Sunjae Jeong, Jaeseung Kim, Hyoseok Hwang
+- **发布时间**: 2026-11-23
+- **arXiv链接**: [arXiv:2611.30102v1](http://arxiv.org/abs/2611.30102v1)
+- **说明**: 9 pages, 5 figures, 5 tables
+- **英文摘要**: 3D Gaussian Splatting renders photorealistic views in real time. However, a single scene often needs millions of Gaussians, so these models are costly to store and render. Pruning reduces this cost by keeping a subset of the Gaussians. A common score is the leave-one-out importance, which is the loss increase when a Gaussian alone is removed. At high pruning ratios, many Gaussians are removed together, so Gaussians that are redundant alone but essential together are lost. We present LMnOP (Leave-Many-Out Pruning), which estimates the importance of each Gaussian under the removal of the other Gaussians. This leave-many-out importance is the average loss increase when a Gaussian is removed while the others are also removed at random. We compute the exact mean and variance of each pixel's color under random removal in closed form, and approximate the importance from them without sampling removal patterns. We refine each Gaussian's probability of remaining with its importance and prune once at the end. Without fine-tuning, LMnOP achieves the best results in 16 of 18 metrics on three datasets at 90% and 99% removal. It improves SSIM and LPIPS over GaussianPOP in all 13 scenes.
+
+---
+
+## 8. VeilGS: Solving Darkness as a Veil of 2D Basis Maps over Retinex 3DGS
+
+- **作者**: Mohab Kishawy, Chengzhou Tang, Shahram Shirani, Jun Chen
+- **发布时间**: 2026-11-20
+- **arXiv链接**: [arXiv:2611.27719v1](http://arxiv.org/abs/2611.27719v1)
+- **说明**: Project page: https://errorlogic1211.github.io/VeilGS/
+- **英文摘要**: In a dark capture, the darkness is not uniform. How much light reaches a surface depends on where it lies relative to the few light sources, and the camera compresses what remains with a tone curve. Most low-light 3D reconstruction methods either apply one curve to every pixel of a view, so a dark object beside a lamp and a bright one in an unlit corner receive the same correction, or store the darkness in the 3D representation, where it can absorb scene detail. We present VeilGS, a 3D Gaussian Splatting method for low-light novel view synthesis that treats the degradation as a veil drawn over a clear scene. Each Gaussian carries an albedo and a shading latent instead of spherical harmonics, separating surface colour from illumination. Each view is darkened by a spatially varying gain followed by a global tone curve, and rendering without this veil gives the restored scene. A small network predicts a coarse basis for the gain from the observation, and its coefficients are solved for each view rather than learned. Training through this solve discourages the Gaussians from absorbing what the veil can explain. VeilGS needs no paired normal-light supervision and stores no per-view parameters. On Gaussian-DK, its restored renders score best on no-reference NIQE and CLIP-IQA and are rated highest in a blind user study with 55 participants. On LOM, it achieves results competitive with the state of the art.
+
+---
+
+## 9. QuantileGS: Quantile-Based Conformal Bounds on RGB Rendering Errors for Novel View Synthesis with 3D Gaussian Splatting
+
+- **作者**: Haiyang Xu, Ziye Zhang, Bin Pan, Xia Xu, Zhenwei Shi
+- **发布时间**: 2026-11-16
+- **arXiv链接**: [arXiv:2611.21253v1](http://arxiv.org/abs/2611.21253v1)
+- **英文摘要**: Uncertainty quantification for novel view synthesis with 3D Gaussian Splatting (3DGS) assesses rendering reliability at unseen viewpoints. This reliability depends on the discrepancy between rendered and true colors, which cannot be measured without ground-truth images. We therefore quantify uncertainty in this unknown discrepancy through upper bounds on per-pixel RGB mean absolute error. However, learned bounds may underestimate these errors and overstate rendering reliability, motivating calibration to a prescribed coverage level. In this paper, we propose QuantileGS, a post-hoc framework that combines learned rendering-error quantiles with scale-normalized conformal calibration to produce spatially adaptive error bounds. The framework comprises three phases. Phase 1, Rendering-Error Computation, measures RGB mean absolute error between observed images and predictions from a frozen 3DGS model. Phase 2, Ordered Gaussian Quantile Fields, learns two scalar attributes per Gaussian to predict lower and upper rendering-error quantiles. Phase 3, Scale-Normalized Conformal Calibration, calibrates the upper prediction on held-out images, using the quantile gap to scale the correction. Under the stated assumptions, the resulting bounds provide finite-sample marginal coverage. At a nominal coverage level of 90%, calibration raises mean empirical test coverage from 69.6% to 89.6% on LLFF and from 80.1% to 92.1% on Mip-NeRF 360. On LF, coverage remains conservative at 96.3% before and 9...
+
+---
+
+## 10. FastWild-GS: Minutes-Scale In-the-Wild Gaussian Splatting via Compact Per-Image Appearance Adaptation
+
+- **作者**: Donghun Ryu, Seokhyun Kim, Minhyeok Lee
+- **发布时间**: 2026-11-10
+- **arXiv链接**: [arXiv:2611.13808v1](http://arxiv.org/abs/2611.13808v1)
+- **说明**: 14 pages, 6 figures, 13 tables
+- **英文摘要**: Internet photos of a scene differ in exposure, illumination and transient objects such as passers-by, so one set of Gaussian colours cannot explain all photos (the in-the-wild setting). Recent in-the-wild Gaussian Splatting methods mostly report hours of per-scene optimization. We present FastWild-GS, which describes each photo by a 128-dimensional Photo Appearance Token and a per-channel transform, a scale and an offset applied to the rendered image (six parameters); a small MLP predicts the colour of each Gaussian from this token and a per-Gaussian feature, replacing the spherical-harmonics colour. The same transform is applied to the renders that score Gaussians for densification and pruning, so appearance differences between photos are not counted as reconstruction error. On PhotoTourism, FastWild-GS trains in 8.8 minutes per scene with the lowest LPIPS among the compared methods, 23x faster than AsymGS, the next best in LPIPS. On NeRF-OSR, it has the best average PSNR, SSIM and LPIPS among the compared methods in 9.7 minutes per scene.
+
+---
+
+## 11. SHIN: Scalable Hierarchy for INcremental 3D Gaussian Splatting
+
+- **作者**: Reagan Koo, Yeong-Gyu Kim, Eun-Seok Ryu
+- **发布时间**: 2026-11-07
+- **arXiv链接**: [arXiv:2611.10652v1](http://arxiv.org/abs/2611.10652v1)
+- **说明**: 8 pages of main text (13 pages including references and supplementary material), 7 figures
+- **英文摘要**: 3D Gaussian Splatting (3DGS) provides high-quality real-time novel-view synthesis, but deployment budgets vary across devices and network conditions. Most compact methods target one operating point, so another budget requires a separate representation. SHIN is a scalable 3DGS hierarchy with a reusable Base and additive enhancement layers, so each higher-quality operating point extends rather than replaces the decoded representation. Constructing this hierarchy requires deciding which Gaussians each stage adds and how much spherical-harmonic (SH) appearance each retains, because these choices remain fixed in later prefixes. SHIN derives one shared Gaussian order from multi-scale position-scale sensitivity and divides each stage budget between adding Gaussians and retaining SH bands using calibrated gradient-based scores per byte. Lightweight opacity updates adjust compositing while transmitted geometry and SH coefficients remain unchanged. Across three benchmarks, SHIN progressively improves one cumulative representation and achieves the best PSNR-size efficiency in every overlapping comparison with the multi-rate and progressive baselines.
+
+---
+
+## 12. BudgetSplat: Budget-Controllable Generalizable Gaussian Splatting
+
+- **作者**: Yuxi Hu, Jun Zhang, Wei Mao, Yuchen Rao, Friedrich Fraundorfer
+- **发布时间**: 2026-11-04
+- **arXiv链接**: [arXiv:2611.06593v1](http://arxiv.org/abs/2611.06593v1)
+- **英文摘要**: Feed-forward 3D Gaussian Splatting enables efficient generalizable novel view synthesis, but existing pixel-aligned methods often generate highly redundant Gaussian primitives, causing the final representation size and rendering cost to grow rapidly with image resolution and the number of input views. We propose BudgetSplat, a budget-controllable feed-forward framework that adapts the final Gaussian representation to a user-specified preservation ratio. Rather than treating compaction as simple importance ranking, we formulate it as a joint problem of importance estimation, spatial coverage, and cross-view redundancy. A single trained model supports varying numbers of context views and multiple test-time budgets without per-budget retraining or per-scene compression. To realize this formulation, Intra-Cross Mask Supervision provides structure-, coverage-, and redundancy-aware guidance for learning Gaussian importance, while budget-conditioned feature modulation adapts Gaussian opacity and attributes to the requested preservation ratio. Coverage-Aware Budget Selection further combines patch-wise pre-selection, view-wise opacity ranking, and 3D redundancy suppression to construct compact yet spatially distributed Gaussian representations. Experiments on indoor reconstruction and cross-dataset generalization demonstrate consistent quality--size trade-offs across different input view counts and preservation ratios, substantially reducing final representation storage and rendering...
+
+---
+
+## 13. GaussianRenderFormer: Transformer-based Rendering of 3D Gaussian Splats
+
+- **作者**: Shahaf Valencia Levy, Sagie Benaim
+- **发布时间**: 2026-11-03
+- **arXiv链接**: [arXiv:2611.05593v1](http://arxiv.org/abs/2611.05593v1)
+- **说明**: Under review at TMLR. 32 pages. Project page: https://svlwoof.github.io/gaussianrenderformer
+- **英文摘要**: Can a neural network learn to render 3D Gaussian splats on its own, with no rasterizer in the renderer? We present GaussianRenderFormer, a transformer that takes a set of Gaussians and a camera and outputs the image directly. Each Gaussian becomes one token in a view-independent encoder, and a view-dependent decoder turns small patches of camera rays into pixels by attending to those tokens. Trained on 26,820 Objaverse objects pruned to 20,000 Gaussians each, GaussianRenderFormer renders 300 unseen objects at 38.08 dB PSNR against the full, unpruned splats, while rasterizing the same pruned input reaches 44.02 dB. The gap is not one of generalization, and our diagnostics are consistent with a bottleneck in the view decoder: telling it the projected footprint of each Gaussian, which it could in principle infer, adds 1.4 dB. Under-training is not ruled out. Code, trained models and videos: https://svlwoof.github.io/gaussianrenderformer
+
+---
+
+## 14. GSCV++: Lightweight 3D Gaussian Splatting Sequence Compression via Standard Video Codecs
+
+- **作者**: Qi Yang, Yingzhan Xu, Kai Zhang, Li Zhang
+- **发布时间**: 2026-11-03
+- **arXiv链接**: [arXiv:2611.05359v2](http://arxiv.org/abs/2611.05359v2)
+- **英文摘要**: This paper presents GSCV++, a lightweight pipeline for 3D {G}aussian {S}platting (GS) sequences {C}ompression with standard {V}ideo codecs. To meet the requirements of low-complexity and hardware compatibility from the industry, GSCV++ jointly improves preprocessing, 3D-to-2D mapping, and practical video compression configuration of GS compression. First, for preprocessing, energy-adaptive inter-frame spherical harmonic (SH) alternative current (AC) dimensionality reduction (EA-SHDR) is proposed to produces a compact and stable temporal SH AC feature space. It can reduce the data volume of following mapping and practical compression, as well as less complexity while eliminating redundant information. Second, for 3D-to-2D mapping, prior-based Inter-MiniPLAS (P-MiniPLAS) is designed to generate smooth 2D feature maps through prior-based weighting factor inference and small scale remapping. Compared with vanilla Parallel Linear Assignment Sorting (PLAS) and Morton scan, P-MiniPLAS ensures the generated 2D maps are more suitable for the video codec while maintaining a low level of computational complexity. Third, for practical compression, content-aware generalized compression (CA-GC) is developed to use a non-uniform bit-depth split for coordinate map generation, and a coding unit size selection is introduced for efficient compression complexity control, which fully exploits the performance of video codecs without involving normative changes. Experiments demonstrate that GSCV++ ...
+
+---
+
+## 15. 3DGS-VBench+ and 3DGSV-Assessor: A Multi-Dimensional Subjective Benchmark and a Reference-Flexible Objective Model for 3D Gaussian Splatting Video Quality Assessment
+
+- **作者**: Yuke Xing, William Gordon, Jiarui Wang et al.
+- **发布时间**: 2026-11-03
+- **arXiv链接**: [arXiv:2611.04498v1](http://arxiv.org/abs/2611.04498v1)
+- **代码链接**: [GitHub](https://github.com/YukeXing/3DGSV-Assessor)
+- **英文摘要**: 3D Gaussian Splatting (3DGS) enables real-time novel view synthesis (NVS), but its heavy storage makes compression essential, and both training and compression introduce representation-specific distortions. Since generative compression in many methods treats geometric and color attributes via different parameters, it can induce dimension-specific distortions, motivating multi-dimensional assessment. Moreover, real-world captures generally lack an aligned ground-truth video for a synthesized, continuous camera trajectory, leaving only sparse captured views as references. To enable multi-dimensional quality assessment of 3DGS videos with scarce aligned references, we first present 3DGS-VBench+, a large-scale subjective video quality assessment (VQA) benchmark comprising 3{,}036 3DGS reconstructions, each paired with a rendered video, across 11 real-world and 22 synthetic scenes, generated by 6 representative compression algorithms at systematically designed levels and annotated with 9{,}108 MOSs covering overall, geometry, and color quality. Based on 3DGS-VBench+, we propose 3DGSV-Assessor, a reference-flexible, large multimodal framework that scores all three dimensions in one generation pass and fuses a ranking-based reference cue into the frozen regressor through a bounded gate, supporting both reduced-reference (RR) and no-reference (NR) assessment. Extensive experiments demonstrate state-of-the-art correlation with human perception on 3DGS-VBench+ and strong zero-shot gene...
+
+---
+
+## 16. AbacusGS: Gaussian Splatting without Per-Splat Sorting
+
+- **作者**: Jiacheng Ding, Yanliang Qi, Cong Guo, Peihua Mai
+- **发布时间**: 2026-11-01
+- **arXiv链接**: [arXiv:2611.01534v2](http://arxiv.org/abs/2611.01534v2)
+- **说明**: The authors request withdrawal of this preprint. The manuscript has been substantially revised for submission to a conference, and this early version no longer reflects the scope and content of the current work
+- **英文摘要**: 3D Gaussian Splatting sorts every splat by depth in every frame. Viewers that draw splats with the hardware rasterizer and sort them on the CPU, as most web and mobile viewers do, spend most of the frame time in this sort. We present AbacusGS, which stores the blending order of a 3DGS scene in the scene layout. AbacusGS groups the splats into octree boxes of at most 128 splats and stores each box in order along an axis chosen at write time. In each frame, AbacusGS sorts only the visible boxes, and one dot product per box decides whether the box is read forward or backward. A short order-aware fine-tuning converts an existing 3DGS model, and the over operator of 3DGS stays unchanged. On 13 standard scenes, AbacusGS loses 0.13 dB PSNR on average against an equally fine-tuned 3DGS model. In an OpenGL viewer that orders splats on the CPU, AbacusGS renders frames 4.5 times faster than per-splat sorting. We also present a compact format of 17 bytes per splat and a CUDA tile renderer that use the same order. The code will be released.
+
+---
+
+## 17. SHield: Watermarking 4D Gaussian Splatting via Spherical Harmonic Coefficient Perturbation
+
+- **作者**: Kunal Bhosikar, Prajas Wadekar, Venkata Sai Pranav Bachina et al.
+- **发布时间**: 2026-10-31
+- **arXiv链接**: [arXiv:2611.01162v1](http://arxiv.org/abs/2611.01162v1)
+- **说明**: 35 pages, 9 figures, 21 tables, 2 algorithms
+- **英文摘要**: 4D Gaussian Splatting (4DGS) models are computationally expensive to train but distributed as easily copied parameter files. Existing watermarks protect these assets by fine-tuning the scene against a neural decoder to extract bit strings from rendered video, a heavy process vulnerable to the temporal dynamics of dynamic scenes. However, if the threat model targets the redistributed file itself, verification can be vastly simplified. Because the canonical Spherical-Harmonic (SH) coefficients of 4DGS are time- and view-invariant, parameter-space perturbations can be recovered via deterministic arithmetic. We propose **SHield**, the first non-blind, decoder-free watermarking approach that natively embeds full-resolution RGB images into 4DGS files. SHield tiles a zero-mean payload across the SH coefficients of a key-selected Gaussian subset, applying a brief anchored optimization to preserve visual fidelity. To verify ownership, it geometrically re-associates the key using canonical Gaussian centres to survive file tampering and recovers the payload in closed form. Across 30 scenes (D-NeRF, HyperNeRF, DyNeRF), SHield guarantees near-perfect payload recovery (Pearson $r \geq 0.991$) on all 150 tested models with a mean rendering penalty of $\leq 0.13$~dB. Held-out evaluation yields perfect detection on 400 true trials and zero false positives across $1{,}600$ wrong-subset null trials. We also strictly bound the method's robustness: SHield survives INT8 quantization and $30\%$ opa...
+
+---
+
+## 18. L3G-World: Real-Time Infinite World Generation with Latent 3D Gaussian Memory
 
 - **作者**: Jinhyeok Choi, JoungBin Lee, Jongmin Lee et al.
 - **发布时间**: 2026-10-29
@@ -14,7 +178,7 @@
 
 ---
 
-## 2. ACD-GS: Asymmetric Curvature-aware Densification for 3D Gaussian Splatting
+## 19. ACD-GS: Asymmetric Curvature-aware Densification for 3D Gaussian Splatting
 
 - **作者**: Houqiang Zhong, Tianchi Zhu, Qiang Hu et al.
 - **发布时间**: 2026-10-29
@@ -23,7 +187,7 @@
 
 ---
 
-## 3. P^2-Gaussian: Prior-Driven and Projection-Guided Gaussian Splatting for Sparse-View Cone-Beam CT Reconstruction
+## 20. P^2-Gaussian: Prior-Driven and Projection-Guided Gaussian Splatting for Sparse-View Cone-Beam CT Reconstruction
 
 - **作者**: Jinqiu Xia, Jianhui Ma, Bin Ouyang et al.
 - **发布时间**: 2026-10-29
@@ -34,37 +198,7 @@
 
 ---
 
-## 4. L3G-World: Real-Time Infinite World Generation with Latent 3D Gaussian Memory
-
-- **作者**: Jinhyeok Choi, JoungBin Lee, Jongmin Lee et al.
-- **发布时间**: 2026-10-29
-- **arXiv链接**: [arXiv:2610.40614v1](http://arxiv.org/abs/2610.40614v1)
-- **说明**: Project page: https://cvlab-kaist.github.io/L3G-World/
-- **英文摘要**: Interactive world models generate visual content conditioned on user actions, yet maintaining spatial consistency over long-horizon exploration in real time remains challenging. Existing approaches rely on either temporal context or explicit 3D memory, both of which scale poorly because memory grows with the length of the generated stream. Moreover, explicit 3D memories condition latent video generators by re-encoding RGB renderings, which precludes real-time generation. In this paper, we introduce a Latent 3D Gaussian Memory (L3G) that combines the efficiency of feed-forward reconstruction with a compact, rapidly renderable scene representation. Building on this memory, we propose L3G-World, in which a memory updater and a video diffusion transformer (DiT) alternate autoregressively to generate spatially consistent worlds. The memory updater spawns Gaussians in newly observed regions and refines existing ones, so that the memory grows with scene extent rather than stream length. Each Gaussian further stores a VAE latent feature, allowing the memory to be rendered directly into the DiT's latent space without VAE re-encoding. Experiments show that L3G-World achieves state-of-the-art generation quality and long-horizon spatial consistency, with up to $38.6\times$ fewer 3D primitives, $3.2\times$ faster memory updates, and $359\times$ faster memory rendering relative to the most efficient prior 3D-memory baseline for each metric, enabling real-time world generation at 9 FPS.
-
----
-
-## 5. ACD-GS: Asymmetric Curvature-aware Densification for 3D Gaussian Splatting
-
-- **作者**: Houqiang Zhong, Tianchi Zhu, Qiang Hu et al.
-- **发布时间**: 2026-10-29
-- **arXiv链接**: [arXiv:2610.39399v1](http://arxiv.org/abs/2610.39399v1)
-- **英文摘要**: 3D Gaussian Splatting (3DGS) has emerged as a powerful paradigm for real-time photorealistic novel view synthesis. However, its training-time densification remains largely heuristic, often resulting in redundant Gaussian proliferation and inaccurate geometric reconstruction. Existing methods predominantly rely on first-order screen-space gradients to trigger cloning and splitting, which fail to distinguish true geometric discontinuities from high-frequency textures or noisy residuals. To address this limitation, we propose ACD-GS, an Asymmetric Curvature-aware Densification framework for compact and geometry-aware 3D Gaussian optimization. Our key insight is that second-order depth responses provide a more reliable structural prior for density control, enabling asymmetric regulation of cloning and splitting to better capture geometric discontinuities. Building on this, we introduce a multi-view photometric consistency constraint to suppress transient single-view errors, together with a capacity-aware adaptive regulation strategy that balances densification and pruning during training. Unlike post-hoc compression or quantization-based approaches, ACD-GS directly prevents redundant Gaussian generation during training, yielding inherently compact representations. Extensive experiments demonstrate that our method reduces nearly 60% of Gaussian count and storage while maintaining competitive rendering fidelity, consistently outperforming existing methods across multiple datasets. ...
-
----
-
-## 6. P^2-Gaussian: Prior-Driven and Projection-Guided Gaussian Splatting for Sparse-View Cone-Beam CT Reconstruction
-
-- **作者**: Jinqiu Xia, Jianhui Ma, Bin Ouyang et al.
-- **发布时间**: 2026-10-29
-- **arXiv链接**: [arXiv:2610.39359v1](http://arxiv.org/abs/2610.39359v1)
-- **代码链接**: [GitHub](https://github.com/Ballbo5354/P-2-Gaussian)
-- **说明**: 25 pages, 9 figures
-- **英文摘要**: Sparse-view cone-beam computed tomography (CBCT) reconstruction reduces imaging dose and scan time, but severe angular undersampling makes the inverse problem highly ill-posed. Existing 3D Gaussian Splatting (3DGS) methods initialize Gaussian primitives from Feldkamp-Davis-Kress (FDK) reconstructions that are contaminated by streak artifacts. The limited angular coverage also leaves the Gaussian parameters underconstrained, producing needle-like artifacts. We propose P2-Gaussian, a prior-driven and projection-guided 3DGS framework. In this framework, a latent rectified flow model, Sparse2Prior, first restores the artifact-corrupted FDK volume into an anatomical prior in approximately 5 s. Gaussian primitives are then initialized from this prior in a tissue-adaptive manner, which yields a compact representation with 62%-65% fewer optimized primitives than random sampling. During optimization, virtual projections synthesized at intermediate angles between the measured projections are activated in rotation, while measured projections remain dominant in the objective function. Experiments on 5, 10 and 20 measured views showed that the proposed P2-Gaussian achieved the highest PSNR and SSIM among all methods. Compared with the optimization-based Gaussian baseline, our method increases PSNR by 5.98, 4.25 and 2.49 dB and accelerates reconstruction by 2.6-3.0 times. These results indicate that coupling a learned anatomical prior with measurement-constrained Gaussian optimization is e...
-
----
-
-## 7. BudSplat: Feed-forward 3D Gaussian Splatting under a Rendering Budget
+## 21. BudSplat: Feed-forward 3D Gaussian Splatting under a Rendering Budget
 
 - **作者**: Muyu Xu, Fangneng Zhan, Yu Wei, Ling Shao, Shijian Lu
 - **发布时间**: 2026-10-28
@@ -73,16 +207,7 @@
 
 ---
 
-## 8. BudSplat: Feed-forward 3D Gaussian Splatting under a Rendering Budget
-
-- **作者**: Muyu Xu, Fangneng Zhan, Yu Wei, Ling Shao, Shijian Lu
-- **发布时间**: 2026-10-28
-- **arXiv链接**: [arXiv:2610.38278v1](http://arxiv.org/abs/2610.38278v1)
-- **英文摘要**: Feed-forward 3D Gaussian Splatting has recently emerged as a promising alternative to per-scene optimization, enabling fast novel view synthesis by predicting Gaussian primitives directly from input images. However, it quickly faces a bottleneck of rendering efficiency while scaling from sparse to dense multi-view inputs, which offer more geometric constraints but produce a rapidly growing set of candidate Gaussians. Existing solutions cannot reliably distinguish redundant primitives, leading to many redundant primitives from repeatedly observed regions and increased rendering cost without much gain in visual quality. We propose BudSplat, a compact feed-forward 3DGS framework that learns to keep the most valuable Gaussians under a limited primitive count. BudSplat has two novel designs. The first is a detail-aware importance score that is extracted from multi-level visual tokens, providing an explicit cue for regions where pruning is likely to harm perceptual quality. The score can be injected into voxel fusion to preserve high-value local contributors during multi-view aggregation. The second is quality-aware Gaussian pruning that selects a compact set of primitives by jointly considering rendering contribution and detail importance. The quality-aware pruning enables local quota redistribution that helps avoid over-allocating primitives to large redundant regions. Experiments on RE10K, DL3DV, and ACID show that BudSplat achieves a favorable trade-off among rendering quality ...
-
----
-
-## 9. GaussianSpline: Adaptive Bézier Splines for Highly Dynamic 4D Gaussian Splatting
+## 22. GaussianSpline: Adaptive Bézier Splines for Highly Dynamic 4D Gaussian Splatting
 
 - **作者**: Tom Yachil, Andrei Sharf
 - **发布时间**: 2026-10-26
@@ -92,17 +217,7 @@
 
 ---
 
-## 10. GaussianSpline: Adaptive Bézier Splines for Highly Dynamic 4D Gaussian Splatting
-
-- **作者**: Tom Yachil, Andrei Sharf
-- **发布时间**: 2026-10-26
-- **arXiv链接**: [arXiv:2610.35224v1](http://arxiv.org/abs/2610.35224v1)
-- **说明**: 8 pages, 4 figures
-- **英文摘要**: We present GaussianSpline, a dynamic 4D Gaussian Splatting method that models per-Gaussian motion using adaptive, non-uniform piecewise cubic Bézier splines. Unlike approaches based on global deformations, fixed-order polynomials, or uniformly parameterized splines, GaussianSpline jointly learns the Bézier control points and the temporal partition of each Gaussian's trajectory. This adaptive representation allocates greater temporal capacity to highly dynamic regions while maintaining compact trajectories for near-static regions, enabling high-fidelity reconstruction of complex and rapidly changing motion. To jointly achieve globally smooth motion and local adaptivity, we enforce $G^1$ continuity between consecutive Bézier segments using a reflection-based constraint on their control points. This produces smooth, fully differentiable trajectories while preserving the flexibility of non-uniform temporal parameterization. Experiments on the Neural 3D Video benchmark, the Google Immersive dataset, as well as on synthetic scenes demonstrate that GaussianSpline substantially improves reconstruction quality in scenes with highly non-uniform and challenging dynamics, while maintaining competitive performance on general dynamic scenes compared with state-of-the-art 4D Gaussian Splatting methods.
-
----
-
-## 11. Birth-Death Structural Learning for 3D Gaussian Splatting
+## 23. Birth-Death Structural Learning for 3D Gaussian Splatting
 
 - **作者**: Quan Tran Hong, Long Nguyen-Chi, Binh T. Nguyen
 - **发布时间**: 2026-10-25
@@ -112,7 +227,7 @@
 
 ---
 
-## 12. RacerGS: Residual-Autoregressive Context for 3D Gaussian Splatting Compression
+## 24. RacerGS: Residual-Autoregressive Context for 3D Gaussian Splatting Compression
 
 - **作者**: Wenqing Wang, Huimin Zeng, Yun Fu
 - **发布时间**: 2026-10-25
@@ -121,7 +236,7 @@
 
 ---
 
-## 13. ParetoGS: High-Quality Continuous-Budget 3D Gaussian Splatting with Sparse Adapted Anchors
+## 25. ParetoGS: High-Quality Continuous-Budget 3D Gaussian Splatting with Sparse Adapted Anchors
 
 - **作者**: Xiaobin Deng, Changyu Diao, Min Li, Duanqing Xu
 - **发布时间**: 2026-10-25
@@ -130,7 +245,7 @@
 
 ---
 
-## 14. BoundedGS: Memory-Efficient High-Resolution Training for 3D Gaussian Splatting
+## 26. BoundedGS: Memory-Efficient High-Resolution Training for 3D Gaussian Splatting
 
 - **作者**: Xiaobin Deng, Changyu Diao, Min Li, Duanqing Xu
 - **发布时间**: 2026-10-25
@@ -139,44 +254,7 @@
 
 ---
 
-## 15. Birth-Death Structural Learning for 3D Gaussian Splatting
-
-- **作者**: Quan Tran Hong, Long Nguyen-Chi, Binh T. Nguyen
-- **发布时间**: 2026-10-25
-- **arXiv链接**: [arXiv:2610.34344v1](http://arxiv.org/abs/2610.34344v1)
-- **说明**: Code is available at: https://github.com/quanth238/birth-death-3dgs
-- **英文摘要**: 3D Gaussian Splatting (3DGS) has become a standard representation for real-time novel-view synthesis. Yet, its quality-efficiency trade-off still relies heavily on adaptive density control. Existing cloning, splitting, and pruning rules use proxy signals, such as position gradients, opacity, and image-space error. Although effective in practice, these signals do not directly answer the structural question behind density control: where should new Gaussians be allocated to reduce the multi-view reconstruction loss, and which existing primitives can be pruned with minimal penalty. To address this, we propose first-variation birth-death control for 3DGS, a principled approach that replaces heuristic structural decisions with a variational score derived from the reconstruction loss. At each structural update, we freeze the current Gaussian population, attach auxiliary mass coordinates to each primitive, and differentiate the multiview loss with respect to these coordinates. We demonstrate that this score is a coordinate of the first variation of the Splat Regression Model, giving a rigorous local descent surrogate for birth-death moves: high-score Gaussians are selected as birth sites, while low-score, low-opacity Gaussians are selected for removal. Across standard 3DGS benchmarks, integrating this score into 3DGS-MCMC yields state-of-the-art reconstruction quality and outperforms existing methods, delivering the most significant gains under tight Gaussian budgets. Ultimately, our...
-
----
-
-## 16. RacerGS: Residual-Autoregressive Context for 3D Gaussian Splatting Compression
-
-- **作者**: Wenqing Wang, Huimin Zeng, Yun Fu
-- **发布时间**: 2026-10-25
-- **arXiv链接**: [arXiv:2610.34263v1](http://arxiv.org/abs/2610.34263v1)
-- **英文摘要**: 3D Gaussian Splatting (3DGS) has emerged as a promising approach for fast, high-quality novel-view rendering. However, its large parameter size remains a bottleneck for storage and transmission. We propose RacerGS, a compact 3DGS compression framework that achieves scene reconstruction at significantly reduced storage sizes with preserved fidelity. To obtain compact and spatially coherent features, we design a hash projection model that projects the anchor hash encodings into compact context features. Additionally, we introduce a FiLM-modulated autoregressive GRU context model that utilizes causal dependencies among anchor feature groups and uses recurrent hidden states to refine entropy-model parameters, improving bitrate efficiency. Furthermore, we adaptively entropy-code quantized anchor-attribute residuals relative to their context-predicted means, leveraging spatial consistency to reduce symbol entropy. Overall, RacerGS achieves more than 150x compression over vanilla 3DGS and 28x over Scaffold-GS, while providing comparable rendering quality. Extensive experiments across five datasets demonstrate that RacerGS outperforms prior 3DGS compression methods in both storage reduction and rate-distortion performance.
-
----
-
-## 17. ParetoGS: High-Quality Continuous-Budget 3D Gaussian Splatting with Sparse Adapted Anchors
-
-- **作者**: Xiaobin Deng, Changyu Diao, Min Li, Duanqing Xu
-- **发布时间**: 2026-10-25
-- **arXiv链接**: [arXiv:2610.34235v1](http://arxiv.org/abs/2610.34235v1)
-- **英文摘要**: Scalable 3D Gaussian Splatting allows one scene representation to serve different Gaussian-count budgets, yet its quality-budget curve may lag behind models optimized separately for each budget. Reducing the number of Gaussians changes both the selected members and the reconstruction tasks carried by the survivors; parameters inherited from a high-budget model may fit a low-budget representation poorly. We propose ParetoGS, which describes member changes and parameter evolution with a small set of adapted budget anchors and decodes intermediate budgets without separate optimization at every requested count. ParetoGS alternates pruning and fixed-member adaptation to build nested anchors with persistent identities, and encodes their parameter changes relative to the full model in a compact residual atlas. At decoding, it interpolates the states of shared members and gradually introduces the rendering contributions of new members, connecting sparse anchors into a continuous-budget representation. Across 13 scenes, ParetoGS attains better average PSNR, SSIM, and LPIPS with fewer Gaussians than the compared prefix methods at 10% of each method's own full model. From a shared full model, it also outperforms FlexGS-imp at its trained 1%, 5%, and 10% budgets and NanoGS-imp at the 1% and 0.1% budgets. On Garden, its non-anchor quality approaches an empirical reference from independently optimized GNS models at higher retention ratios and exceeds it at some lower-budget points. Across ...
-
----
-
-## 18. BoundedGS: Memory-Efficient High-Resolution Training for 3D Gaussian Splatting
-
-- **作者**: Xiaobin Deng, Changyu Diao, Min Li, Duanqing Xu
-- **发布时间**: 2026-10-25
-- **arXiv链接**: [arXiv:2610.34233v1](http://arxiv.org/abs/2610.34233v1)
-- **英文摘要**: High-resolution 3D Gaussian Splatting training increases pixel and Gaussian-tile intersection counts, expanding rasterization caches that coexist with projection and gradient state at peak memory. A complete-view update aggregates gradients across the view; each region's forward and backward caches can be released after its contribution is collected. BoundedGS separates rasterization and projection backward passes and bounds the active local rasterization working set according to its measured load. Candidate-indexed projection and compact gradient storage address the view-level peaks exposed by this change, while CPU-assisted structure rebuilding and bounded image supply manage resources outside rendering. In a resolution sweep at a fixed count of about 6M Gaussians, the measured rendering working set stays within 1.073-1.077 GiB from 1K to 16K; at 11K, a warm pass takes 19.79 seconds versus 21.76 for full-frame execution. Across five native 5K outdoor scenes, full training reduces the mean rendering working set from 9.97 to 1.76 GiB (82.3%), retains similar reconstruction quality, and shortens training time from 36.7 to 33.9 minutes.   Project page: https://xiaobin2001.github.io/BoundedGS-Web/
-
----
-
-## 19. H-2DGS: Height-Field Gaussian Splatting for Sharp and Deformable Neurosurgical Surface Reconstruction
+## 27. H-2DGS: Height-Field Gaussian Splatting for Sharp and Deformable Neurosurgical Surface Reconstruction
 
 - **作者**: Zhang Zichuan, Bart Brouwers, Rembrandt Bakker et al.
 - **发布时间**: 2026-10-22
@@ -185,16 +263,7 @@
 
 ---
 
-## 20. H-2DGS: Height-Field Gaussian Splatting for Sharp and Deformable Neurosurgical Surface Reconstruction
-
-- **作者**: Zhang Zichuan, Bart Brouwers, Rembrandt Bakker et al.
-- **发布时间**: 2026-10-22
-- **arXiv链接**: [arXiv:2610.30910v1](http://arxiv.org/abs/2610.30910v1)
-- **英文摘要**: Neurosurgical navigation commonly presents magnetic resonance imaging (MRI) as 2D slices, making it difficult to relate the anatomy in those slices to the cortical surface observed through the surgical microscope. We seek a common 3D visualization that combines a photorealistic reconstruction of the exposed cortex during tumor surgery with whole-brain MRI context and diffusion tractography pathways. This requires the reconstructed cortex to form a clear boundary around the brain anatomy rather than a diffuse volume that obscures internal structures. Conventional 3D Gaussian Splatting (3DGS) can reproduce observed views but, under limited surgical view coverage, may distribute opacity through a thick and geometrically ambiguous band. We introduce height-field 2D Gaussian Splatting (H-2DGS), a three-stage pipeline that concentrates a robust 3DGS reconstruction, fuses its depth into a shared truncated signed distance field (TSDF) surface, and represents that surface with curved, surface-oriented Gaussian primitives. Separate height, color, and opacity bases provide local geometry and appearance, while a neighbor-transition objective coordinates overlapping patches. The explicit surface further supports postoperative alignment: MRI-derived depth deforms the reconstruction, and tracked-color supervision with alternating optimization preserves its appearance. Across five real neurosurgical cases, H-2DGS gives low multi-view depth inconsistency, a compact 7.97MB representation, and ...
-
----
-
-## 21. ClunoGS: Compact Language 3D Gaussian Splatting via Unified Optimization
+## 28. ClunoGS: Compact Language 3D Gaussian Splatting via Unified Optimization
 
 - **作者**: Jian Xu, Yi Li, Ying Huang et al.
 - **发布时间**: 2026-10-21
@@ -203,16 +272,7 @@
 
 ---
 
-## 22. ClunoGS: Compact Language 3D Gaussian Splatting via Unified Optimization
-
-- **作者**: Jian Xu, Yi Li, Ying Huang et al.
-- **发布时间**: 2026-10-21
-- **arXiv链接**: [arXiv:2610.30013v1](http://arxiv.org/abs/2610.30013v1)
-- **英文摘要**: Language 3D Gaussian Splatting enables open-vocabulary scene understanding by associating Gaussian primitives with language features. These semantic attributes increase model storage, while most existing 3DGS compression methods are designed mainly to preserve RGB rendering quality. One straightforward approach is to apply sparsification and quantization sequentially. However, pruning based only on rendering quality can remove Gaussians that have small RGB contributions but are important for semantic prediction. Once removed, their semantic information cannot be recovered by later quantization. We propose ClunoGS, a compact framework for Language 3DGS that combines semantics-aware Gaussian sparsification and vector quantization in a unified constrained objective. Semantic supervision is used during sparsification, and the objective jointly considers rendering quality, semantic accuracy, and compactness. We optimize the unified objective with alternating primal, sparsification, quantization, and dual updates. We evaluate ClunoGS on open-vocabulary localization and segmentation using the LERF and ScanNet-10 benchmarks. Under aggressive compression, our unified, semantics-aware formulation substantially alleviates the degradation of semantic representations caused by sequential compression and semantics-agnostic Gaussian sparsification. Ablations further show that jointly coordinating sparsification and quantization better preserves semantic accuracy than applying them independe...
-
----
-
-## 23. RLSplat: Resource-Linear Budget Control for Feed-forward 3D Gaussian Splatting
+## 29. RLSplat: Resource-Linear Budget Control for Feed-forward 3D Gaussian Splatting
 
 - **作者**: Injae Kim, Minseok Joo, Jihwan Park et al.
 - **发布时间**: 2026-10-20
@@ -222,17 +282,7 @@
 
 ---
 
-## 24. RLSplat: Resource-Linear Budget Control for Feed-forward 3D Gaussian Splatting
-
-- **作者**: Injae Kim, Minseok Joo, Jihwan Park et al.
-- **发布时间**: 2026-10-20
-- **arXiv链接**: [arXiv:2610.27712v2](http://arxiv.org/abs/2610.27712v2)
-- **说明**: Code available at https://github.com/mlvlab/RLSplat
-- **英文摘要**: Feed-forward 3D Gaussian Splatting (FF3DGS) reconstructs 3D scenes from images in a single forward pass, making it well-suited to applications that must operate within limited resource budgets. To further improve its practicality, recent budget-controllable FF3DGS methods allow the number of Gaussians to be adjusted at inference, so that the output meets a given storage limit or rendering-latency constraint. However, these methods overlook the cost of inference itself: to produce a representation with the target number of Gaussians, they first predict a dense set of Gaussians and then prune or select from it, requiring nearly constant latency and peak memory regardless of the budget. We therefore propose RLSplat, a resource-linear budget-controllable FF3DGS framework whose representation size, inference latency, and peak memory all decrease linearly as the Gaussian budget is reduced. Instead of pruning or selection, RLSplat learns a Gaussian allocation policy that distributes the budget across local scene regions, so that exactly the requested number of Gaussians is generated. These Gaussians are then refined through resource-linear Gaussian decoding, in which each Gaussian attends only to nearby Gaussians found via an efficient hierarchical neighbor search, so that the decoding cost decreases linearly with fewer Gaussians. In zero-shot evaluation, RLSplat outperforms prior budget-controllable methods at every budget, surpassing the strongest baseline even with 4$\times$ fewe...
-
----
-
-## 25. RoMo-GS: Efficient Online 3D Gaussian Splatting for Robot Mapping via Exposure-Integrated Motion Blur
+## 30. RoMo-GS: Efficient Online 3D Gaussian Splatting for Robot Mapping via Exposure-Integrated Motion Blur
 
 - **作者**: Sangwoo Jung, Di Deng, Jiahui Fu et al.
 - **发布时间**: 2026-10-17
@@ -241,7 +291,7 @@
 
 ---
 
-## 26. Codec-Compatible Learned Compression for 3D Gaussian Splatting
+## 31. Codec-Compatible Learned Compression for 3D Gaussian Splatting
 
 - **作者**: Feiyang Yu, Qi Yang, Wenjie Huang et al.
 - **发布时间**: 2026-10-17
@@ -251,26 +301,7 @@
 
 ---
 
-## 27. RoMo-GS: Efficient Online 3D Gaussian Splatting for Robot Mapping via Exposure-Integrated Motion Blur
-
-- **作者**: Sangwoo Jung, Di Deng, Jiahui Fu et al.
-- **发布时间**: 2026-10-17
-- **arXiv链接**: [arXiv:2610.24605v1](http://arxiv.org/abs/2610.24605v1)
-- **英文摘要**: Online 3D Gaussian Splatting (3DGS) is emerging as a practical way to build a representation for robotics applications. However, deploying it on real-world platforms exposes multiple challenges. Rapid maneuvers of a robot induce motion-blurred images, which corrupt the reconstructed geometry and cause camera pose drift. Furthermore, the number of Gaussians grows without bound during continuous online mapping. In this study, we present RoMo-GS, an online 3DGS system designed to address these challenges. Instead of averaging N discrete sub-frames as in prior motion blur-aware 3DGS, we analytically integrate each projected Gaussian over the exposure interval, yielding an O(1) complexity per Gaussian. Building on this, we bound the Gaussians' growth with a Hessian-based pruning score, while jointly refining pose, velocity, and Gaussians with Adam and an online LM step over the Gaussians. On multiple public datasets and a self-collected dataset, RoMo-GS matches or exceeds offline deblurring 3DGS methods in rendering quality while running 15--150x faster, and operates online at competitive quality with about 20% fewer Gaussians than the online 3DGS baseline.
-
----
-
-## 28. Codec-Compatible Learned Compression for 3D Gaussian Splatting
-
-- **作者**: Feiyang Yu, Qi Yang, Wenjie Huang et al.
-- **发布时间**: 2026-10-17
-- **arXiv链接**: [arXiv:2610.26920v1](http://arxiv.org/abs/2610.26920v1)
-- **说明**: Accepted at the IEEE International Conference on Visual Communications and Image Processing (VCIP 2026). 5 pages, 3 figures, and 1 table
-- **英文摘要**: Video-based 3D Gaussian Splatting (3DGS) compression methods provide a practical route by representing Gaussian attributes as 2D maps and coding them with standard video codecs. Among these maps, high-dimensional non-DC spherical harmonics (SH-AC) maps contain the largest number of channels and account for a dominant portion of the bitstream. However, their statistics differ substantially from those of natural images, and the nonlinear dependencies among SH-AC coefficients remain insufficiently exploited. To address these issues, we propose CCT-GS, a Codec-Compatible learned Transform framework for 3DGS compression. CCT-GS first learns a generalized SH-AC transform that captures cross-scene regularities and converts SH-AC maps into compact codec-friendly bottleneck maps. It further introduces LoRA-based scene adaptation to recover scene-specific appearance details with lightweight side information. Experiments on MPEG GSC sequences demonstrate that CCT-GS consistently outperforms representative video-based baselines, achieving an average BD-rate reduction of 51.30% over the video-based anchor.
-
----
-
-## 29. TriFold: Folding irregular 3D Gaussians into structured latents for 3D Scene Generation
+## 32. TriFold: Folding irregular 3D Gaussians into structured latents for 3D Scene Generation
 
 - **作者**: Yun Wang, Chiyu Wang, Fan Jiang et al.
 - **发布时间**: 2026-10-16
@@ -280,26 +311,17 @@
 
 ---
 
-## 30. TriFold: Folding irregular 3D Gaussians into structured latents for 3D Scene Generation
-
-- **作者**: Yun Wang, Chiyu Wang, Fan Jiang et al.
-- **发布时间**: 2026-10-16
-- **arXiv链接**: [arXiv:2610.23050v2](http://arxiv.org/abs/2610.23050v2)
-- **说明**: 30pages, Project page: https://fantasy-amap.github.io/TriFold
-- **英文摘要**: Recent progress in 3D generation has motivated growing interest in compact generative representations of complex 3D scenes. For native 3D Gaussian scenes, however, learning such representations remains challenging due to widely varying primitive counts, nonuniform spatial density, and differences in geometry and appearance even among spatially neighboring primitives. In this work, we introduce TriFold, a native 3D Gaussian VAE that encodes Gaussian scenes into a fixed-layout triplane latent and jointly reconstructs their geometry and appearance. The key insight is to impose structural regularity on the latent space while preserving the spatial adaptivity of the underlying Gaussians. During encoding, we use cell-wise learned queries to aggregate projected Gaussians into multiple slots per cell, reducing the information loss caused by single-feature pooling. During decoding, occupancy prediction identifies active regions, where query-based set prediction and candidate selection reconstruct local Gaussian sets with spatially varying primitive counts. Building on this representation, we train a latent flow-matching model for conditional scene-level 3DGS generation, enabling point-cloud-conditioned synthesis and single-image-conditioned amodal generation. Experiments demonstrate that TriFold achieves high-fidelity reconstruction and generation from a single image that provides only a partial observation of the scene, validating its effectiveness for native 3D Gaussian representati...
-
----
-
-## 31. Feed-Forward Multi-View Feature Coding for 3D Gaussian Splatting
+## 33. Feed-Forward Multi-View Feature Coding for 3D Gaussian Splatting
 
 - **作者**: Seungmi Choi, Ji-Hyoun Choi, Suhyun Jo, Tae-Gwon Park, Hui Yong Kim
 - **发布时间**: 2026-10-14
-- **arXiv链接**: [arXiv:2610.20590v1](http://arxiv.org/abs/2610.20590v1)
-- **英文摘要**: Feed-forward 3D Gaussian Splatting (3DGS) methods enable efficient reconstruction of 3D scenes from sparse multi-view images in a single forward pass, without scene-specific optimization. However, existing feed-forward scene-coding pipelines first generate a complete Gaussian representation and then encode its geometry and appearance attributes separately, often involving non-differentiable operations. The resulting 'generate-then-compress' pipeline requires complex attribute-specific codec designs and limits rate-distortion performance by restricting the exploitation of cross-attribute redundancy. We propose multi-view feature coding for Gaussian splatting (MFGS), an end-to-end feed-forward framework for scene coding. Instead of compressing an explicit Gaussian representation, MFGS extracts multi-view features from the input images and encodes them into a compact bitstream. Through end-to-end rate-distortion training, MFGS learns compact multi-view features that jointly represent geometry and appearance, enabling the receiver to predict Gaussian attributes from the decoded features. We further introduce importance-guided Gaussian selection to accommodate different rendering budgets, allowing the receiver to adjust the number of Gaussians used for rendering from the same bitstream. Across RE10K, ACID, and DL3DV, MFGS achieves 99.76-99.86% bitrate savings over the generate-then-compress pipeline, as measured by BD-rate, while reducing total GMACs by 52-55% and providing an app...
+- **arXiv链接**: [arXiv:2610.20590v2](http://arxiv.org/abs/2610.20590v2)
+- **说明**: 13 pages. Submitted to IEEE TCSVT. Revised the presentation and appendix, with additional minor changes
+- **英文摘要**: Feed-forward 3D Gaussian Splatting (3DGS) methods enable efficient reconstruction of 3D scenes from sparse multi-view images in a single forward pass, without scene-specific optimization. However, existing feed-forward scene-coding pipelines follow a "generate-then-compress" framework, first generating a Gaussian representation and then encoding its geometry and appearance through separate coding paths, complicating codec design and limiting the exploitation of cross-attribute redundancy. We propose multi-view feature coding for Gaussian splatting (MFGS), an end-to-end feed-forward framework for scene coding. Instead of compressing an explicit Gaussian representation, MFGS extracts multi-view features from the input images and encodes them into a compact bitstream. Through end-to-end rate-distortion training, MFGS learns a compact latent representation of multi-view features that jointly represents geometry and appearance, enabling the receiver to predict Gaussian attributes from the decoded features. We further introduce importance-guided Gaussian selection to accommodate different rendering budgets, allowing the receiver to adjust the number of Gaussians used for rendering from the same bitstream. Across RE10K, ACID, and DL3DV, MFGS achieves 99.76-99.86% bitrate savings over the generate-then-compress pipeline, as measured by BD-rate, while reducing total GMACs by 52-55% and providing an approximately 12 times end-to-end speedup.
 
 ---
 
-## 32. Where Should the Gaussians Go? Reusable Label-Aware Allocation for Budget-Constrained Gaussian Splatting of Cinematic CT
+## 34. Where Should the Gaussians Go? Reusable Label-Aware Allocation for Budget-Constrained Gaussian Splatting of Cinematic CT
 
 - **作者**: Bowen Xiang, Dingjie Su, Jon S. Heiselman, Michael I. Miga
 - **发布时间**: 2026-10-14
@@ -308,7 +330,7 @@
 
 ---
 
-## 33. RDCompGS: Rate-Distortion Optimization for Compression of 3D Gaussian Splatting with Image Codecs
+## 35. RDCompGS: Rate-Distortion Optimization for Compression of 3D Gaussian Splatting with Image Codecs
 
 - **作者**: Huiping Ren, Shuai Wan, Luqian Bai, Zhang Chen, Fuzheng Yang
 - **发布时间**: 2026-10-14
@@ -318,35 +340,7 @@
 
 ---
 
-## 34. Feed-Forward Multi-View Feature Coding for 3D Gaussian Splatting
-
-- **作者**: Seungmi Choi, Ji-Hyoun Choi, Suhyun Jo, Tae-Gwon Park, Hui Yong Kim
-- **发布时间**: 2026-10-14
-- **arXiv链接**: [arXiv:2610.20590v1](http://arxiv.org/abs/2610.20590v1)
-- **英文摘要**: Feed-forward 3D Gaussian Splatting (3DGS) methods enable efficient reconstruction of 3D scenes from sparse multi-view images in a single forward pass, without scene-specific optimization. However, existing feed-forward scene-coding pipelines first generate a complete Gaussian representation and then encode its geometry and appearance attributes separately, often involving non-differentiable operations. The resulting 'generate-then-compress' pipeline requires complex attribute-specific codec designs and limits rate-distortion performance by restricting the exploitation of cross-attribute redundancy. We propose multi-view feature coding for Gaussian splatting (MFGS), an end-to-end feed-forward framework for scene coding. Instead of compressing an explicit Gaussian representation, MFGS extracts multi-view features from the input images and encodes them into a compact bitstream. Through end-to-end rate-distortion training, MFGS learns compact multi-view features that jointly represent geometry and appearance, enabling the receiver to predict Gaussian attributes from the decoded features. We further introduce importance-guided Gaussian selection to accommodate different rendering budgets, allowing the receiver to adjust the number of Gaussians used for rendering from the same bitstream. Across RE10K, ACID, and DL3DV, MFGS achieves 99.76-99.86% bitrate savings over the generate-then-compress pipeline, as measured by BD-rate, while reducing total GMACs by 52-55% and providing an app...
-
----
-
-## 35. Where Should the Gaussians Go? Reusable Label-Aware Allocation for Budget-Constrained Gaussian Splatting of Cinematic CT
-
-- **作者**: Bowen Xiang, Dingjie Su, Jon S. Heiselman, Michael I. Miga
-- **发布时间**: 2026-10-14
-- **arXiv链接**: [arXiv:2610.20397v1](http://arxiv.org/abs/2610.20397v1)
-- **英文摘要**: Anatomical labels help 3D Gaussian splatting preserve vessels in cinematic renderings of CT, but the representation is still found by optimising each patient's scene, where densification decides where Gaussians go, while real-time displays cap their number. We address one part of this process: deciding where a fixed budget of B Gaussians should be placed. We propose a reusable, labelaware allocation front end that maps a patient's CT, labels and transfer function to a density over 2mm cells and draws exactly B positions from it without per-patient optimisation; the other Gaussian attributes are still fitted per patient. The front end is learned once from per-patient optimised scenes and implemented as a population-trained neural prior and an interpretable seven-parameter visibility-aware closed form (VACF). With identical attribute fitting on 20 held-out patients at 10K-100K Gaussians, both raise vessel-masked PSNR over uniform allocation by 4.5-7.1dB and over pruning a dense voxel-aligned model by 1.6-3.3dB. The neural prior does not differ significantly from per-patient optimised allocation at any budget, and VACF is within 0.6dB of it on vessels; on 19 external patients the neural prior again matches it on vessels and VACF is within 0.7dB. As an initialisation for position optimisation, VACF allocation beats per-patient densification on vessels at 10K Gaussians and, at 25K, reaches a higher vessel PSNR after 118s of optimisation than densification after 248s. Under altered...
-
----
-
-## 36. RDCompGS: Rate-Distortion Optimization for Compression of 3D Gaussian Splatting with Image Codecs
-
-- **作者**: Huiping Ren, Shuai Wan, Luqian Bai, Zhang Chen, Fuzheng Yang
-- **发布时间**: 2026-10-14
-- **arXiv链接**: [arXiv:2610.19538v1](http://arxiv.org/abs/2610.19538v1)
-- **说明**: This manuscript has been submitted to IEEE Transactions on Multimedia (TMM)
-- **英文摘要**: 3D Gaussian Splatting (3DGS) enables high-quality, real-time novel view synthesis but requires significant storage and transmission resources. Mapping Gaussian attributes to 2D representations enables efficient compression using mature image codecs. However, Gaussian representations that achieve comparable rendering quality are generally treated similarly during optimization, despite substantial differences in coding rate, leading to limited rate-distortion (R-D) performance after compression. To address this limitation, we propose RDCompGS, a 3DGS compression method that enables overall R-D optimization of Gaussian representations with respect to subsequent coding. A differentiable estimate of the coding rate is incorporated into the R-D optimization with rendering distortion. The rate constraint adjustment model further regulates the R-D trade-off across different compression conditions. Extensive experiments on three benchmark datasets demonstrate that RDCompGS achieves average Bjøntegaard Delta Rate reductions of 37.84% and 49.31% with H.265/HEVC and JPEG XL, respectively. The estimated rate also shows a strong correlation with the actual bit-rate under different compression conditions.
-
----
-
-## 37. DoReMe: Dual optimization of Reconstruction and Motion estimation for self-navigated free-breathing abdominal MRI using Gaussian Splatting
+## 36. DoReMe: Dual optimization of Reconstruction and Motion estimation for self-navigated free-breathing abdominal MRI using Gaussian Splatting
 
 - **作者**: Majd Helo, Dominik Nickel, Thomas Kuestner
 - **发布时间**: 2026-10-13
@@ -356,7 +350,7 @@
 
 ---
 
-## 38. CoTL: Compact Token Learning for 3D Scene Representation
+## 37. CoTL: Compact Token Learning for 3D Scene Representation
 
 - **作者**: Han Liang, Sibo Wu, Anpei Chen, Rüdiger Westermann
 - **发布时间**: 2026-10-13
@@ -365,7 +359,7 @@
 
 ---
 
-## 39. PLEDGE: Progressive Lossy Error-Bounded Compression of 3D Gaussian Splatting
+## 38. PLEDGE: Progressive Lossy Error-Bounded Compression of 3D Gaussian Splatting
 
 - **作者**: Mingze Xia, Yuxiao Li, Baixi Sun et al.
 - **发布时间**: 2026-10-13
@@ -374,7 +368,7 @@
 
 ---
 
-## 40. Gaussian Splatting for Real-Time Scene Reconstruction: Methods, Systems, and Trade-offs
+## 39. Gaussian Splatting for Real-Time Scene Reconstruction: Methods, Systems, and Trade-offs
 
 - **作者**: Ashim Dahal, Rabab Abdelfattah, Nick Rahimi
 - **发布时间**: 2026-10-13
@@ -384,45 +378,7 @@
 
 ---
 
-## 41. DoReMe: Dual optimization of Reconstruction and Motion estimation for self-navigated free-breathing abdominal MRI using Gaussian Splatting
-
-- **作者**: Majd Helo, Dominik Nickel, Thomas Kuestner
-- **发布时间**: 2026-10-13
-- **arXiv链接**: [arXiv:2610.19120v1](http://arxiv.org/abs/2610.19120v1)
-- **说明**: 25 pages, 2 tables and 7 figures
-- **英文摘要**: Purpose: Free-breathing abdominal MRI is limited by respiratory motion, which introduces image artifacts and k-space inconsistencies. Existing reconstruction approaches often depend on pre-estimated motion fields or external respiratory surrogate signals. We propose a coupled reconstruction-motion estimation algorithm for self-navigated free-breathing acquisition, in which motion is represented by compact Gaussian primitives and jointly refined with the image estimates during iterative reconstruction. Methods: An iterative reconstruction that alternates between data consistency updates and motion modelling was proposed. Respiratory motion was represented using Gaussian primitives. A Gaussian splatting was integrated into the reconstruction algorithm. The method was evaluated on self-navigated free-breathing Cartesian gradient-echo (GRE) acquisition in four healthy volunteers, including retrospective scan shortening experiments, and was compared with regularized compressed sensing (CS) reconstruction. Results: Respiratory motion states were reconstructed in approximately 1.5 min. Compared with CS, the proposed method improved visual image quality, particularly in coronal liver views, and better preserved anatomical structures in retrospectively shortened acquisitions. These findings provide proof of concept for the proposed method. Conclusion: The proposed coupled reconstruction-motion estimation algorithm improved visual image quality compared with CS alone. Gaussian primitiv...
-
----
-
-## 42. CoTL: Compact Token Learning for 3D Scene Representation
-
-- **作者**: Han Liang, Sibo Wu, Anpei Chen, Rüdiger Westermann
-- **发布时间**: 2026-10-13
-- **arXiv链接**: [arXiv:2610.18446v2](http://arxiv.org/abs/2610.18446v2)
-- **英文摘要**: We present CoTL, a framework that learns a compact set of tokens that preserves scene geometry and appearance from unposed multi-view images. Our encoder compresses the input images into small per-view sets of latent tokens that aggregate information across views to form a view-consistent scene representation. Each additional view expands the representation with only a small, resolution-independent set of tokens, allowing its capacity to grow with the available observations. To force this compact bottleneck to retain sufficient scene information, a query-based Gaussian decoder uses scene-independent queries to attend to the learned tokens and recover an explicit, renderable set of 3D Gaussian primitives. Novel-view rendering supervision trains the compact representation end to end through the reconstructed Gaussian scene. Experiments on RealEstate10K and ACID show that the resulting compact, unstructured token set supports competitive novel-view synthesis and can serve as the latent space of a generative model for 3D Gaussian scene generation. Together, these results show that 3D Gaussian reconstruction is an effective objective for compact scene representation learning and the learned token space provides a basis for broader downstream tasks in 3D vision.
-
----
-
-## 43. PLEDGE: Progressive Lossy Error-Bounded Compression of 3D Gaussian Splatting
-
-- **作者**: Mingze Xia, Yuxiao Li, Baixi Sun et al.
-- **发布时间**: 2026-10-13
-- **arXiv链接**: [arXiv:2610.17605v1](http://arxiv.org/abs/2610.17605v1)
-- **英文摘要**: Existing 3D Gaussian Splatting (3DGS) codecs report reconstruction quality after compression, and give users little control over the distortion of individual primitives. We present PLEDGE, a training-free, progressive, error-bounded codec that translates four user-declared tolerances into per-primitive quantization bounds: screen-space position, footprint deformation due to rotation and scale, view-dependent color, and opacity. The bounds apply throughout a declared camera domain, including previously unseen viewpoints. Position and opacity are bounded directly; footprint deformation is bounded under the rasterizer's affine projection model, and color is bounded over all viewing directions. PLEDGE organizes quantized residuals into a progressive bitstream with explicit error bounds for every valid prefix. Experiments across thirteen scenes verify all declared per-mechanism bounds and demonstrate competitive rate-distortion performance. The four tolerances incur substantially different rate costs, so users can spend rate where their application needs it.
-
----
-
-## 44. Gaussian Splatting for Real-Time Scene Reconstruction: Methods, Systems, and Trade-offs
-
-- **作者**: Ashim Dahal, Rabab Abdelfattah, Nick Rahimi
-- **发布时间**: 2026-10-13
-- **arXiv链接**: [arXiv:2610.17513v1](http://arxiv.org/abs/2610.17513v1)
-- **说明**: Accepted version to Els Pattern Recognition
-- **英文摘要**: 3D Gaussian Splatting (3DGS) allows for high-quality real-time novel-view synthesis. Since its inception in 2023, its explicit and highly configurable scene representation has been extended toward sparse-view generation, dynamic reconstruction, efficiency and compression, streaming, and simultaneous localization and mapping (SLAM). Although Gaussian Splatting can provide real-time rendering, rendering an existing representation is distinct from constructing, updating, or maintaining the scene itself. In this survey, we synthesize current literature, categorize them and provide a connection of current approaches and tools towards an end-to-end pipeline. Explicitly, we categorize GS scene reconstruction into five overlapping families: single-shot generation, dynamic representations, efficiency and compression, streaming and immersive systems, and Gaussian Splatting SLAM. We distinguish render-only throughput from task-specific scene generation, update, tracking, mapping, and optimization costs, and combine controlled sparse-view benchmarking with native evaluations to identify cross-family quality, latency, memory, and update-cost trade-offs.
-
----
-
-## 45. FlyMark: Training-Free Invisible Watermarking of 3D Gaussian Splatting via a Fruit Fly Connectome
+## 40. FlyMark: Training-Free Invisible Watermarking of 3D Gaussian Splatting via a Fruit Fly Connectome
 
 - **作者**: Ziyuan Luo, Haoliang Li, Renjie Wan
 - **发布时间**: 2026-10-08
@@ -431,16 +387,7 @@
 
 ---
 
-## 46. FlyMark: Training-Free Invisible Watermarking of 3D Gaussian Splatting via a Fruit Fly Connectome
-
-- **作者**: Ziyuan Luo, Haoliang Li, Renjie Wan
-- **发布时间**: 2026-10-08
-- **arXiv链接**: [arXiv:2610.11364v1](http://arxiv.org/abs/2610.11364v1)
-- **英文摘要**: A trained 3D Gaussian Splatting (3DGS) scene ships as a portable parameter array that can be copied, pruned, requantized, or repackaged outside its training pipeline, so ownership evidence is most useful when it lives in the released parameters and remains checkable long after the embedding tooling is gone. Existing 3DGS watermarks typically tie embedding or extraction to scene optimization, a learned decoder, or rendered views, so the evidence survives only as long as a second trained artifact does. FlyMark instead writes a keyed message into the parameters a 3DGS file already stores. Its carrier directions are derived from the photoreceptors of a published connectome, a citable versioned artifact that fixes the geometry exhaustively and leaves nothing to tune per scene. A virtual observer reads cone-wise apparent luminance along a scene-normalized orbit from stored centers, colors, and opacities; a keyed dithered quantization-index-modulation code replicates each message bit across these observations; and one sparse bounded least-squares solve realizes the targets through achromatic shifts of existing degree-zero colors under a hard per-channel linear-RGB bound. All geometry and higher-order appearance parameters are preserved bit-identically, and extraction needs only cone queries, rounding, and majority voting. Under a model-domain threat model on synthetic and real scenes, FlyMark attains high clean bit accuracy and visual fidelity while cleanly separating matched from w...
-
----
-
-## 47. Efficient 3D Gaussian Head Avatars for Edge Devices
+## 41. Efficient 3D Gaussian Head Avatars for Edge Devices
 
 - **作者**: Umar Farooq, Jean-Yves Guillemaut, Adrian Hilton, Marco Volino
 - **发布时间**: 2026-10-07
@@ -449,7 +396,7 @@
 
 ---
 
-## 48. LighTROcc: Lightweight 4D Occupancy Forecasting via Instance-Centric 3D Gaussians
+## 42. LighTROcc: Lightweight 4D Occupancy Forecasting via Instance-Centric 3D Gaussians
 
 - **作者**: Hwanhee Jung, SeungHyeon Kim, Inkyu Koo et al.
 - **发布时间**: 2026-10-07
@@ -458,7 +405,7 @@
 
 ---
 
-## 49. TileSkipper: Region-Adaptive Tile Pruning for 3D Gaussian Splatting
+## 43. TileSkipper: Region-Adaptive Tile Pruning for 3D Gaussian Splatting
 
 - **作者**: Jingxing Li, Yongjae Lee, Deliang Fan et al.
 - **发布时间**: 2026-10-07
@@ -467,34 +414,7 @@
 
 ---
 
-## 50. Efficient 3D Gaussian Head Avatars for Edge Devices
-
-- **作者**: Umar Farooq, Jean-Yves Guillemaut, Adrian Hilton, Marco Volino
-- **发布时间**: 2026-10-07
-- **arXiv链接**: [arXiv:2610.09821v1](http://arxiv.org/abs/2610.09821v1)
-- **英文摘要**: Generative 3D Gaussian head avatars provide high-quality, efficient rendering, but synthesising the Gaussian representation remains computationally expensive, limiting deployment on resource-constrained and edge devices. We introduce an efficient generator architecture for unconditional 3D Gaussian head synthesis, based on a parameter-efficient synthesis block and depth-wise separable convolutions while retaining style-based conditioning. Our architecture reduces generator complexity without requiring model compression or quantisation. Compared with the baseline model, our approach reduces FLOPs by 94%, parameter count by 70%, and model size by 81%, while maintaining competitive generation quality. We further demonstrate practical CPU inference and browser-based execution on mobile devices using ONNX Runtime, enabling 3D Gaussian avatar synthesis without dedicated GPU hardware or application-specific software. In addition to conventional image-quality metrics, we evaluate multi-view consistency, training cost, and deployment performance. Code, trained models, and evaluation tools will be released publicly.
-
----
-
-## 51. LighTROcc: Lightweight 4D Occupancy Forecasting via Instance-Centric 3D Gaussians
-
-- **作者**: Hwanhee Jung, SeungHyeon Kim, Inkyu Koo et al.
-- **发布时间**: 2026-10-07
-- **arXiv链接**: [arXiv:2610.09444v1](http://arxiv.org/abs/2610.09444v1)
-- **英文摘要**: Forecasting future 3D occupancy from surround-view cameras is essential for autonomous driving, yet existing approaches rely on dense voxel or bird's-eye-view representations whose cost grows rapidly with spatial resolution and prediction horizon. Because these representations do not explicitly maintain object identities, they also struggle to preserve instance consistency over time. We present LighTROcc, a lightweight instance-centric framework that represents movable objects with a compact set of learned queries and predicts present and future occupancy in a single forward pass. LighTROcc localizes each query through attention-guided forward lifting, combining image-space cross-attention, query-specific depth, and camera geometry to estimate its 3D center. Each instance is modeled as a mixture of anisotropic 3D Gaussians and propagated across future steps using predicted displacements, producing continuous, temporally consistent occupancy forecasts. Experiments on nuScenes and supplemented nuScenes-Occupancy show that LighTROcc outperforms the evaluated dense and instance-wise baselines in instance-level forecasting accuracy while maintaining strong voxel-level occupancy quality. Across different model configurations, LighTROcc achieves a favorable balance between forecasting accuracy and computational efficiency, demonstrating the potential of compact instance-centric modeling for camera-based 4D occupancy forecasting.
-
----
-
-## 52. TileSkipper: Region-Adaptive Tile Pruning for 3D Gaussian Splatting
-
-- **作者**: Jingxing Li, Yongjae Lee, Deliang Fan et al.
-- **发布时间**: 2026-10-07
-- **arXiv链接**: [arXiv:2610.09343v1](http://arxiv.org/abs/2610.09343v1)
-- **英文摘要**: Tiled 3D Gaussian Splatting rasterizers often use one scene-wide contribution cutoff for tile enumeration, although content differs in its sensitivity to support truncation. TileSkipper selects a static per-Gaussian cutoff policy for a frozen checkpoint. Calibration renders measure candidate pair savings and an isolated-removal distortion proxy that accounts for front transmittance and background color. The method allocates cutoffs across 64 Gaussian groups and accepts policies only after complete renders on disjoint selection views. The exported policy uses one byte per Gaussian, with no parameter updates, additional kernel, or per-frame policy inference. Across 13 scenes from Mip-NeRF 360, Tanks & Temples, and Deep Blending, a fixed-policy AccuTile sweep gives dataset-macro speedups of $1.088\times$ at standard resolution and $1.238\times$ at 3840 pixels wide, with $-0.007/-0.023$ dB mean PSNR change. Six integrations with existing opacity-aware bounds yield $1.009\times$--$1.121\times$ compiler-only speedups. For four ports from $3σ$ rasterizers, we separately attribute the prior exact-bound transition and our incremental gain. Matched-quality ablations show modest gains over scene-global calibration and parity with per-Gaussian control; the standalone comparison with AdaGScale is regime-dependent.
-
----
-
-## 53. S2Tok: Streaming 3D Gaussian Reconstruction with Persistent Spatial Tokens
+## 44. S2Tok: Streaming 3D Gaussian Reconstruction with Persistent Spatial Tokens
 
 - **作者**: Fang Li, Jiraphon Yenphraphai, Quentin Herau et al.
 - **发布时间**: 2026-10-06
@@ -504,7 +424,7 @@
 
 ---
 
-## 54. DensiTok: Making Feed-Forward 3D Gaussian Splatting See More Views Than It Is Given
+## 45. DensiTok: Making Feed-Forward 3D Gaussian Splatting See More Views Than It Is Given
 
 - **作者**: Minhyeok Lee, Jungho Lee, Minseok Kang et al.
 - **发布时间**: 2026-10-06
@@ -513,7 +433,7 @@
 
 ---
 
-## 55. Efficient Gaussian Splatting Sequence Compression with Standard Video Codecs
+## 46. Efficient Gaussian Splatting Sequence Compression with Standard Video Codecs
 
 - **作者**: Qi Yang, Shuting Xia, Le Yang, Geert Van Der Auwera, Zhu Li
 - **发布时间**: 2026-10-06
@@ -524,37 +444,7 @@
 
 ---
 
-## 56. S2Tok: Streaming 3D Gaussian Reconstruction with Persistent Spatial Tokens
-
-- **作者**: Fang Li, Jiraphon Yenphraphai, Quentin Herau et al.
-- **发布时间**: 2026-10-06
-- **arXiv链接**: [arXiv:2610.08978v1](http://arxiv.org/abs/2610.08978v1)
-- **说明**: Project Page: https://s2tok.github.io/
-- **英文摘要**: Streaming 3D reconstruction requires more than a sequence of geometric predictions: it requires a persistent scene state that can incorporate new evidence and remain renderable as observations arrive. Latent spatial tokens offer a promising representation for this purpose, but constructing them from an image collection leaves open how to maintain them online, where each observation may both revisit known regions and reveal new content. We introduce S2Tok, a feed-forward framework that maintains a size-adaptive, persistent scene state from uncalibrated image streams. Its central idea is to distinguish updates to the existing representation from selective expansion. A spatially informed transformer integrates each incoming observation with the persistent scene tokens, while a learned admission module selectively expands the representation to limit redundant storage. A hierarchical decoder and Gaussian head convert the evolving state into non-pixel-aligned 3D Gaussians, enabling novel-view rendering without caching previous frames. Experiments across four benchmarks demonstrate competitive streaming rendering quality with compact Gaussian representations. These results support latent spatial tokens as a persistent computational state for online 3D reconstruction, combining learned scene updates with explicit Gaussian rendering.
-
----
-
-## 57. DensiTok: Making Feed-Forward 3D Gaussian Splatting See More Views Than It Is Given
-
-- **作者**: Minhyeok Lee, Jungho Lee, Minseok Kang et al.
-- **发布时间**: 2026-10-06
-- **arXiv链接**: [arXiv:2610.07958v1](http://arxiv.org/abs/2610.07958v1)
-- **英文摘要**: Feed-forward 3D Gaussian Splatting (3DGS) reconstructs a scene in a single forward pass, replacing per-scene optimization with a network trained across many scenes. Its quality, however, degrades sharply as the number of input images drops. The bottleneck is upstream of the reconstruction heads: from a few unposed views, the internal representation they read carries no evidence for unobserved regions, leaving holes, floaters, and blur. The common remedy supplies that evidence as pixels, synthesizing extra views with an image or video generator and re-encoding them, which is costly and not 3D-consistent by construction. We instead densify the evidence itself. We present DensiTok, a plug-in module for pretrained feed-forward 3DGS models that densifies their internal geometry tokens directly, making a frozen backbone behave as though it had observed many more views than it was given. DensiTok compresses those tokens into a compact latent space, completes the latents of the unobserved viewpoints in a single flow-matching step conditioned on camera geometry, and decodes them back into tokens that the original reconstruction heads. The same module design can be integrated into different pretrained predictors while keeping each backbone and its reconstruction heads frozen. Completion in a low-dimensional latent space requires no image synthesis or additional encoder passes. Across three pretrained backbones and two benchmarks, DensiTok consistently improves sparse-view reconstructio...
-
----
-
-## 58. Efficient Gaussian Splatting Sequence Compression with Standard Video Codecs
-
-- **作者**: Qi Yang, Shuting Xia, Le Yang, Geert Van Der Auwera, Zhu Li
-- **发布时间**: 2026-10-06
-- **arXiv链接**: [arXiv:2610.07795v1](http://arxiv.org/abs/2610.07795v1)
-- **代码链接**: [GitHub](https://github.com/Qi-Yangsjtu/GSCV)
-- **说明**: Accepted by MM Asia 2026
-- **英文摘要**: This paper presents a novel effective Gaussian Splatting (GS) sequence Compression method that utilizes the Video codec (GSCV). Existing video-based GS sequence compression relies on the Parallel Linear Assignment Sorting (PLAS) and tracked primitive information to convert GS into smooth 2D videos. However, tracked information is not available for most practical applications, and without it, using the vanilla PLAS can generate images exhibiting weak inter-frame correlation, due to its stochastic nature. GSCV incorporates a simple yet efficient Inter-PLAS method to produce close images between the I- and P-frames of GS, enhancing the inter-frame performance of video codec greatly. GSCV also realizes a new pipeline based on the state-of-the-art video codecs with high bit-depth GS images, achieving higher compressibility while simultaneously providing a higher quality upper bound. Experimental results show that the proposed GSCV exhibits obviously improved performance over MPEG video and point cloud-based anchors in GS sequence compression. The code is available at https://github.com/Qi-Yangsjtu/GSCV.
-
----
-
-## 59. Mobile-4DGS: Unified Static-Dynamic Real-time Mobile Gaussian Splatting
+## 47. Mobile-4DGS: Unified Static-Dynamic Real-time Mobile Gaussian Splatting
 
 - **作者**: Xiaobiao Du, Zhen Fang, Tianqing Zhu, Richard Hartley, Xin Yu
 - **发布时间**: 2026-10-04
@@ -564,17 +454,7 @@
 
 ---
 
-## 60. Mobile-4DGS: Unified Static-Dynamic Real-time Mobile Gaussian Splatting
-
-- **作者**: Xiaobiao Du, Zhen Fang, Tianqing Zhu, Richard Hartley, Xin Yu
-- **发布时间**: 2026-10-04
-- **arXiv链接**: [arXiv:2610.05289v2](http://arxiv.org/abs/2610.05289v2)
-- **说明**: Code has been released: https://xiaobiaodu.github.io/mobile-4dgs-project/
-- **英文摘要**: Recent advances in 3D Gaussian Splatting (3DGS) have achieved remarkable performance in novel view synthesis, yet deploying both static and dynamic Gaussian representations on resource-constrained mobile devices remains challenging due to heavy storage, redundant primitives, and costly per-frame computation. We present Mobile-4DGS, a unified lightweight framework for high-fidelity real-time static and dynamic Gaussian rendering on mobile platforms. For compact appearance modeling, we introduce a Monte Carlo Specular Energy Aggregator that compresses high-order radiance residuals into the first-order Spherical Harmonics (SH), together with an Attribute-Conditioned SH Enhancement module whose predicted offsets are pre-baked before inference. We further propose a Multi-View Alpha-Based Densification and Pruning strategy to suppress redundant primitives while maintaining multi-view consistency. For dynamic scenes, we develop a compact explicit 4D representation by constructing second-order Gaussian motion, learnable temporal support, and a binary static-dynamic partition, enabling continuous-time modeling without runtime deformation networks. Based on this partition, a Depth-Order Certificate selectively reuses previously committed depth orders to reduce re-projection, sorting, merging, and index-buffer updates during playback. Extensive experiments on static and dynamic scenes demonstrate that Mobile-4DGS substantially reduces storage and rendering overhead while maintaining com...
-
----
-
-## 61. ByteSplat: Efficient Distributed 3D Gaussian Splatting Training via Intra- and Inter-GPU communication reduction
+## 48. ByteSplat: Efficient Distributed 3D Gaussian Splatting Training via Intra- and Inter-GPU communication reduction
 
 - **作者**: Shuo Wu, He Zhu, Han Zhao et al.
 - **发布时间**: 2026-10-02
@@ -583,16 +463,7 @@
 
 ---
 
-## 62. ByteSplat: Efficient Distributed 3D Gaussian Splatting Training via Intra- and Inter-GPU communication reduction
-
-- **作者**: Shuo Wu, He Zhu, Han Zhao et al.
-- **发布时间**: 2026-10-02
-- **arXiv链接**: [arXiv:2610.02851v1](http://arxiv.org/abs/2610.02851v1)
-- **英文摘要**: 3D Gaussian Splatting (3DGS) enables photorealistic scene reconstruction, but training large-scale scenes requires substantial memory and computation. Distributing training across multiple GPUs increases available memory capacity, yet its performance is strictly constrained by data movement. We identify two dominant bottlenecks: repeated off-chip memory accesses during forward and backward rasterization, and inter-GPU communication of partial Gaussian gradients. To address these bottlenecks, we present ByteSplat, a distributed 3DGS training framework that jointly reduces intra- and inter-GPU data movement. First, ByteSplat fuses forward rasterization and backward rasterization into a single GPU kernel, retaining intermediate results on-chip to eliminate redundant off-chip transfers. Second, to alleviate the increased on-chip storage by fused rasterization, ByteSplat introduces hardware-aware pruning that considers both rendering quality and per-tile shared-memory constraints, increasing the overall performance of fused execution. Lastly, ByteSplat exploits gradient sparsity to eliminate zero partial gradients from inter-GPU communication. GPU-efficient encoder and decoder kernels compact the remaining records and directly aggregate the received gradients on their owner GPUs, reducing both communication volume and local aggregation overhead. We evaluate ByteSplat across six datasets. Compared with the baseline, ByteSplat reduces intra-GPU off-chip traffic and backward inter-GP...
-
----
-
-## 63. EffGS: Efficient and High-Fidelity Gaussian Splatting
+## 49. EffGS: Efficient and High-Fidelity Gaussian Splatting
 
 - **作者**: Changbai Li, Shuo Yang, Yichen Yang, Shuwei Shao, Huobin Tan
 - **发布时间**: 2026-09-30
@@ -601,7 +472,7 @@
 
 ---
 
-## 64. UGOD: Uncertainty-Guided Opacity and Dropout for Sparse-View 3D Gaussian Splatting
+## 50. UGOD: Uncertainty-Guided Opacity and Dropout for Sparse-View 3D Gaussian Splatting
 
 - **作者**: Zhihao Guo, Peng Wang, Zidong Chen et al.
 - **发布时间**: 2026-09-30
@@ -611,26 +482,7 @@
 
 ---
 
-## 65. EffGS: Efficient and High-Fidelity Gaussian Splatting
-
-- **作者**: Changbai Li, Shuo Yang, Yichen Yang, Shuwei Shao, Huobin Tan
-- **发布时间**: 2026-09-30
-- **arXiv链接**: [arXiv:2609.39553v1](http://arxiv.org/abs/2609.39553v1)
-- **英文摘要**: 3D Gaussian Splatting (3DGS) enables real-time novel view synthesis, but existing general-purpose acceleration methods suffer severe rendering quality degradation when extended to more complex, large-scale scenes. To address this issue, we propose EffGS, a more general acceleration framework that improves training and rendering efficiency while maintaining reconstruction quality comparable to or better than vanilla 3DGS across bounded and large-scale scenes. EffGS combines frequency-aware guidance, localized density control, and adaptive primitive scale modulation. First, an importance scoring mechanism combines pixel-wise reconstruction errors with a difference-of-Gaussians mask scheduled over training to provide stage-dependent spatial guidance. Second, localized densification and pruning restricts density modifications to Gaussians with valid projected footprints in the sampled views. Third, learnable per-Gaussian scale modulation adjusts effective primitive extent during optimization while retaining the Compact Box rasterization rule. Extensive experiments on bounded and large-scale scene datasets demonstrate a favorable balance between reconstruction quality, training time, and primitive count. Component ablations and matched-primitive-budget comparisons further support the effectiveness of the framework.
-
----
-
-## 66. UGOD: Uncertainty-Guided Opacity and Dropout for Sparse-View 3D Gaussian Splatting
-
-- **作者**: Zhihao Guo, Peng Wang, Zidong Chen et al.
-- **发布时间**: 2026-09-30
-- **arXiv链接**: [arXiv:2609.39089v1](http://arxiv.org/abs/2609.39089v1)
-- **说明**: 31 pages, 5 figures, 10 tables. Supplementary material included at the end of the manuscript
-- **英文摘要**: Sparse-view 3D Gaussian Splatting is prone to overfitting because limited observations leave many Gaussian primitives weakly constrained, yet their contributions are still accumulated through alpha blending. Without uncertainty estimation, the renderer cannot distinguish unreliable primitives from well-constrained ones, allowing their erroneous contributions to corrupt novel-view synthesis. We introduce UGOD, an uncertainty-guided framework that estimates a view-dependent uncertainty score for each Gaussian and uses it to regulate its rendering contribution. A lightweight uncertainty head conditioned on Gaussian attributes and viewing direction predicts this score, which then drives a differentiable opacity-modulation mechanism that attenuates high-uncertainty primitives before compositing. During training, a detached soft-dropout branch applies an uncertainty-controlled continuous keep mask to discourage the model from relying on poorly constrained Gaussians and thereby reduce overfitting. Crucially, detaching the uncertainty score prevents gradients from this stochastic regulariser from biasing or collapsing the uncertainty prediction. Experiments on Mip-NeRF~360 and LLFF show that UGOD improves sparse-view novel-view synthesis while producing more compact Gaussian representations than the compared methods. These results demonstrate that Gaussian uncertainty provides an effective rendering-time control for sparse-view reconstruction.
-
----
-
-## 67. EviSplat: Preserving Multi-View Evidence in 3D Gaussian Splatting for Open-Vocabulary Segmentation
+## 51. EviSplat: Preserving Multi-View Evidence in 3D Gaussian Splatting for Open-Vocabulary Segmentation
 
 - **作者**: Sungho Moon, Kota Shimomura, Junwoo Park et al.
 - **发布时间**: 2026-09-28
@@ -640,26 +492,16 @@
 
 ---
 
-## 68. EviSplat: Preserving Multi-View Evidence in 3D Gaussian Splatting for Open-Vocabulary Segmentation
-
-- **作者**: Sungho Moon, Kota Shimomura, Junwoo Park et al.
-- **发布时间**: 2026-09-28
-- **arXiv链接**: [arXiv:2609.34853v1](http://arxiv.org/abs/2609.34853v1)
-- **说明**: 23 pages, 7 figures, including appendix
-- **英文摘要**: Open-vocabulary 3D scene understanding enables object localization and segmentation from free-form text queries without a fixed category vocabulary. Many recent methods build on 3D Gaussian Splatting and consolidate multi-view observations, such as masked crops from individual views, into language features or compact object descriptors before the query is known. However, observations of the same object vary across viewpoints and are not equally informative: some reveal cues relevant to a particular query, whereas others provide incomplete or misleading evidence. Pre-query consolidation can therefore suppress cues on which a later query depends. We introduce EviSplat, which preserves individual observation features as evidence for later text queries. EviSplat retains individual observation features within class-agnostic 3D instances that represent objects, object parts, or background regions. It also learns, for each Gaussian, a distribution describing which visual appearances its observations support. Given a text query, EviSplat scores each instance using its most relevant observations. It then computes a score for each Gaussian by combining instance-level relevance with locally supported evidence, weighted by how often and how unambiguously that Gaussian was observed. Different queries can thus draw on different visual cues from the same preserved evidence. Experiments across diverse datasets and evaluation protocols demonstrate state-of-the-art performance, supporting the ...
-
----
-
-## 69. Gaussian Splatting-based Volumetric Video Compression with Sparse 4D Anchors
+## 52. Gaussian Splatting-based Volumetric Video Compression with Sparse 4D Anchors
 
 - **作者**: Ge Gao, Siyue Teng, Chanqgi Wang et al.
 - **发布时间**: 2026-09-27
-- **arXiv链接**: [arXiv:2609.33969v1](http://arxiv.org/abs/2609.33969v1)
-- **英文摘要**: Immersive video communication requires photorealistic, render-efficient, and compact dynamic scene representations. 3D Gaussian Splatting (3DGS) offers a promising representation, but dynamic 3DGS remains difficult to compress due to dense primitives and spatiotemporal redundancy. Anchor-based formulations improve compactness with sparse scaffolds that share geometry and appearance across primitives. However, existing designs often rely on deforming a single canonical scaffold and condition each primitive on its associated anchor in isolation, limiting their ability to handle non-local dynamics and disocclusion while under-exploiting inter-anchor correlations, particularly in motion- or texture-dense regions. To address these limitations, we propose SAGA, a volumetric video codec built upon Sparse Anchor-assisted GAussian splatting representations. SAGA represents dynamic 3D scenes using hierarchically organized sparse 4D anchors, where coordinate-based INR decoders generate fine anchors and Gaussian primitives from inter-anchor interpolations, enabling compact parameter sharing across spatiotemporal structures. For long-range dependencies among unstructured anchors, we further introduce fixed-size memory slots with orthogonality-informed updates for accurate entropy-context modeling. Experiments show that SAGA achieves strong rate-distortion performance against GIFStream, with PSNR BD-rate reductions of 80.39% and 83.94% on Neu3D and MPEG MIV, respectively.
+- **arXiv链接**: [arXiv:2609.33969v2](http://arxiv.org/abs/2609.33969v2)
+- **英文摘要**: Immersive video communication requires photorealistic, compact dynamic scene representations that support efficient rendering. 3D Gaussian Splatting (3DGS) is a promising approach, but dynamic 3DGS remains difficult to compress due to its dense primitives and spatiotemporal redundancy. Anchor-based formulations improve compactness through sparse scaffolds that share geometry and appearance across primitives. However, existing designs typically deform a single canonical scaffold and condition each primitive solely on its associated anchor, limiting their ability to model non-local dynamics and disocclusions and exploit inter-anchor correlations. To address these limitations, we propose SAGA, a volumetric video codec built on Sparse Anchor-assisted GAussian splatting representations. SAGA represents a dynamic scene using hierarchical sparse anchors in 4D space-time. Coordinate-based INR decoders generate fine anchors and Gaussian primitives from features obtained through kernel interpolation among nearby anchors, enabling parameter sharing across spatiotemporal structures. A fixed-size memory with a novel orthogonality-informed slot-update strategy further captures long-range dependencies among unstructured anchors for entropy coding. Empirically, \name achieves PSNR-based BD-rate reductions of 90.88%, 64.30% and 65.14% relative to GIFStream, TED-4DGS, and OMG4, respectively, on the Neu3D testset.
 
 ---
 
-## 70. FeCoSplat: Feedback-Guided Compression for Feed-Forward 3D Gaussian Splatting
+## 53. FeCoSplat: Feedback-Guided Compression for Feed-Forward 3D Gaussian Splatting
 
 - **作者**: Yuxuan Li, Yihang Chen, Yufeng Zhang, Jianfei Cai, Weiyao Lin
 - **发布时间**: 2026-09-27
@@ -668,25 +510,7 @@
 
 ---
 
-## 71. Gaussian Splatting-based Volumetric Video Compression with Sparse 4D Anchors
-
-- **作者**: Ge Gao, Siyue Teng, Chanqgi Wang et al.
-- **发布时间**: 2026-09-27
-- **arXiv链接**: [arXiv:2609.33969v1](http://arxiv.org/abs/2609.33969v1)
-- **英文摘要**: Immersive video communication requires photorealistic, render-efficient, and compact dynamic scene representations. 3D Gaussian Splatting (3DGS) offers a promising representation, but dynamic 3DGS remains difficult to compress due to dense primitives and spatiotemporal redundancy. Anchor-based formulations improve compactness with sparse scaffolds that share geometry and appearance across primitives. However, existing designs often rely on deforming a single canonical scaffold and condition each primitive on its associated anchor in isolation, limiting their ability to handle non-local dynamics and disocclusion while under-exploiting inter-anchor correlations, particularly in motion- or texture-dense regions. To address these limitations, we propose SAGA, a volumetric video codec built upon Sparse Anchor-assisted GAussian splatting representations. SAGA represents dynamic 3D scenes using hierarchically organized sparse 4D anchors, where coordinate-based INR decoders generate fine anchors and Gaussian primitives from inter-anchor interpolations, enabling compact parameter sharing across spatiotemporal structures. For long-range dependencies among unstructured anchors, we further introduce fixed-size memory slots with orthogonality-informed updates for accurate entropy-context modeling. Experiments show that SAGA achieves strong rate-distortion performance against GIFStream, with PSNR BD-rate reductions of 80.39% and 83.94% on Neu3D and MPEG MIV, respectively.
-
----
-
-## 72. FeCoSplat: Feedback-Guided Compression for Feed-Forward 3D Gaussian Splatting
-
-- **作者**: Yuxuan Li, Yihang Chen, Yufeng Zhang, Jianfei Cai, Weiyao Lin
-- **发布时间**: 2026-09-27
-- **arXiv链接**: [arXiv:2609.33330v1](http://arxiv.org/abs/2609.33330v1)
-- **英文摘要**: Feed-forward 3D Gaussian Splatting (3DGS) enables efficient novel-view synthesis from sparse multi-view images, yet its representations remain costly to store and transmit. Existing approaches compress either the input images, incurring heavy receiver-side reconstruction, or the reconstructed Gaussian primitives, which are difficult to compress due to their heterogeneous and irregular attributes. We instead compress compact intermediate features, providing a better balance between compression efficiency and receiver-side complexity. Based on this paradigm, we propose FeCoSplat, a feedback-guided compression framework for feed-forward 3DGS. FeCoSplat first compresses multi-view features to obtain an intermediate 3DGS, whose rendered views are used as feedback to guide a second-stage compression for further refinement. The resulting bitstreams are decoded into a compact implicit state, from which the final Gaussian primitives are reconstructed with a lightweight predictor. Experiments demonstrate that FeCoSplat achieves favorable rate--distortion performance, particularly at low bitrates, while requiring only 3.45M parameters for receiver-side Gaussian reconstruction. Code will be released soon.
-
----
-
-## 73. Federated 3D Gaussian Splatting for Large-Scale Scene Reconstruction at Wireless Edge
+## 54. Federated 3D Gaussian Splatting for Large-Scale Scene Reconstruction at Wireless Edge
 
 - **作者**: Guanlin Wu, Chao Hu, Pu Chen et al.
 - **发布时间**: 2026-09-26
@@ -696,35 +520,7 @@
 
 ---
 
-## 74. Federated 3D Gaussian Splatting for Large-Scale Scene Reconstruction at Wireless Edge
-
-- **作者**: Guanlin Wu, Chao Hu, Pu Chen et al.
-- **发布时间**: 2026-09-26
-- **arXiv链接**: [arXiv:2609.32177v1](http://arxiv.org/abs/2609.32177v1)
-- **说明**: 16 pages, 10 figures, 6 tables. Accepted for publication
-- **英文摘要**: Three-dimensional (3D) Gaussian splatting (3D-GS) has emerged as a promising technique for large-scale scene reconstruction due to its high rendering efficiency and fidelity. However, the training of large-scale 3D-GS models at wireless edge faces various technical challenges including the limited communication, computation, and graphics processing unit (GPU) memory resources at edge devices, the structural inconsistency issue across local models hindering their effective aggregation, as well as privacy leakage risks associated with raw visual content and camera parameters. To address these challenges, this paper proposes a novel resource-efficient federated learning framework for efficiently training 3D-GS models of large scenes under severe resource constraints. First, we propose an on-device model lightweighting mechanism that adaptively selects and prunes Gaussian points to balance the rendering quality and training efficiency. In this mechanism, we quantitatively evaluate the importance of different Gaussian points at each device to facilitate the pruning, and use a novel importance-to-latency ratio criterion to determine the number of pruned Gaussian points under GPU memory and computation/communication latency constraints. Furthermore, we develop a 3D-GS model recovery mechanism that restores structural consistency across local 3D-GS models without accessing private camera parameters, enabling their effective aggregation towards a global model. Finally, extensive exper...
-
----
-
-## 75. Gauss What You Need: Compact Gaussian Splatting Across Scene Scales
-
-- **作者**: Afif Boudaoud, Jiayi Liu, Alexandru Calotoiu, Torsten Hoefler
-- **发布时间**: 2026-09-25
-- **arXiv链接**: [arXiv:2609.31248v1](http://arxiv.org/abs/2609.31248v1)
-- **英文摘要**: 3D Gaussian Splatting reconstructs a scene as a collection of Gaussian primitives from a set of posed photographs called the capture. The number of primitives used to represent the scene affects reconstruction quality, storage, and rendering cost. How to select this number automatically across capture scales remains unresolved: configurations effective on standard benchmarks can leave larger captures with too few Gaussians to reconstruct fine details. We observe that the surface to represent, given by the capture's extent and resolution, is known before training, whereas its content complexity becomes apparent during training, through the reconstruction quality on the training views. We introduce TangoGS, which combines capture-derived model sizing with training-based adaptation: the capture determines the scale of the model, and training feedback determines its final size within that scale. Before training, TangoGS derives a learning allowance for model growth from the capture's total pixels after discounting views that re-observe the same scene points. During training, reconstruction quality guides how many Gaussians to add and remove. On 13 standard benchmark scenes, TangoGS matches the mean PSNR of the best-performing evaluated baseline, LeGS, with $48\%$ fewer Gaussians. On eight large captures, the same configuration automatically scales to larger models when necessary, achieving the highest mean PSNR among evaluated methods: $0.54$ dB above the runner-up with $2.3\time...
-
----
-
-## 76. Gauss What You Need: Compact Gaussian Splatting Across Scene Scales
-
-- **作者**: Afif Boudaoud, Jiayi Liu, Alexandru Calotoiu, Torsten Hoefler
-- **发布时间**: 2026-09-25
-- **arXiv链接**: [arXiv:2609.31248v1](http://arxiv.org/abs/2609.31248v1)
-- **英文摘要**: 3D Gaussian Splatting reconstructs a scene as a collection of Gaussian primitives from a set of posed photographs called the capture. The number of primitives used to represent the scene affects reconstruction quality, storage, and rendering cost. How to select this number automatically across capture scales remains unresolved: configurations effective on standard benchmarks can leave larger captures with too few Gaussians to reconstruct fine details. We observe that the surface to represent, given by the capture's extent and resolution, is known before training, whereas its content complexity becomes apparent during training, through the reconstruction quality on the training views. We introduce TangoGS, which combines capture-derived model sizing with training-based adaptation: the capture determines the scale of the model, and training feedback determines its final size within that scale. Before training, TangoGS derives a learning allowance for model growth from the capture's total pixels after discounting views that re-observe the same scene points. During training, reconstruction quality guides how many Gaussians to add and remove. On 13 standard benchmark scenes, TangoGS matches the mean PSNR of the best-performing evaluated baseline, LeGS, with $48\%$ fewer Gaussians. On eight large captures, the same configuration automatically scales to larger models when necessary, achieving the highest mean PSNR among evaluated methods: $0.54$ dB above the runner-up with $2.3\time...
-
----
-
-## 77. Towards Practical Compression of 3D Gaussian Splatting
+## 55. Towards Practical Compression of 3D Gaussian Splatting
 
 - **作者**: Pengpeng Yu, Yueru Chen, Fei Song et al.
 - **发布时间**: 2026-09-24
@@ -734,7 +530,7 @@
 
 ---
 
-## 78. From Scattered Gaussians to Structured Maps: Efficient Gaussian Splatting Coding via Dual-phase Morton Sorting
+## 56. From Scattered Gaussians to Structured Maps: Efficient Gaussian Splatting Coding via Dual-phase Morton Sorting
 
 - **作者**: Bolin Chen, Shanzhi Yin, Ru-Ling Liao, Yibo Fan, Yan Ye
 - **发布时间**: 2026-09-24
@@ -743,7 +539,7 @@
 
 ---
 
-## 79. Only What Was Seen: Observation-Gram Compaction of View-Dependent Appearance in 3D Gaussian Splatting
+## 57. Only What Was Seen: Observation-Gram Compaction of View-Dependent Appearance in 3D Gaussian Splatting
 
 - **作者**: Krzysztof Pietroszek
 - **发布时间**: 2026-09-24
@@ -753,36 +549,7 @@
 
 ---
 
-## 80. Towards Practical Compression of 3D Gaussian Splatting
-
-- **作者**: Pengpeng Yu, Yueru Chen, Fei Song et al.
-- **发布时间**: 2026-09-24
-- **arXiv链接**: [arXiv:2609.30245v1](http://arxiv.org/abs/2609.30245v1)
-- **代码链接**: [GitHub](https://github.com/pengpeng-yu/COSA-GS)
-- **英文摘要**: 3D Gaussian Splatting (3DGS) enables high-quality novel-view synthesis but requires substantial storage. Existing compression methods often rely on spatial context modeling over irregular 3D representations, increasing the complexity of training and coding. Meanwhile, floating-point context inference can introduce numerical inconsistencies across platforms, causing entropy-decoding failures. To address these practical challenges, we propose COSA-GS, which constructs context without spatial aggregation through anchor-wise causal factorization. Specifically, we use geometry context derived from each anchor's coordinates to model a compact learnable anchor latent. The anchor latent is then fused with the geometry context to form an anchor context for attribute coding. The resulting context model features a simple architecture composed solely of linear transformations and activations. We train COSA-GS using rate--distortion optimization with adaptive Gaussian pruning. Further, we develop quantization-aware training and integer inference for the context model to achieve bit-exact consistency of entropy-decoded symbols across platforms. Experiments demonstrate that COSA-GS achieves state-of-the-art compression performance while retaining fast and consistent cross-platform decoding, providing a simple yet effective framework for practical 3DGS compression. Code is available at https://github.com/pengpeng-yu/COSA-GS.
-
----
-
-## 81. From Scattered Gaussians to Structured Maps: Efficient Gaussian Splatting Coding via Dual-phase Morton Sorting
-
-- **作者**: Bolin Chen, Shanzhi Yin, Ru-Ling Liao, Yibo Fan, Yan Ye
-- **发布时间**: 2026-09-24
-- **arXiv链接**: [arXiv:2609.29041v1](http://arxiv.org/abs/2609.29041v1)
-- **英文摘要**: 3D Gaussian Splatting (3DGS) enables high fidelity novel view synthesis but suffers from excessive storage and bandwidth requirements due to its unstructured representation. To address this, a projection based video coding framework has emerged as a leading approach, supported by MPEG's ongoing standardization, where 3DGS attributes are converted into 2D maps to take advantage of efficient compression using established video codecs such as HEVC and VVC. However, the effectiveness of this approach depends heavily on the spatial coherence of the projected video, which current sorting strategies such as PLAS and Morton ordering fail to preserve adequately, either incurring high computational cost or achieving limited correlation retention. To overcome these limitations, we propose a dual phase Morton spatial sorting algorithm that improves both coding efficiency and processing speed. In the first phase, Morton based 1D indexing is applied to high dimensional attributes to enhance spatial locality. The second phase further refines layout continuity through a structured 2D Morton mapping table that enforces spatial adjacency. This hierarchical strategy generates highly regular, block wise feature maps with strong local correlation, making them well suited for compression via conventional block based coding tools. Experimental results show that our method significantly outperforms existing approaches in both compression performance and runtime efficiency, providing a practical and ...
-
----
-
-## 82. Only What Was Seen: Observation-Gram Compaction of View-Dependent Appearance in 3D Gaussian Splatting
-
-- **作者**: Krzysztof Pietroszek
-- **发布时间**: 2026-09-24
-- **arXiv链接**: [arXiv:2609.28997v1](http://arxiv.org/abs/2609.28997v1)
-- **说明**: 22 pages, 6 figures
-- **英文摘要**: Most of the memory of a 3D Gaussian Splatting model holds spherical-harmonic colour coefficients, yet each Gaussian is seen only from the narrow cone of directions of the training cameras. We turn this into a distortion metric that other compressors can adopt: a per-Gaussian observation Gram matrix, accumulated from viewing directions and blending weights, is the exact first-order map from coefficient changes to squared image error and needs only the model and the camera poses. Under it, degree reduction becomes a closed-form projection that generalises truncation, degree allocation a Lagrangian rate-distortion problem, and vector quantisation the matrix-weighted Lloyd algorithm, of which Compressed3D's quantiser is the scalar case. Swapped into Compressed3D with everything else unchanged, the metric raises PSNR by +0.49 dB before fine-tuning, with SSIM and LPIPS following, and at matched rate still gains +0.32 dB without a single training image. A training-free stack built on the metric alone is 15% smaller than the image-free GSICO at equal quality on Mip-NeRF 360.
-
----
-
-## 83. LiteTex-GS: Fast and Lightweight Texturing for Gaussian Splatting
+## 58. LiteTex-GS: Fast and Lightweight Texturing for Gaussian Splatting
 
 - **作者**: Zhiwei Li, Yijia Guo, Yishi Lu et al.
 - **发布时间**: 2026-09-20
@@ -792,17 +559,7 @@
 
 ---
 
-## 84. LiteTex-GS: Fast and Lightweight Texturing for Gaussian Splatting
-
-- **作者**: Zhiwei Li, Yijia Guo, Yishi Lu et al.
-- **发布时间**: 2026-09-20
-- **arXiv链接**: [arXiv:2609.23380v1](http://arxiv.org/abs/2609.23380v1)
-- **说明**: 11 pages, 6 figures. Accepted to Pacific Graphics 2026 (Journal Track)
-- **英文摘要**: Gaussian Splatting has enabled real-time novel view synthesis, but its tightly coupled geometry and appearance representation often require a large number of primitives to reproduce high-frequency texture details, leading to substantial memory and optimization costs. Recent textured 2D Gaussian methods alleviate this limitation by attaching texture maps to Gaussian primitives. However, bridging the fundamental structural gap between discrete Gaussians and continuous 2D grids requires complex parameterizations that introduce severe computational overhead. This overhead fundamentally compromises the original efficiency of Gaussian Splatting, making the balance between detailed texturing and computational agility an unresolved challenge. To address these challenges, we propose LiteTex-GS, a fast and lightweight texturing framework for Gaussian Splatting. Our method initializes an extremely compact representation, assigning minimal local texture to each Gaussian and progressively allocates higher resolution only to primitives with significant reconstruction errors. To maintain a streamlined geometric scaffold, we introduce a contribution- and area-aware pruning strategy that eliminates low-utility Gaussians. Furthermore, to mitigate the gradient dilution caused by texture upsampling, we design a resolution-aware update rule that preserves rapid and stable convergence. Extensive experiments on standard novel view synthesis benchmarks demonstrate that our method achieves competitiv...
-
----
-
-## 85. Quality Assessment of 3D Gaussian Splatting: Distortions, Benchmarks, and Open Challenges
+## 59. Quality Assessment of 3D Gaussian Splatting: Distortions, Benchmarks, and Open Challenges
 
 - **作者**: Shuai Liu, Binqiang Liu, Qingyu Mao et al.
 - **发布时间**: 2026-09-19
@@ -812,7 +569,7 @@
 
 ---
 
-## 86. Compressing 3D Gaussian Splatting via Cross-Representation Priors
+## 60. Compressing 3D Gaussian Splatting via Cross-Representation Priors
 
 - **作者**: Yezheng Zhang, Huanxiong Liang, Chuqin Zhou, Guo Lu, Wenjun Zhang
 - **发布时间**: 2026-09-19
@@ -822,27 +579,7 @@
 
 ---
 
-## 87. Quality Assessment of 3D Gaussian Splatting: Distortions, Benchmarks, and Open Challenges
-
-- **作者**: Shuai Liu, Binqiang Liu, Qingyu Mao et al.
-- **发布时间**: 2026-09-19
-- **arXiv链接**: [arXiv:2609.23027v1](http://arxiv.org/abs/2609.23027v1)
-- **说明**: Published in: 2026 11th International Conference on Image, Vision and Computing (ICIVC)
-- **英文摘要**: 3D Gaussian Splatting (3DGS) has become a practical scene representation for real-time novel-view rendering, compression, and immersive content delivery. However, its quality assessment still largely follows rendered-view proxy protocols that sample camera poses, render images or videos, and apply inherited image and video quality metrics. While convenient, this practice does not fully capture 3DGS-native degradations that originate from Gaussian primitive distributions, splatting and visibility behavior, and trajectory-dependent artifacts. This survey reviews recent 3DGS quality assessment studies from four perspectives, covering distortion characteristics, subjective benchmarks, objective metric reliability, and emerging directions for native 3DGS evaluation. Across the literature, we find that different benchmarks construct different notions of quality, and that metric effectiveness is highly protocol dependent, varying with distortion sources, stimulus formats, and view and trajectory sampling. Finally, we summarize open challenges and outline practical guidelines for building more comparable and representative 3DGS-QA evaluations.
-
----
-
-## 88. Compressing 3D Gaussian Splatting via Cross-Representation Priors
-
-- **作者**: Yezheng Zhang, Huanxiong Liang, Chuqin Zhou, Guo Lu, Wenjun Zhang
-- **发布时间**: 2026-09-19
-- **arXiv链接**: [arXiv:2609.23005v1](http://arxiv.org/abs/2609.23005v1)
-- **说明**: 14 pages, 8 figures. Accepted for publication in IEEE Transactions on Image Processing
-- **英文摘要**: 3D Gaussian Splatting (3DGS) enables high-quality novel view synthesis but incurs high storage and transmission costs due to dense Gaussian primitives. Recent anchor-based compression reduces per-primitive redundancy, yet redundancy across anchors remains largely unexploited. We propose CRP-GS (Cross-Representation Priors for Gaussian Splatting), a rate-distortion optimized compression framework that leverages cross-representation priors to improve anchor-level entropy modeling. First, a Correspondence-Oriented Hierarchical Structure (COHS) organizes anchors by feature correspondence rather than spatial proximity, constructing root-leaf dependencies so that selected anchors can act as informative priors to conditionally encode others, yielding more accurate likelihood prediction and lower conditional entropy. Second, Shared Feature Aggregation (SFA) extracts globally shared features from a contextual hash grid and injects them into anchor representations, factoring out scene-consistent low-frequency information that would otherwise be redundantly embedded in individual anchors. Both modules are trained under a unified rate-distortion objective to balance bitrate reduction and rendering fidelity. Experiments across multiple benchmarks show that CRP-GS achieves a favorable overall rate-distortion trade-off, yielding around 30% average bitrate reduction compared to anchor-based baselines while maintaining comparable rendering quality.
-
----
-
-## 89. GS-PQM: A Parameter-Domain Quality Metric for Compressed Gaussian Splatting
+## 61. GS-PQM: A Parameter-Domain Quality Metric for Compressed Gaussian Splatting
 
 - **作者**: Pedro Martin, António Rodrigues, João Ascenso, Maria Paula Queluz
 - **发布时间**: 2026-09-18
@@ -851,16 +588,7 @@
 
 ---
 
-## 90. GS-PQM: A Parameter-Domain Quality Metric for Compressed Gaussian Splatting
-
-- **作者**: Pedro Martin, António Rodrigues, João Ascenso, Maria Paula Queluz
-- **发布时间**: 2026-09-18
-- **arXiv链接**: [arXiv:2610.00195v1](http://arxiv.org/abs/2610.00195v1)
-- **英文摘要**: Recent advances in Gaussian Splatting (GS) compression have enabled substantial reductions in GS model size. Reliable objective quality assessment is therefore essential for comparing compression methods and guiding the development of more efficient GS codecs. Existing GS quality assessment typically relies on image and video quality metrics, requiring rendering of predefined viewpoints and making the quality estimate dependent on the selected views. This paper introduces GS-PQM, a novel full-reference quality metric for post-training GS compression that operates directly in the GS parameter domain. GS-PQM estimates perceptual quality from a set of parameter-domain distortion errors using a Support Vector Regression model. Experimental results show that GS-PQM outperforms 25 existing image, video, and point-cloud quality metrics in assessing compressed GS content, providing an accurate and computationally efficient alternative to rendering-based quality assessment.
-
----
-
-## 91. PhGS: Post-Hoc Pruning and Refinement of Single-View Feed-Forward 3D Gaussian Reconstructions
+## 62. PhGS: Post-Hoc Pruning and Refinement of Single-View Feed-Forward 3D Gaussian Reconstructions
 
 - **作者**: Rinto Yagawa, Han Cheng, Dieter Schmalstieg, Hideo Saito, Shohei Mori
 - **发布时间**: 2026-09-17
@@ -869,16 +597,7 @@
 
 ---
 
-## 92. PhGS: Post-Hoc Pruning and Refinement of Single-View Feed-Forward 3D Gaussian Reconstructions
-
-- **作者**: Rinto Yagawa, Han Cheng, Dieter Schmalstieg, Hideo Saito, Shohei Mori
-- **发布时间**: 2026-09-17
-- **arXiv链接**: [arXiv:2609.20623v1](http://arxiv.org/abs/2609.20623v1)
-- **英文摘要**: Recent single-view feed-forward 3D Gaussian Splatting (3DGS) generation predicts a fixed number of Gaussians per camera ray, introducing severe spatial redundancy. Most existing compaction strategies target multi-view setups to exploit cross-view consistency and are incompatible with single-image models. Instead of retraining the base feed-forward network to directly output compact representations, our insight is to keep the base models frozen and apply post-hoc pruning and recurrent refinement to the generated Gaussians. Consequently, we propose a backbone-agnostic compaction pipeline for single-view feed-forward 3DGS that couples an importance-score-based pruning mechanism with a trainable, lightweight recurrent refinement module, which iteratively updates the surviving primitives to restore image quality. Our results demonstrate seamless integration with existing baselines while preserving novel-view rendering fidelity and achieving high memory reduction. Furthermore, our method supports flexible inference-time keep ratios for application needs.
-
----
-
-## 93. MoQSplat: Adaptive Progressive Streaming of 3D Gaussian Splatting via MoQ
+## 63. MoQSplat: Adaptive Progressive Streaming of 3D Gaussian Splatting via MoQ
 
 - **作者**: Emanuele Artioli, Mohammadreza Ghafari, Md Tariqul Islam et al.
 - **发布时间**: 2026-09-16
@@ -889,18 +608,7 @@
 
 ---
 
-## 94. MoQSplat: Adaptive Progressive Streaming of 3D Gaussian Splatting via MoQ
-
-- **作者**: Emanuele Artioli, Mohammadreza Ghafari, Md Tariqul Islam et al.
-- **发布时间**: 2026-09-16
-- **arXiv链接**: [arXiv:2609.18624v1](http://arxiv.org/abs/2609.18624v1)
-- **代码链接**: [GitHub](https://github.com/emanuele-artioli/MoQSplat)
-- **说明**: 7 pages. Accepted at IEEE MMSP 2026 (Istanbul, 22-24 September 2026). First three authors contributed equally. Code: https://github.com/emanuele-artioli/MoQSplat
-- **英文摘要**: 3D Gaussian Splatting (3DGS) enables photorealistic novel view synthesis, but transmitting gigabyte-scale scene data remains challenging for immersive applications. Traditional HTTP Adaptive Streaming over TCP introduces Head-of-Line (HOL) blocking and coarse segmenting ill-suited to fine-grained 3DGS delivery. We propose MoQSplat, which maps 3DGS content onto the Media over QUIC (MoQ) transport hierarchy. MoQSplat partitions scenes into spatial Tracks, clusters splats into semantically coherent Groups, and constructs progressive-quality Subgroups mapped to independent QUIC streams to eliminate connection-level HOL blocking. Using a stateless, subscriber-driven adaptation loop, clients dynamically request spatial regions and quality tiers based on six degrees of freedom (6-DoF) frustum visibility, distance, and foveal alignment. We evaluate the core components on a prototype implementation, showing that opacity-based pruning outperforms scale-based pruning for progressive delivery. The source code is available at https://github.com/emanuele-artioli/MoQSplat.
-
----
-
-## 95. DecoGS: Adaptive Static-Dynamic Decoupling of 3D Gaussians for Free-Viewpoint Video Streaming
+## 64. DecoGS: Adaptive Static-Dynamic Decoupling of 3D Gaussians for Free-Viewpoint Video Streaming
 
 - **作者**: Idil Sulo, Alexey Supikov, Ilke Demir, Sainan Liu
 - **发布时间**: 2026-09-15
@@ -909,16 +617,7 @@
 
 ---
 
-## 96. DecoGS: Adaptive Static-Dynamic Decoupling of 3D Gaussians for Free-Viewpoint Video Streaming
-
-- **作者**: Idil Sulo, Alexey Supikov, Ilke Demir, Sainan Liu
-- **发布时间**: 2026-09-15
-- **arXiv链接**: [arXiv:2609.17230v1](http://arxiv.org/abs/2609.17230v1)
-- **英文摘要**: Streaming 3D reconstruction demands both speed and temporal fidelity, goals that existing methods undermine by updating every Gaussian every frame, even in static regions. We present DecoGS, a method for efficient online training of 3D Gaussians from streaming videos. Unlike prior methods that update the entire scene indiscriminately, DecoGS introduces an adaptive mechanism that selectively focuses optimization on spatiotemporal regions exhibiting motion or photometric changes. This targeted training strategy eliminates redundant updates that cause flickering and drift in nominally static regions, while enabling fast, high-fidelity scene updates. The pipeline further integrates region-aware Gaussian management through gradient gating and efficient visibility filtering to maintain temporal coherence and a compact memory footprint. On N3DV and MeetRoom, DecoGS achieves 34.55 and 31.60 dB PSNR respectively, outperforming all streaming and offline baselines, while rendering at 261 FPS with $70\times$ lower temporal flicker than the best prior method, requiring no large-scale pretraining.
-
----
-
-## 97. Deformable 2D Gaussian Splatting for Efficient 4K Video Compression
+## 65. Deformable 2D Gaussian Splatting for Efficient 4K Video Compression
 
 - **作者**: Chenhao Zhang, Fengqing Zhu
 - **发布时间**: 2026-09-12
@@ -927,16 +626,7 @@
 
 ---
 
-## 98. Deformable 2D Gaussian Splatting for Efficient 4K Video Compression
-
-- **作者**: Chenhao Zhang, Fengqing Zhu
-- **发布时间**: 2026-09-12
-- **arXiv链接**: [arXiv:2609.14129v1](http://arxiv.org/abs/2609.14129v1)
-- **英文摘要**: Ultra-High-Definition (UHD) video presents significant challenges for efficient storage and real-time decoding. Learning-based methods, such as Neural Video Compression (NVC) and Implicit Neural Representations (INR), achieve competitive rate-distortion performance but suffer from high decoding latency and excessive memory usage. Meanwhile, Gaussian Splatting has recently attracted attention in the computer graphics community due to its ultra-fast rendering and high-fidelity visual quality. Despite these advantages, its application in video compression remains largely unexplored. To bridge this gap, we propose a real-time video compression framework that represents and compresses a Group of Pictures (GOP) using a coarse-to-fine multi-scale 2D Gaussian Splatting (2DGS) structure coupled with a lightweight deformation network. Experiments demonstrate that our method delivers rate-distortion performance in LPIPS that surpasses H.265 and other state-of-the-art learning-based video compression methods. Our work demonstrates the potential of Gaussian Splatting as a practical solution for efficient high-resolution video compression.
-
----
-
-## 99. CVT-GS: Learning to Simplify 3D Gaussian Splatting with Centroidal Voronoi Tessellation
+## 66. CVT-GS: Learning to Simplify 3D Gaussian Splatting with Centroidal Voronoi Tessellation
 
 - **作者**: Bingxian Li, Yilong Li, Jingliang Peng et al.
 - **发布时间**: 2026-09-08
@@ -945,7 +635,7 @@
 
 ---
 
-## 100. EdMCGS: Event-Driven Markov Chain Gaussian Splatting for Extreme-Low-Frame-Rate Dynamic Scene Reconstruction
+## 67. EdMCGS: Event-Driven Markov Chain Gaussian Splatting for Extreme-Low-Frame-Rate Dynamic Scene Reconstruction
 
 - **作者**: Yuzhong Wang, Wenmin Wang, Xinxing Yu
 - **发布时间**: 2026-09-08
@@ -956,27 +646,7 @@
 
 ---
 
-## 101. CVT-GS: Learning to Simplify 3D Gaussian Splatting with Centroidal Voronoi Tessellation
-
-- **作者**: Bingxian Li, Yilong Li, Jingliang Peng et al.
-- **发布时间**: 2026-09-08
-- **arXiv链接**: [arXiv:2609.08730v1](http://arxiv.org/abs/2609.08730v1)
-- **英文摘要**: While 3D Gaussian Splatting (3DGS) has emerged as a powerful representation for real-time novel view synthesis, rendering high-fidelity scenes often relies on a massive number of Gaussian primitives, incurring substantial storage and computational overhead. Existing simplification techniques are largely intrusive, requiring training-time pruning, architectural modifications, or computationally expensive per-scene fine-tuning. These drawbacks limit their deployment on off-the-shelf pretrained models. In this paper, we propose CVT-GS, a novel optimization-free post-hoc simplification framework that directly compresses trained 3DGS scenes without sacrificing visual fidelity. Our approach first constructs spatially coherent cells over Gaussian centers via a geometry-aware Centroidal Voronoi Tessellation (CVT). Subsequently, a lightweight neural cell merger predicts the geometry and appearance of a single, highly representative Gaussian primitive for each cell under differentiable rendering supervision. By formulating simplification as a rendering-aware many-to-one merging process rather than naive primitive pruning, CVT-GS outputs a standard 3DGS scene that is seamlessly compatible with existing renderers. Experiments on various datasets demonstrate the superiority of our method. Notably, when achieving a 100-fold reduction in Gaussian points, our method operates 12 times faster than state-of-the-art methods while improving the PSNR by 1.3 dB.
-
----
-
-## 102. EdMCGS: Event-Driven Markov Chain Gaussian Splatting for Extreme-Low-Frame-Rate Dynamic Scene Reconstruction
-
-- **作者**: Yuzhong Wang, Wenmin Wang, Xinxing Yu
-- **发布时间**: 2026-09-08
-- **arXiv链接**: [arXiv:2609.08332v1](http://arxiv.org/abs/2609.08332v1)
-- **代码链接**: [GitHub](https://github.com/joseclipse/EdMCGS)
-- **说明**: 29 pages, 3 figures
-- **英文摘要**: We present EdMCGS (Event-driven Markov chain Gaussian Splatting), an end-to-end method for reconstructing dynamic 3D scenes from extreme-low-frame-rate RGB together with an event stream, which can then be rendered at any intermediate timestamp. Methods relying solely on RGB images generate numerous artifacts due to the lack of evidence from between consecutive frames. To supply this missing evidence, we model the scene motion as an event-driven Markov chain, in which the sparse RGB frames anchor the state at their own timestamps while the events recorded within an interval drive the transition across it. Since the transition reads the events of the current interval, it remains active at inference and produces the in-between motion of the 3D Gaussians directly from the events rather than by interpolation, which sets our method apart from prior work that uses events only as training-time supervision. The state is carried by a compact set of control points, each driven by the events sampled in the neighborhood of its own image projection, and a temporal local isometry term keeps the propagated motion locally rigid. Experiments on synthetic and real-world scenes show that EdMCGS outperforms both RGB-based and event-based baselines, while rendering in real time with far fewer Gaussians than the strongest event-based baseline. We release our source code and a new dataset at https://github.com/joseclipse/EdMCGS.
-
----
-
-## 103. FujinSplat: Seeing Through Smoke with RAW-Domain Gaussian Splatting
+## 68. FujinSplat: Seeing Through Smoke with RAW-Domain Gaussian Splatting
 
 - **作者**: Gengjia Chang, Ziteng Cui, Shuhong Liu
 - **发布时间**: 2026-09-05
@@ -987,18 +657,7 @@
 
 ---
 
-## 104. FujinSplat: Seeing Through Smoke with RAW-Domain Gaussian Splatting
-
-- **作者**: Gengjia Chang, Ziteng Cui, Shuhong Liu
-- **发布时间**: 2026-09-05
-- **arXiv链接**: [arXiv:2609.06017v3](http://arxiv.org/abs/2609.06017v3)
-- **代码链接**: [GitHub](https://github.com/I2WM/FujinSplat)
-- **说明**: 20 pages, 11 figures, including supplementary material. Updated author affiliations and funding acknowledgments; scientific content unchanged. Code: https://github.com/I2WM/FujinSplat
-- **英文摘要**: The appearance of a smoky scene is shaped by two processes that a camera records together: the participating medium alters scene radiance in a view-dependent way, and the image signal processor (ISP) then remaps the result through a nonlinear tone and color transformation. Recovering a clean 3D scene requires separating both. Per-view sRGB dehazing acts only after the ISP has entangled them; standard 3D reconstruction ignores the medium and absorbs it into scene geometry and radiance. FujinSplat addresses the problem in the RAW domain, where the two processes remain separable. A per-scene Base ISP is fitted from the scene's hazy RAW captures to its own camera renderings and then frozen, providing a fixed photometric anchor that performs no dehazing. Analyzing expert corrections reveals a compact, low-dimensional correction space identifiable from RAW alone. FujinSplat therefore fits per-view action answers at the training poses and trains a single scene-agnostic controller to regress them from RAW; the corrected views supervise one static 3D Gaussian representation, jointly with a bounded per-view residual that reconciles cross-view photometric inconsistencies. On the RealX3D real-world smoke benchmark FujinSplat clearly outperforms the strongest comparable baseline, ahead of both physics-based reconstruction and restoration-then-3DGS pipelines. Code is available at https://github.com/I2WM/FujinSplat.
-
----
-
-## 105. Compact Neural Appearance Models for Efficient Gaussian Splatting
+## 69. Compact Neural Appearance Models for Efficient Gaussian Splatting
 
 - **作者**: Florian Hahlbohm, Jorge Condor, Linus Franke, Martin Eisemann, Marcus Magnor
 - **发布时间**: 2026-09-04
@@ -1008,17 +667,7 @@
 
 ---
 
-## 106. Compact Neural Appearance Models for Efficient Gaussian Splatting
-
-- **作者**: Florian Hahlbohm, Jorge Condor, Linus Franke, Martin Eisemann, Marcus Magnor
-- **发布时间**: 2026-09-04
-- **arXiv链接**: [arXiv:2609.05255v1](http://arxiv.org/abs/2609.05255v1)
-- **说明**: Project page: https://fhahlbohm.github.io/efficient-gaussian-appearance
-- **英文摘要**: Explicit primitive-based radiance fields such as 3D Gaussian Splatting typically model view-dependent appearance using low-order spherical harmonics (SH). Although efficient to evaluate, SH coefficients dominate per-primitive storage and memory traffic, while their band-limited basis restricts angular detail. We present a thorough, end-to-end comparison of SH and recent spherical appearance models and introduce an implicit alternative that decodes compact per-primitive latent codes using a tiny shared MLP. We integrate all models into the same optimized pipeline, fusing their forward and backward passes into a differentiable CUDA rasterizer and provide a portable WebGL viewer for laptop and mobile GPUs. Our evaluation across reconstruction quality, memory use, and optimization and rendering performance shows that recent spherical models offer the strongest overall quality-efficiency trade-off. Our neural representation is the most compact model evaluated and, compared to third-degree SH, reduces the per-primitive appearance footprint from 192 to 28 bytes, accelerates optimization by 1.3$\times$, while improving reconstruction quality. We further analyze how appearance parametrization shapes optimization, identifying differences in recovered geometry and the tendency of expressive models to absorb non-static scene content. Together, our framework and analysis provide practical guidance for replacing SH beyond what image metrics alone can capture.
-
----
-
-## 107. Atlas: Algorithm-Hardware Co-Design for On-Device City-Scale 3D Gaussian Splatting in VR
+## 70. Atlas: Algorithm-Hardware Co-Design for On-Device City-Scale 3D Gaussian Splatting in VR
 
 - **作者**: He Zhu, Zheng Liu, Xingyang Li et al.
 - **发布时间**: 2026-09-02
@@ -1027,7 +676,7 @@
 
 ---
 
-## 108. CC-4DGS: Computational Deformation and Point-Cloud Compression for Storage-Efficient Dynamic Gaussian Splatting
+## 71. CC-4DGS: Computational Deformation and Point-Cloud Compression for Storage-Efficient Dynamic Gaussian Splatting
 
 - **作者**: Kyungdae Park, Chae Eun Rhee
 - **发布时间**: 2026-09-02
@@ -1037,26 +686,7 @@
 
 ---
 
-## 109. Atlas: Algorithm-Hardware Co-Design for On-Device City-Scale 3D Gaussian Splatting in VR
-
-- **作者**: He Zhu, Zheng Liu, Xingyang Li et al.
-- **发布时间**: 2026-09-02
-- **arXiv链接**: [arXiv:2609.02352v1](http://arxiv.org/abs/2609.02352v1)
-- **英文摘要**: 3D Gaussian splatting (3DGS) has drawn significant attention in the architectural community recently. However, enabling city scale 3DGS on mobile VR devices remains challenging, as the memory requirement of large scale scenes far exceeds the memory capacity of today's mobile GPUs. This paper presents Atlas, an on device city scale 3DGS rendering framework that enables scalable rendering without runtime Internet access. The key insight is that although the full 3DGS model is massive, each frame only requires a small subset of Gaussians under the current pose and level of detail requirement. Based on this insight, Atlas introduces a hierarchical memory offloading mechanism that dynamically loads only necessary Gaussian data into device memory. To further improve performance, Atlas proposes temporal aware LoD search and stereo rasterization to avoid redundant computation in VR. We further show that our technique can be integrated with existing 3DGS accelerators with negligible hardware overhead. Overall, Atlas achieves 18.5x speedup over the GPU baseline and 3.9x speedup over the state of the art 3DGS accelerators, with 92.4% energy savings.
-
----
-
-## 110. CC-4DGS: Computational Deformation and Point-Cloud Compression for Storage-Efficient Dynamic Gaussian Splatting
-
-- **作者**: Kyungdae Park, Chae Eun Rhee
-- **发布时间**: 2026-09-02
-- **arXiv链接**: [arXiv:2609.02184v1](http://arxiv.org/abs/2609.02184v1)
-- **说明**: 16 pages, 8 figures, and 9 tables. Published in IEEE Transactions on Visualization and Computer Graphics. Code is available at https://github.com/KyungdaePark/CC-4DGS
-- **英文摘要**: Dynamic four-dimensional (4D) Gaussian Splatting has emerged as a powerful explicit representation for high-quality view synthesis, yet existing methods still require tens to hundreds of megabytes per scene due to their heavy reliance on large multi-resolution hash tables and high-dimensional Gaussian attributes. This paper presents CC-4DGS, a storage-efficient and scalable framework that rethinks both deformation modeling and canonical attribute storage. First, we introduce a computational deformation field (CDF) that replaces large multi-resolution learnable hash tables with deterministic dense hash encoding and compact neural decoders, enabling on-the-fly synthesis of deformation features while reducing deformation storage to only 1--3 MB per scene. Second, we propose a compression of canonical point-cloud attributes (CCA) pipeline that compresses high-dimensional spherical harmonic appearance terms and auxiliary Gaussian attributes via conditional autoencoding, selective quantization, and residual codebooks, achieving 3--5$\times$ point-cloud reduction with negligible quality loss. Together, these components yield a unified representation that preserves real-time rendering performance while reducing total storage to 20--30 MB. Extensive experiments across the N3DV and Technicolor Light Field datasets demonstrate that CC-4DGS achieves reconstruction accuracy comparable to state-of-the-art methods such as Swift4D, while offering significantly improved storage efficiency and...
-
----
-
-## 111. VCAR: Training-Free 3DGS Segmentation via View Completeness and Axis-Aware Boundary Refinement
+## 72. VCAR: Training-Free 3DGS Segmentation via View Completeness and Axis-Aware Boundary Refinement
 
 - **作者**: Kun Cao, Di Wang, Haibin Zhu et al.
 - **发布时间**: 2026-08-31
@@ -1067,18 +697,7 @@
 
 ---
 
-## 112. VCAR: Training-Free 3DGS Segmentation via View Completeness and Axis-Aware Boundary Refinement
-
-- **作者**: Kun Cao, Di Wang, Haibin Zhu et al.
-- **发布时间**: 2026-08-31
-- **arXiv链接**: [arXiv:2608.30870v1](http://arxiv.org/abs/2608.30870v1)
-- **代码链接**: [GitHub](https://github.com/DDKK0526/VCAR)
-- **说明**: Accepted to the 34th ACM International Conference on Multimedia (MM '26). 16 pages, 11 figures, including supplementary material
-- **英文摘要**: Semantic segmentation in 3D Gaussian Splatting (3DGS) is crucial for advancing 3D scene understanding. Existing methods predominantly rely on feature distillation, which incurs substantial per-scene training overhead and often yields blurred segmentation boundaries. We identify that these boundary artifacts are driven in part by insufficient viewpoint coverage and boundary overflow of anisotropic Gaussian primitives. To address these challenges, we propose VCAR, a training-free coarse-to-fine segmentation strategy based on View Completeness and Axis-aware Boundary Refinement. In the coarse stage, a visibility-based weighted multi-view voting scheme rapidly localizes the target. In the fine stage, an object-centric sphere derived from the coarse result generates supplementary viewpoints via Spherical Spiral Sampling (SSS), allowing multi-view voting on the augmented views to precisely refine object boundaries and suppress irrelevant 3D Gaussians. Moreover, we introduce Axis-aware Boundary Refinement (ABR) to mitigate artifacts from anisotropic primitives. By decomposing the projected 2D covariance into per-axis contributions, ABR identifies the dominant axis responsible for boundary leakage and applies targeted anisotropic compression exclusively along that axis. Extensive experiments on NVOS and LERF demonstrate that VCAR achieves state-of-the-art segmentation accuracy and efficiency without training. Our code is available at https://github.com/DDKK0526/VCAR.
-
----
-
-## 113. Non-Uniform Quantisation for 3DGS Compression
+## 73. Non-Uniform Quantisation for 3DGS Compression
 
 - **作者**: Bert Van hauwermeiren, Patrice Rondao Alface, Adrian Munteanu
 - **发布时间**: 2026-08-28
@@ -1087,7 +706,7 @@
 
 ---
 
-## 114. VersaGauss: A Versatile Framework for Generating Multiphase Dynamics with 3D Gaussians
+## 74. VersaGauss: A Versatile Framework for Generating Multiphase Dynamics with 3D Gaussians
 
 - **作者**: Ruijie Su, Lingxiao Yang, Xiaohua Xie, Jianhuang Lai
 - **发布时间**: 2026-08-28
@@ -1097,26 +716,7 @@
 
 ---
 
-## 115. Non-Uniform Quantisation for 3DGS Compression
-
-- **作者**: Bert Van hauwermeiren, Patrice Rondao Alface, Adrian Munteanu
-- **发布时间**: 2026-08-28
-- **arXiv链接**: [arXiv:2608.28272v1](http://arxiv.org/abs/2608.28272v1)
-- **英文摘要**: 3D Gaussian Splatting (3DGS) has emerged as a powerful technique for novel view synthesis, yet its high bitrate requirements pose significant challenges for storage and transmission. To enable practical applications and ensure interoperability within the 3DGS ecosystem, standardised compression formats are essential. In this paper, we propose a novel non-uniform quantisation scheme specifically tailored for 3DGS models. Our approach adapts to the underlying data distribution by applying importance-weighted quantisation and eliminating post-voxelisation redundancy through importance weighted merging. Extensive evaluations on benchmark datasets demonstrate that our method achieves state-of-the-art compression performance. Furthermore, the proposed scheme is compatible with any point-cloud-based representation and is intended as a formal contribution to the upcoming MPEG 3DGS compression standardisation activities.
-
----
-
-## 116. VersaGauss: A Versatile Framework for Generating Multiphase Dynamics with 3D Gaussians
-
-- **作者**: Ruijie Su, Lingxiao Yang, Xiaohua Xie, Jianhuang Lai
-- **发布时间**: 2026-08-28
-- **arXiv链接**: [arXiv:2608.28069v1](http://arxiv.org/abs/2608.28069v1)
-- **代码链接**: [GitHub](https://github.com/Elowen-surj/VersaGauss)
-- **英文摘要**: Recent progress has been made in 3D Gaussian representation for reconstruction, generation, and physical simulation. However, current approaches mainly concentrate on physics-based dynamic generation of solid objects and only handle single-phase collision interactions. We introduce VersaGauss, a unified framework for generation, simulation, and rendering that supports versatile physics-based dynamic generation, particularly for multiphase interactions. Our system takes a few images as input and produces a realistic, physics-driven 3D dynamic scene with multiple objects. To optimize the Gaussian kernel distribution, we develop a particle pruning algorithm. We also propose the Coupled Multiphase Point Method (CMPM) to effectively model and generate multiphase interactions. Additionally, harmonic interpolation within CMPM and a Gaussian evolution strategy are introduced to achieve realistic fluid rendering. Extensive experiments demonstrate that our framework can simulate interactions among various materials such as fluid, rubber, sand, snow, and others. Code is available at https://github.com/Elowen-surj/VersaGauss.
-
----
-
-## 117. KISS-GS: 3D Gaussian Splatting Compression Kept Simple
+## 75. KISS-GS: 3D Gaussian Splatting Compression Kept Simple
 
 - **作者**: Wieland Morgenstern, Friedrich Elias Branschke, Florian Fleischmann et al.
 - **发布时间**: 2026-08-27
@@ -1125,16 +725,7 @@
 
 ---
 
-## 118. KISS-GS: 3D Gaussian Splatting Compression Kept Simple
-
-- **作者**: Wieland Morgenstern, Friedrich Elias Branschke, Florian Fleischmann et al.
-- **发布时间**: 2026-08-27
-- **arXiv链接**: [arXiv:2608.26948v1](http://arxiv.org/abs/2608.26948v1)
-- **英文摘要**: Scene reconstruction with 3D Gaussian Splatting (3DGS) has become common, however deployment remains painful as the uncompressed file sizes can be massive. Current 3DGS compression systems combine multiple strategies for file size reduction, which can obscure where gains come from and limit component reuse across training pipelines. To make the gains more transparent, we propose KISS-GS, a modular compression pipeline named after the principle of keeping things simple, designed to decouple compression entirely from training.   Given a 3DGS scene reconstructed with vanilla 3DGS, we are able to reduce it through compaction by 15.7x using a combination of state-of-the-art pruning schemes. Then we encode it into an image-based format designed for simple, ubiquitous decoding. With the SOG-XT format, we propose a novel extension to Self-Organizing Gaussians with two main contributions: (i) Self-organizing 2D Codebooks and (ii) Parallel Representative Assignment Smoothing (PRAS), which leverages the symmetry of quaternion and scale parameterizations to produce 2D attribute grids more amenable to encoding.   This encoding reduces scene size by 6.6x. We show that optional encoding-aware fine-tuning yields a further 2.2x. Across standard 3DGS benchmarks, our simple and modular approach thus achieves a total of 85x to 319x reductions in the size of the scene over uncompressed vanilla 3DGS, setting new benchmarks for real-world scenes and surpassing tightly integrated methods in rate-dis...
-
----
-
-## 119. GaussianDream++: Efficient 3D Gaussian World Modeling for Robotic Manipulation
+## 76. GaussianDream++: Efficient 3D Gaussian World Modeling for Robotic Manipulation
 
 - **作者**: Yuqing Jiang, Zijian Zhang, Weitao Zhou et al.
 - **发布时间**: 2026-08-26
@@ -1144,7 +735,7 @@
 
 ---
 
-## 120. PAGS: Autofocusing Photoacoustic Tomography via Speed-of-Sound-Adaptive Gaussian Splatting
+## 77. PAGS: Autofocusing Photoacoustic Tomography via Speed-of-Sound-Adaptive Gaussian Splatting
 
 - **作者**: Jiarui Ge, Jintao Ma, Bangxu Fan et al.
 - **发布时间**: 2026-08-26
@@ -1154,27 +745,7 @@
 
 ---
 
-## 121. GaussianDream++: Efficient 3D Gaussian World Modeling for Robotic Manipulation
-
-- **作者**: Yuqing Jiang, Zijian Zhang, Weitao Zhou et al.
-- **发布时间**: 2026-08-26
-- **arXiv链接**: [arXiv:2608.25659v1](http://arxiv.org/abs/2608.25659v1)
-- **说明**: 17 pages, 4 figures
-- **英文摘要**: Vision-Language-Action (VLA) policies have advanced language-conditioned robotic manipulation, yet action-imitation objectives provide only weak supervision for metric 3D structure and short-horizon physical evolution. Geometry-enhanced policies mainly improve current-scene grounding, whereas predictive policies often model future dynamics in RGB or latent spaces and may incur substantial deployment cost. GaussianDream demonstrates that training-time current Gaussian reconstruction and future Gaussian prediction provide effective 3D supervision, but its dense VGGT/TGE-based prefix jointly carries state, dynamics, and action-conditioning information. We present \textbf{\methodname}, a compact, policy-native extension that inserts \textbf{World State Tokens} and \textbf{World Prediction Tokens} directly into the VLA backbone. A training-only \textbf{World Representation Head} decodes these tokens into a Current World and coupled Future Prediction over shared Gaussian primitives, while static--dynamic factorization preserves persistent structure and focuses residual motion on interaction-relevant regions. At inference, the head, renderer, auxiliary objectives, and VGGT/TGE pathway are removed, leaving only 20 world tokens without online Gaussian decoding or rollout. \method achieves \textbf{98.6\%} on LIBERO and \textbf{87.8\%} on LIBERO-Plus, with clear gains under Camera and Layout shifts. Real-robot experiments further improve average success from 29.2\% to 52.5\% over reprod...
-
----
-
-## 122. PAGS: Autofocusing Photoacoustic Tomography via Speed-of-Sound-Adaptive Gaussian Splatting
-
-- **作者**: Jiarui Ge, Jintao Ma, Bangxu Fan et al.
-- **发布时间**: 2026-08-26
-- **arXiv链接**: [arXiv:2608.25472v1](http://arxiv.org/abs/2608.25472v1)
-- **说明**: 13 pages, 6 figures
-- **英文摘要**: Photoacoustic computed tomography (PACT) combines optical absorption contrast with acoustic detection for high-resolution deep-tissue imaging. A persistent challenge is that unknown speed-of-sound (SoS) heterogeneity changes acoustic time-of-flight, causing defocusing artifacts when reconstruction assumes a uniform SoS. Existing SoS-adaptive methods either rely on calibrated acoustic priors or optimize dense physical medium models, which becomes expensive and difficult to scale in 3D. We propose PAGS, a differentiable framework for blind autofocusing PACT via speed-of-sound-adaptive Gaussian splatting. PAGS represents the initial pressure field with sparse Gaussian photoacoustic (PA) sources and replaces explicit medium recovery with a compact anisotropic path-averaged SoS (ASoS) field parameterized by spherical harmonic probes. This latent propagation field directly controls source-to-transducer arrival-time alignment, while an analytic Gaussian acoustic projection maps the source representation to transducer signals efficiently. The resulting closed-loop signal-domain optimization jointly updates the Gaussian PA source parameters and the ASoS field from measured data, without calibrated SoS priors. Experiments on simulated and physical phantom data demonstrate improved reconstruction sharpness under heterogeneous acoustic media, robustness to sparse-view sampling, and computational benefits from the analytic Gaussian projection.
-
----
-
-## 123. SACHA: Semantic-Aware Compression for 3D Gaussian Head Avatars
+## 78. SACHA: Semantic-Aware Compression for 3D Gaussian Head Avatars
 
 - **作者**: Zihan Zhang, Shanzhi Yin, Xinju Wu et al.
 - **发布时间**: 2026-08-24
@@ -1183,16 +754,7 @@
 
 ---
 
-## 124. SACHA: Semantic-Aware Compression for 3D Gaussian Head Avatars
-
-- **作者**: Zihan Zhang, Shanzhi Yin, Xinju Wu et al.
-- **发布时间**: 2026-08-24
-- **arXiv链接**: [arXiv:2608.23133v1](http://arxiv.org/abs/2608.23133v1)
-- **英文摘要**: Animatable 3D Gaussian head avatars offer high-fidelity and flexible facial rendering, but typically require substantial storage and transmission costs for numerous Gaussian primitives. Existing Gaussian head avatar methods overlook the visual saliency of different head semantic regions for more appropriate Gaussian primitive allocation, as well as the efficient compression of trained head avatar sequences. To tackle this obstacle, we propose SACHA, a dynamic head avatar compression framework that leverages both semantic-aware density control and appearance-motion decomposition to achieve compact representation and high-quality novel-view rendering of head avatar sequences. Specifically, the semantic-aware density control guides the adaptive allocation of Gaussian primitives across different head regions with region-adaptive densification and pruning. In addition, the appearance-motion decomposed compression further reduces the temporal redundancy of the avatar sequence by transmitting only head-prior parameters for avatar movements. Together, these designs enable a compact representation for efficient transmission of dynamic Gaussian head avatars while preserving visual fidelity. Experiments demonstrate that SACHA achieves a superior rate-distortion performance over existing Gaussian head avatar representation and compression methods while maintaining high-quality novel-view and novel-expression rendering.
-
----
-
-## 125. M$^3$ISR: A Multi-Modal Multi-View Benchmark for 3D/4D Gaussian Splatting and Feedforward Compression
+## 79. M$^3$ISR: A Multi-Modal Multi-View Benchmark for 3D/4D Gaussian Splatting and Feedforward Compression
 
 - **作者**: Xinhui Liu, Lei Liu, Zhenghao Chen et al.
 - **发布时间**: 2026-08-23
@@ -1201,7 +763,7 @@
 
 ---
 
-## 126. Fast and Compact 3D Gaussian Splatting with Polarized Opacity Prior
+## 80. Fast and Compact 3D Gaussian Splatting with Polarized Opacity Prior
 
 - **作者**: Zi-Ming Wang, Kai-Wen Duan, Kowei Huang, Akihiro Sugimoto, Shang-Hong Lai
 - **发布时间**: 2026-08-23
@@ -1210,25 +772,7 @@
 
 ---
 
-## 127. M$^3$ISR: A Multi-Modal Multi-View Benchmark for 3D/4D Gaussian Splatting and Feedforward Compression
-
-- **作者**: Xinhui Liu, Lei Liu, Zhenghao Chen et al.
-- **发布时间**: 2026-08-23
-- **arXiv链接**: [arXiv:2608.22465v1](http://arxiv.org/abs/2608.22465v1)
-- **英文摘要**: High-fidelity free-viewpoint video (FVV) and interactive rendering increasingly rely on explicit Gaussian representations, yet practical deployment remains constrained by representation size, dynamic updates, and computational cost. Existing multi-view video benchmarks provide valuable real-captured content, but they make it difficult to isolate the effects of controlled camera geometry, representation efficiency, and temporal redundancy. We introduce M$^3$ISR, a controlled synthetic benchmark for 3D and 4D Gaussian Splatting (3DGS/4DGS). The benchmark contains 25 scenes from five indoor and outdoor scene groups, two camera/motion configurations, six synchronized 1080p views, and dense ground-truth annotations including RGB, camera parameters, depth, semantic and instance segmentation, and static--dynamic masks. The shared-center camera design intentionally isolates angular view variation and enables controlled evaluation of novel-view synthesis and representation efficiency. We organize M$^3$ISR into five complementary tracks covering 3DGS synthesis, 4DGS synthesis, 4DGS streaming, 3DGS compression, and 4DGS compression. Representative baseline results show small differences in static reconstruction quality but substantial differences in representation storage, while the evaluated streaming methods exhibit substantially higher reported training or reconstruction cost than the corresponding offline dynamic reconstruction baselines. We further define feedforward compression ta...
-
----
-
-## 128. Fast and Compact 3D Gaussian Splatting with Polarized Opacity Prior
-
-- **作者**: Zi-Ming Wang, Kai-Wen Duan, Kowei Huang, Akihiro Sugimoto, Shang-Hong Lai
-- **发布时间**: 2026-08-23
-- **arXiv链接**: [arXiv:2608.22344v1](http://arxiv.org/abs/2608.22344v1)
-- **英文摘要**: 3D Gaussian Splatting (3DGS) achieves state-of-the-art rendering quality at real-time speeds but suffers from "model bloat" - a large number of redundant, low-opacity Gaussians that inflate memory usage and training costs. This inefficiency stems from the standard "densify-then-prune" paradigm, which expands the model aggressively before relying on pruning to achieve compactness. To mitigate this problem, we present an efficient training framework that builds an intrinsically compact representation, replacing the conventional densify-then-prune cycle. Our method leverages a synergistic design: an L2 reconstruction loss to provide error-proportional gradients that stabilize optimization, and a novel Polarized Opacity Prior (POP) to actively manage the Gaussian population. POP steers informative primitives toward full opacity and uninformative ones toward transparency, enabling natural pruning and accelerating rendering through Early Ray Termination. Experiments on three public datasets demonstrate that our approach consistently achieves accelerated 3DGS training with significantly fewer Gaussians while maintaining comparable visual reconstruction quality. These results show that the proposed framework provides a simple and effective path toward fast and inherently compact 3DGS training.
-
----
-
-## 129. GaussianDS: Depth-supervised Semantic Gaussian Splatting for Scene Understanding
+## 81. GaussianDS: Depth-supervised Semantic Gaussian Splatting for Scene Understanding
 
 - **作者**: Yufei Zhang, Chenlu Zhan, Hongwei Wang
 - **发布时间**: 2026-08-22
@@ -1237,16 +781,7 @@
 
 ---
 
-## 130. GaussianDS: Depth-supervised Semantic Gaussian Splatting for Scene Understanding
-
-- **作者**: Yufei Zhang, Chenlu Zhan, Hongwei Wang
-- **发布时间**: 2026-08-22
-- **arXiv链接**: [arXiv:2609.27850v1](http://arxiv.org/abs/2609.27850v1)
-- **英文摘要**: 3D Gaussian Splatting provides an efficient representation for 3D reconstruction, and recent extensions attach semantic attributes to Gaussians for open-vocabulary scene understanding. However, lifting view-dependent 2D foundation-model outputs into 3D space introduces cross-view inconsistencies and weak geometric grounding, leading to severe semantic drift and boundary leakage. We propose GaussianDS, a depth-supervised semantic 3DGS framework that treats semantic lifting as a supervision-alignment problem and jointly optimizes RGB appearance, rendered depth, and compact semantics from scratch. Specifically, GaussianDS organizes unordered multi-view images into a pose-aware pseudo-video trajectory to propagate view-consistent masks via SAM2. During joint optimization, scale-shift-aligned monocular depth supervision and depth total-variation regularization stabilize Gaussian geometry, while a depth-edge-aware refinement loss explicitly anchors semantic transitions onto physical geometric discontinuities. Extensive evaluations show that our end-to-end framework not only retains high-fidelity 3D reconstruction and real-time rendering, but also establishes superior semantic understanding. GaussianDS sets new state-of-the-art performance on LERF (60.5% mIoU) and 3D-OVS (97.79% mIoU, 90.28% mBIoU) by mitigating semantic leakage, while seamlessly facilitating downstream 3D object removal.
-
----
-
-## 131. DyG$^2$T: Modeling Object Dynamics with 3D Gaussian Temporal-Spatial Particle Graph Transformer
+## 82. DyG$^2$T: Modeling Object Dynamics with 3D Gaussian Temporal-Spatial Particle Graph Transformer
 
 - **作者**: Yansong Wang, Zhaobo Qi, Xinyan Liu et al.
 - **发布时间**: 2026-08-19
@@ -1255,7 +790,7 @@
 
 ---
 
-## 132. CoMVS-GS: Collaborative Multi-View Stereo and 3D Gaussian Splatting for Surface Reconstruction
+## 83. CoMVS-GS: Collaborative Multi-View Stereo and 3D Gaussian Splatting for Surface Reconstruction
 
 - **作者**: Shihan Chen, Junjing Zhang, Qingsong Yan et al.
 - **发布时间**: 2026-08-19
@@ -1264,25 +799,7 @@
 
 ---
 
-## 133. DyG$^2$T: Modeling Object Dynamics with 3D Gaussian Temporal-Spatial Particle Graph Transformer
-
-- **作者**: Yansong Wang, Zhaobo Qi, Xinyan Liu et al.
-- **发布时间**: 2026-08-19
-- **arXiv链接**: [arXiv:2608.18498v1](http://arxiv.org/abs/2608.18498v1)
-- **英文摘要**: Modeling object dynamics from limited visual observations is a fundamental problem for enabling accurate motion trajectory prediction in embodied interaction scenarios. Existing dynamics modeling methods first compress reconstructed particle representations into sparse Key Points and model their evolution using locally constrained interactions, thereby discarding fine-grained local details and obscuring discriminative interaction modeling across spatial and temporal scales, leading to drifting trajectories and inaccurate appearance prediction. To tackle these issues, we propose DyG$^2$T, a dynamics modeling framework that infers object motion trajectories by spatially completing and temporally discriminating Key Point representations and modeling multi-scale interaction over particle graphs. Spatially, DyG$^2$T enriches each Key Point by aggregating neighboring raw particle positions to recover fine-grained local details, while explicitly encoding relative offsets among Key Points to enhance geometric structure perception. Temporally, we introduce a Temporal Disentangling Network (TDN) to identify dominant cross-frame variations in latent space and amplify inter-frame differences, yielding temporally discriminative representations that are subsequently aggregated via Temporal Attention to capture frame-wise temporal evolution cues. For comprehensive interaction modeling, a Particle Graph Transformer leverages global attention to preserve discriminative long-range dependencies...
-
----
-
-## 134. CoMVS-GS: Collaborative Multi-View Stereo and 3D Gaussian Splatting for Surface Reconstruction
-
-- **作者**: Shihan Chen, Junjing Zhang, Qingsong Yan et al.
-- **发布时间**: 2026-08-19
-- **arXiv链接**: [arXiv:2608.18413v1](http://arxiv.org/abs/2608.18413v1)
-- **英文摘要**: 3D Gaussian Splatting enables efficient novel view synthesis, but accurate mesh reconstruction remains difficult in weakly observed and occluded regions, where Gaussian primitives may grow into unstable or geometrically inconsistent structures. We propose CoMVS-GS, a general surface reconstruction framework that combines Multi-View Stereo with Gaussian splatting. CoMVS-GS initializes Gaussian primitives from dense multi-view stereo points with pre-flattened scales and normal-aligned orientations, providing stronger geometric priors than sparse structure-from-motion initialization and reducing ambiguity during early optimization. It further introduces PatchMatch-3DGS Mutual Supervision, where Gaussian-rendered depths and normals initialize PatchMatch refinement, and refined PatchMatch depths supervise Gaussian optimization to improve weakly constrained geometry. For surface extraction, CoMVS-GS replaces truncated signed distance field voxel fusion with a Delaunay graph-cut meshing pipeline, reducing sensitivity to voxel resolution while preserving visibility-consistent surface evidence. Experiments on DTU, GauU-Scene V2, and MatrixCity show that CoMVS-GS remains competitive on object-level reconstruction and improves geometric accuracy and mesh compactness in outdoor scenes while maintaining high rendering quality.
-
----
-
-## 135. QuARC-GS: Quantized Anchored Residual Coding for Compact Dynamic Scene Streaming with Gaussian Splatting
+## 84. QuARC-GS: Quantized Anchored Residual Coding for Compact Dynamic Scene Streaming with Gaussian Splatting
 
 - **作者**: Vu Trung Nghia Nguyen, Yuchen Wang, Kyung Chul Lee, Kevin C. Zhou
 - **发布时间**: 2026-08-18
@@ -1292,7 +809,7 @@
 
 ---
 
-## 136. GroupForward: Building Referable 3D Scenes via Instance-Grouped Feed-Forward Gaussian Splatting
+## 85. GroupForward: Building Referable 3D Scenes via Instance-Grouped Feed-Forward Gaussian Splatting
 
 - **作者**: Qijian Tian, Zimeng Wu, Xuhong Wang, Lizhuang Ma, Xin Tan
 - **发布时间**: 2026-08-18
@@ -1301,7 +818,7 @@
 
 ---
 
-## 137. 3D Gaussian Accelerated Ray Tracing: Fast training through particle-based backward propagation
+## 86. 3D Gaussian Accelerated Ray Tracing: Fast training through particle-based backward propagation
 
 - **作者**: Laurent Vit, Oliver Batchelor, Richard Green
 - **发布时间**: 2026-08-18
@@ -1310,35 +827,7 @@
 
 ---
 
-## 138. QuARC-GS: Quantized Anchored Residual Coding for Compact Dynamic Scene Streaming with Gaussian Splatting
-
-- **作者**: Vu Trung Nghia Nguyen, Yuchen Wang, Kyung Chul Lee, Kevin C. Zhou
-- **发布时间**: 2026-08-18
-- **arXiv链接**: [arXiv:2608.18285v1](http://arxiv.org/abs/2608.18285v1)
-- **说明**: 9 pages, 5 figures, 3 tables
-- **英文摘要**: 3D scene representation techniques such as neural radiance fields (NeRFs) and Gaussian splatting have made substantial progress in novel view synthesis, achieving high-quality renderings from arbitrary view angles. More recently, such techniques have been extended to dynamic 3D scenes; however, achieving sustainable online free-viewpoint video (FVV) streaming remains challenging, especially for longer videos, due to significant storage demands of detailed scene representations and high reconstruction/rendering speed needs. To address these challenges, we propose Quantized Anchored Residual Coding Gaussian Streaming (QuARC-GS), a quantization-aware 4D scene optimization framework for online dynamic scene reconstruction that achieves ultra-high compression while maintaining reconstruction speed and quality. QuARC-GS represents a scene using a single canonical frame and highly compressed per-frame residuals. Specifically, we compress each residual through two complementary strategies targeting motion, appearance, and densification. We introduce quantization-aware anchor deformation, which suppresses insignificant motion updates while preserving meaningful deformations, maintaining reconstruction quality under low-storage streaming. Furthermore, we design a change-gated densification strategy that allocates new Gaussians only in regions exhibiting genuine temporal changes, effectively eliminating redundant appearance updates and reducing storage overhead. Extensive experiments on...
-
----
-
-## 139. GroupForward: Building Referable 3D Scenes via Instance-Grouped Feed-Forward Gaussian Splatting
-
-- **作者**: Qijian Tian, Zimeng Wu, Xuhong Wang, Lizhuang Ma, Xin Tan
-- **发布时间**: 2026-08-18
-- **arXiv链接**: [arXiv:2608.17535v1](http://arxiv.org/abs/2608.17535v1)
-- **英文摘要**: Simultaneously reconstructing and understanding 3D environments is essential for embodied agents. Toward this goal, feed-forward semantic 3D Gaussian Splatting (3DGS) efficiently constructs semantic scene representations from sparse multi-view observations. However, existing methods lack explicit instance discrimination and mainly support category- or phrase-based semantic queries. To this end, we propose GroupForward, an instance-grouped feed-forward Gaussian splatting model that reconstructs geometry, appearance, instance structure, and semantics from sparse, unposed, and uncalibrated multi-view images. Unlike existing methods that attach high-dimensional semantic features to each Gaussian, GroupForward learns compact instance embeddings that group Gaussians into cross-view consistent 3D instances, reformulating feed-forward semantic 3DGS from per-Gaussian semantic feature rendering to instance-level semantic aggregation and propagation. Building on these instance groups, we further propose a Referential Scene Reasoning Framework (RSRF) for complex 3D referring segmentation. RSRF constructs an instance-grouped 3D scene graph and retrieves candidate instances for a given referring expression. A vision-language model then reasons over structured instance evidence and multi-view observations to identify the referred instance among the candidates. RSRF thereby extends language interaction from simple semantic querying to complex referential scene reasoning. Experiments on seman...
-
----
-
-## 140. 3D Gaussian Accelerated Ray Tracing: Fast training through particle-based backward propagation
-
-- **作者**: Laurent Vit, Oliver Batchelor, Richard Green
-- **发布时间**: 2026-08-18
-- **arXiv链接**: [arXiv:2608.17298v1](http://arxiv.org/abs/2608.17298v1)
-- **英文摘要**: 3D Gaussian Splatting has made Gaussian primitives a highly efficient representation for real-time novel view synthesis, but its rasterisation-based formulation relies on screen-space approximations that limit accurate view-dependent ordering and the integration of secondary ray effects such as reflections, refractions, and shadows. Gaussian ray tracing addresses these limitations by evaluating explicit ray-primitive intersections, yet it remains costly to train. We observe that the main bottleneck is not ray traversal alone, but the pixel-centric backward propagation, where many threads concurrently accumulate gradients into the same primitive parameters, causing severe atomic contention and thread serialisation.   We present 3DGART, a practical training framework for ray-traced Gaussian rendering. Our key idea is to reorganise backward propagation around primitives rather than pixels. Using conservative perspective-correct screen-space bounds, we build a compact intermediate buffer and a tile-primitive mapping that allows each thread to accumulate the contribution of one primitive over its covered pixels within a tile. This transforms gradient computation from a contention-heavy scatter operation into a structured gather-like process. On Mip-NeRF 360, 3DGART achieves an $\approx 3-3.5\times$ raw training speedup over per-pixel baseline and $\approx4 \times$ over 3DGRT on Mip-NeRF 360 while improving quality. More importantly, 3DGART makes fully ray-traced Gaussian training ...
-
----
-
-## 141. GaussianDWM++: Language-Grounded 3D Gaussian Driving World Model for Unified Scene Understanding, Editing, and Multi-Modal Generation
+## 87. GaussianDWM++: Language-Grounded 3D Gaussian Driving World Model for Unified Scene Understanding, Editing, and Multi-Modal Generation
 
 - **作者**: Tianchen Deng, Xuefeng Chen, Shuang Wu et al.
 - **发布时间**: 2026-08-17
@@ -1347,16 +836,7 @@
 
 ---
 
-## 142. GaussianDWM++: Language-Grounded 3D Gaussian Driving World Model for Unified Scene Understanding, Editing, and Multi-Modal Generation
-
-- **作者**: Tianchen Deng, Xuefeng Chen, Shuang Wu et al.
-- **发布时间**: 2026-08-17
-- **arXiv链接**: [arXiv:2608.16234v1](http://arxiv.org/abs/2608.16234v1)
-- **英文摘要**: Driving World Models (DWMs) have recently advanced rapidly with generative models, yet most existing methods mainly focus on conditional scene generation and lack explicit 3D scene understanding, language-grounded reasoning, and controllable 4D editing capabilities. Moreover, commonly used point cloud, occupancy, or BEV representations make it difficult to achieve fine-grained alignment between textual information and the underlying 3D scene structure. To address these limitations, we propose a foundation-feature Gaussian driving world model that unifies scene understanding, language-grounded reasoning, controllable 4D editing, and multi-modal generation within a single framework. Specifically, we introduce a foundation-feature Gaussian tokenizer that directly distills Qwen/SigLIP visual-language features into 3D Gaussian primitives, building a compact open-vocabulary Gaussian semantic field. We further design a geometry-aware Gaussian adapter that combines importance-aware hierarchical selection with text-conditioned Perceiver-style cross-attention to aggregate dense Gaussian primitives into compact world tokens. To improve representation compatibility, we introduce a KL-based Gaussian--image distribution alignment objective that aligns Gaussian world tokens with foundation image tokens. Based on the aligned Gaussian representation, our framework further supports instruction-controllable scene editing, including weather-conditioned generation and dynamic vehicle manipulation...
-
----
-
-## 143. RoofGS: Roofline-Guided End-to-End Acceleration of 3D Gaussian Splatting
+## 88. RoofGS: Roofline-Guided End-to-End Acceleration of 3D Gaussian Splatting
 
 - **作者**: Yang Luo, Yan Gong, Yongsheng Gao, Jie Zhao
 - **发布时间**: 2026-08-16
@@ -1365,16 +845,7 @@
 
 ---
 
-## 144. RoofGS: Roofline-Guided End-to-End Acceleration of 3D Gaussian Splatting
-
-- **作者**: Yang Luo, Yan Gong, Yongsheng Gao, Jie Zhao
-- **发布时间**: 2026-08-16
-- **arXiv链接**: [arXiv:2608.15785v1](http://arxiv.org/abs/2608.15785v1)
-- **英文摘要**: 3D Gaussian Splatting (3DGS) enables real-time novel-view synthesis but remains limited on GPUs at high resolutions. Through a stage-wise Roofline characterization, we identify two distinct hardware bottlenecks: global memory traffic dominates the front end, whereas instruction throughput limits rasterization. Guided by this analysis, we develop RoofGS, a rendering framework that applies bottleneck-specific optimizations rather than generic kernel acceleration. For the memory-bound front end, we design a resolution-adaptive quantized depth sorting key that compresses each key to 32 bits. For the compute-bound rasterizer, we introduce a range-aware bit-level fast exponential approximation tailored to the bounded exponent range after opacity culling, with a derived per-pixel error bound. These two core techniques are complemented by additional optimizations (kernel fusion, compact attribute storage, culling, dual-pixel evaluation) that additionally reduce memory traffic and improve instruction-level parallelism. Experiments show that RoofGS achieves a 10.1$\times$ end-to-end speedup over 3DGS at 4K on an RTX 4090, increasing throughput from 61 to 616 FPS, with only a 0.028 dB PSNR loss.
-
----
-
-## 145. GS$^{2}$CI: Robust Gaussian Splatting For Snapshot Compressive Imaging via Large Vision Model Priors
+## 89. GS$^{2}$CI: Robust Gaussian Splatting For Snapshot Compressive Imaging via Large Vision Model Priors
 
 - **作者**: Yanming Yang, Chenxi Song, Ping Wang, Xin Yuan, Chi Zhang
 - **发布时间**: 2026-08-13
@@ -1383,16 +854,7 @@
 
 ---
 
-## 146. GS$^{2}$CI: Robust Gaussian Splatting For Snapshot Compressive Imaging via Large Vision Model Priors
-
-- **作者**: Yanming Yang, Chenxi Song, Ping Wang, Xin Yuan, Chi Zhang
-- **发布时间**: 2026-08-13
-- **arXiv链接**: [arXiv:2608.13502v1](http://arxiv.org/abs/2608.13502v1)
-- **英文摘要**: Snapshot Compressive Imaging (SCI) offers an efficient solution for high-speed video acquisition and, under exposure-time camera--scene relative motion, multi-view scene capture by compressing temporal or spatial information into a single 2D measurement. While recent studies have explored SCI for 3D scene reconstruction, existing methods struggle with significant challenges due to information loss, limited viewpoint diversity, and the computational burden of jointly optimizing 3D representations and camera poses. In this work, we propose a novel framework that reconstructs high-quality 3D scenes from a single SCI measurement by leveraging 3D Gaussian Splatting (3DGS) and the powerful priors of large-scale vision foundation models (VFMs). Our primary reconstruction combines measurement-derived 3D VFM initialization with SCI-aware Gaussian optimization. After coarse-stage convergence, an auxiliary 2D VFM provides pseudo-view supervision at synthesized viewpoints for local appearance refinement. To further address the instability caused by ambiguous SCI supervision during 3DGS optimization, we introduce Opacity-Guided Splitting and Growth Regulation (OSGR), an SCI-specific densification strategy that augments split candidates using local opacity statistics, discourages loss-compensating opacity inflation through mean-opacity regulation, and bounds representation growth with explicit candidate-ratio and Gaussian-count constraints. Extensive experiments across multiple benchmarks ...
-
----
-
-## 147. Compact Feed-Forward 3D Gaussians via Saliency-Guided Primitive Merging
+## 90. Compact Feed-Forward 3D Gaussians via Saliency-Guided Primitive Merging
 
 - **作者**: Tim-Felix Faasch, Jochen Kall, Cyrill Stachniss
 - **发布时间**: 2026-08-11
@@ -1402,17 +864,7 @@
 
 ---
 
-## 148. Compact Feed-Forward 3D Gaussians via Saliency-Guided Primitive Merging
-
-- **作者**: Tim-Felix Faasch, Jochen Kall, Cyrill Stachniss
-- **发布时间**: 2026-08-11
-- **arXiv链接**: [arXiv:2608.10712v3](http://arxiv.org/abs/2608.10712v3)
-- **说明**: Code: https://github.com/boschresearch/GaussianMerging
-- **英文摘要**: 3D scene reconstruction, modeling, and rendering are highly relevant for numerous tasks, and 3D Gaussian splatting has become a standard choice in this context. Its feed-forward variants provide fast reconstruction from sparse input views but often produce per-pixel primitives, leading to highly redundant and thus inefficient representations. We present a structure-aware merging pipeline that takes per-pixel primitives from any feed-forward method and consolidates them into a compact, content-adaptive Gaussian set while largely retaining visual quality at just $\frac{1}{20}^\text{th}$ of the Gaussians of a per-pixel method. We group spatially coherent Gaussians of similar appearance into variable-size clusters via adaptive superpixel segmentation guided by a saliency map, which allocates fine segments to textured regions and coarse segments to homogeneous areas. We compress each cluster into a compact latent representation through a learned encoder, then match and consolidate representations across views based on geometric overlap and feature similarity via a learned merger. A level-of-detail decoder then produces the final Gaussians at a controllable resolution, enabling a flexible quality-efficiency trade-off at inference. As a post-processing module, the pipeline is backbone-agnostic, leveraging the strengths of existing feed-forward methods. This leads to better and more robust quality than achieved by previous approaches that target a reduction in primitive count, while ...
-
----
-
-## 149. JSGS: JPEG State-Guided Supervision for 3D Gaussian Splatting from Mixed-Quality Views
+## 91. JSGS: JPEG State-Guided Supervision for 3D Gaussian Splatting from Mixed-Quality Views
 
 - **作者**: Jinhua Cui, Anhong Wang, Kai Hu et al.
 - **发布时间**: 2026-08-09
@@ -1422,17 +874,7 @@
 
 ---
 
-## 150. JSGS: JPEG State-Guided Supervision for 3D Gaussian Splatting from Mixed-Quality Views
-
-- **作者**: Jinhua Cui, Anhong Wang, Kai Hu et al.
-- **发布时间**: 2026-08-09
-- **arXiv链接**: [arXiv:2608.08659v1](http://arxiv.org/abs/2608.08659v1)
-- **代码链接**: [GitHub](https://github.com/Jayden-Cui/JSGS)
-- **英文摘要**: Standard 3D Gaussian Splatting (3DGS) assumes that every input image faithfully samples scene radiance. However, mixed-quality JPEG images violate this assumption because compression-induced blocking and ringing artifacts can corrupt updates to Gaussians shared across views. To address this problem, we propose JPEG State-Guided Supervision for 3D Gaussian Splatting from Mixed-Quality Views (JSGS). JSGS uses luminance and chrominance quantization tables stored in each JPEG file to construct a view-specific JPEG observation operator. This operator encodes and decodes each rendered view for domain-matched comparison with the corresponding decoded input image. The luminance quantization table supplies continuous weights within a fixed middle frequency band. A loss in the low frequency band anchors coarse structure, while the weighted middle frequency loss redistributes supervision among the selected DCT coordinates. The resulting block disagreement also guides the Gaussian Controller to regularize small primitives with high opacity in disagreement regions. Across seven scenes and three mixed-quality schedules, JSGS achieves the lowest mean LPIPS and the highest mean SSIM under every schedule while rendering at approximately 150 FPS. Code: https://github.com/Jayden-Cui/JSGS.
-
----
-
-## 151. G$^2$ARD-GS: Geometry-Guided Anchor-Regularized Gaussian Splatting Distillation
+## 92. G$^2$ARD-GS: Geometry-Guided Anchor-Regularized Gaussian Splatting Distillation
 
 - **作者**: Puyuan Zhang, Jianming Huang, Wenkai Ye, Wei Dong
 - **发布时间**: 2026-08-06
@@ -1441,16 +883,7 @@
 
 ---
 
-## 152. G$^2$ARD-GS: Geometry-Guided Anchor-Regularized Gaussian Splatting Distillation
-
-- **作者**: Puyuan Zhang, Jianming Huang, Wenkai Ye, Wei Dong
-- **发布时间**: 2026-08-06
-- **arXiv链接**: [arXiv:2608.05704v1](http://arxiv.org/abs/2608.05704v1)
-- **英文摘要**: Dense colored LiDAR maps provide accurate city-scale geometry, but lifting them into 3D Gaussian Splatting (3DGS) retains millions of primitives, making the resulting models costly to store, transmit, render, and adapt. Aggressive primitive reduction alleviates this burden, but can remove the local surface support needed for stable novel-view synthesis and downstream geometric use. We introduce G$^2$ARD-GS, a geometry-guided distillation method that converts a dense Gaussian prior instantiated either as a training-free point-cloud lift or a trained GS model into a compact, reusable representation. G$^2$ARD-GS progressively consolidates the prior into surface-aware representatives, then recovers appearance on the resulting fixed topology under construction-time anchor constraints, with no primitives added or removed during recovery. Under limited supervision, geometry-aware view selection allocates the available view budget. On MatrixCity, G$^2$ARD-GS achieves the best PSNR, SSIM, and LPIPS across matched $5\times$--$30\times$ compression budgets, outperforming PUP by $3.2$--$6.8$,dB in PSNR. When reused as frozen geometry, the compact model improves off-trajectory appearance adaptation by $3.7$--$4.9$,dB over PUP 3D-GS and preserves image-to-model registration accuracy on Cambridge KingsCollege at $30\times$ compression. Project page: https://patrick1159.github.io/gardGS-page/.
-
----
-
-## 153. 3DGSI-Assessor: A Large-Scale Dataset and An LMM-based Method for 3D Gaussian Splatting Image Quality Assessment
+## 93. 3DGSI-Assessor: A Large-Scale Dataset and An LMM-based Method for 3D Gaussian Splatting Image Quality Assessment
 
 - **作者**: Yuke Xing, Jiarui Wang, William Gordon et al.
 - **发布时间**: 2026-08-04
@@ -1460,17 +893,7 @@
 
 ---
 
-## 154. 3DGSI-Assessor: A Large-Scale Dataset and An LMM-based Method for 3D Gaussian Splatting Image Quality Assessment
-
-- **作者**: Yuke Xing, Jiarui Wang, William Gordon et al.
-- **发布时间**: 2026-08-04
-- **arXiv链接**: [arXiv:2608.03279v1](http://arxiv.org/abs/2608.03279v1)
-- **代码链接**: [GitHub](https://github.com/YukeXing/3DGSI-Assessor)
-- **英文摘要**: 3D Gaussian Splatting (3DGS) has become a dominant representation for real-time novel view synthesis (NVS), yet its storage footprint makes compression indispensable for practical deployment. 3DGS training and compression introduce representation-specific distortions such as floating artifacts and surface scattering, which conventional image quality assessment (IQA) metrics fail to capture. Moreover, the independent compression of geometric and color attributes may lead to decoupled dimension-specific distortions that must be diagnosed separately, yet existing metrics report only a single overall score. To address these gaps, we present 3DGS-IEval-15K+, a large-scale, multi-dimensional IQA dataset for compressed 3DGS, comprising 15,200 images from 10 diverse scenes, produced by 6 representative 3DGS algorithms at systematically designed compression levels and rendered from 20 strategically selected viewpoints spanning both training views and challenging novel views, annotated with 45,600 mean opinion scores (MOSs) across overall, geometry, and color quality. Based on 3DGS-IEval-15K+, we propose 3DGSI-Assessor, an all-in-one 3DGS IQA framework that integrates global semantic and dimension-specific local features within a large multimodal model (LMM), predicting all three dimensions in a single forward pass. 3DGSI-Assessor achieves state-of-the-art performance on 3DGS-IEval-15K+, and exhibits competitive generalization on other NVS benchmarks. Dataset and code will be released ...
-
----
-
-## 155. DeGS: A Scalable 3DGS Architecture via Decoupled Workload Parsing and Reorganization
+## 94. DeGS: A Scalable 3DGS Architecture via Decoupled Workload Parsing and Reorganization
 
 - **作者**: Minnan Pei, Gang Li, Zeyu Zhu et al.
 - **发布时间**: 2026-08-03
@@ -1480,7 +903,7 @@
 
 ---
 
-## 156. D^2-4DGS: Dual-Depth Guided Sparse-Camera 4D Gaussian Splatting
+## 95. D^2-4DGS: Dual-Depth Guided Sparse-Camera 4D Gaussian Splatting
 
 - **作者**: Jijian Zhao
 - **发布时间**: 2026-08-03
@@ -1489,26 +912,7 @@
 
 ---
 
-## 157. DeGS: A Scalable 3DGS Architecture via Decoupled Workload Parsing and Reorganization
-
-- **作者**: Minnan Pei, Gang Li, Zeyu Zhu et al.
-- **发布时间**: 2026-08-03
-- **arXiv链接**: [arXiv:2608.02099v1](http://arxiv.org/abs/2608.02099v1)
-- **说明**: Accepted to the 59th IEEE/ACM International Symposium on Microarchitecture (MICRO 2026)
-- **英文摘要**: 3D Gaussian Splatting (3DGS) has emerged as a leading technique for real-time novel view synthesis, yet existing 3DGS accelerators suffer from poor architectural scalability: increasing the number of PEs leads to marginal performance improvement during rendering. We identify that the root cause is the tightly coupled ``checking-while-blending'' dataflow, which exacerbates PE underutilization caused by spatial redundancy from irregular Gaussian coverage and temporal redundancy from asynchronous pixel-wise termination under parallel execution.   To address this issue, we propose DeGS, a scalable architecture for efficient 3DGS inference. To systematically eliminate the redundancies inherent in rendering, DeGS exploits a decoupled dataflow, restructuring the coupled $α$-checking, transmittance checking, and $α$-blending of the standard rendering process into consecutive workload parsing, reorganization, and blending stages. This allows the fragmented, length-variable, and temporal-dependent workloads to be reorganized into compact, conflict-free, and dense workloads prior to blending, thereby significantly improving PE utilization during parallel blending. Implemented in 28 nm technology, DeGS achieves 2.36$\times$--7.25$\times$ throughput, 1.82$\times$--6.02$\times$ end-to-end speedup, and 1.59$\times$--4.42$\times$ energy efficiency over state-of-the-art 3DGS accelerators (GSCore, GBU, GCC) across diverse scenes and resolutions (720p to 8K). Moreover, scaling from 16 to 1024 P...
-
----
-
-## 158. D^2-4DGS: Dual-Depth Guided Sparse-Camera 4D Gaussian Splatting
-
-- **作者**: Jijian Zhao
-- **发布时间**: 2026-08-03
-- **arXiv链接**: [arXiv:2608.01588v1](http://arxiv.org/abs/2608.01588v1)
-- **英文摘要**: Dynamic 4D Gaussian Splatting has emerged as an efficient representation for dynamic novel view synthesis through explicit scene modeling and real-time rendering. However, existing methods typically require dense multi-view videos for sufficient geometric constraints, making capture expensive and limiting sparse-camera deployment. Reducing input views lowers acquisition cost but weakens geometry supervision, often causing missing structures and floating Gaussians. Depth priors provide geometric cues, yet no single source offers both dense coverage and reliable geometry. Monocular depth provides dense structure but is scale-ambiguous and locally biased, whereas multi-view geometric depth provides incomplete anchors consistent with the reconstruction coordinate system. To exploit their complementarity, we propose D$^2$-4DGS, a sparse-camera dynamic 4D Gaussian Splatting framework guided by dual-source depth priors. We align monocular estimates with valid multi-view geometric depths and verify their consistency to identify reliable geometric anchors. These verified anchors support consistency-aware pruning and depth supervision, while verified geometric depths and aligned mono-only estimates provide candidate geometry for densification in under-reconstructed regions. Finally, RGB-D joint optimization improves appearance fidelity and geometric consistency under sparse-view supervision. Across all nine dataset--view settings, D$^2$-4DGS achieves the highest PSNR, improving by 1.33...
-
----
-
-## 159. Struct-GStream: Towards Efficient Free-Viewpoint Video Streaming at Low-Bitrates with Structured 3D Gaussians
+## 96. Struct-GStream: Towards Efficient Free-Viewpoint Video Streaming at Low-Bitrates with Structured 3D Gaussians
 
 - **作者**: Han Jiao, Jiakai Sun, Lei Zhao et al.
 - **发布时间**: 2026-08-02
@@ -1517,16 +921,7 @@
 
 ---
 
-## 160. Struct-GStream: Towards Efficient Free-Viewpoint Video Streaming at Low-Bitrates with Structured 3D Gaussians
-
-- **作者**: Han Jiao, Jiakai Sun, Lei Zhao et al.
-- **发布时间**: 2026-08-02
-- **arXiv链接**: [arXiv:2608.01053v1](http://arxiv.org/abs/2608.01053v1)
-- **英文摘要**: Constructing photorealistic Free-Viewpoint Videos (FVVs) of dynamic scenes from a set of posed 2D images has been an intriguing yet challenging task in computer vision. Methods based on neural rendering achieve high-fidelity image quality in FVV construction. However, most of these methods are unable to achieve real-time rendering and often require complete video sequences to train. Despite the existence of some online training methods capable of rendering FVVs in real time, they struggle to meet the requirements for storage and training time for downstream applications. To overcome this problem, we propose Struct-GStream, which can achieve efficient FVV streaming using structured 3D Gaussians (3DGs). Specifically, we introduce dynamic anchor points to generate structured 3DGs to construct basic scenes and model approximate scene movements based on the assumption of local rigidity in object motion. Besides, we introduce a global free 3DGs patching strategy involving free 3DGs' generation, pruning, and optimization to patch and model deficient areas and emerging objects. Our method achieves fast training at low bitrates while maintaining high rendering quality. Extensive experiments demonstrate that Struct-GStream significantly outperforms existing online training methods for FVV construction in terms of training time, storage, and rendering quality while maintaining competitive rendering speed.
-
----
-
-## 161. MonoVoc: Decoupling Geometry and Semantics for Lightweight Monocular Open-Vocabulary 3D Gaussians
+## 97. MonoVoc: Decoupling Geometry and Semantics for Lightweight Monocular Open-Vocabulary 3D Gaussians
 
 - **作者**: Pouya Ardekhani, Zahra Dehghanian, Morteza Abolghasemi, Hamid R. Rabiee
 - **发布时间**: 2026-07-30
@@ -1535,16 +930,7 @@
 
 ---
 
-## 162. MonoVoc: Decoupling Geometry and Semantics for Lightweight Monocular Open-Vocabulary 3D Gaussians
-
-- **作者**: Pouya Ardekhani, Zahra Dehghanian, Morteza Abolghasemi, Hamid R. Rabiee
-- **发布时间**: 2026-07-30
-- **arXiv链接**: [arXiv:2607.28300v1](http://arxiv.org/abs/2607.28300v1)
-- **英文摘要**: Open vocabulary 3D scene understanding is essential for next-generation interactive systems, empowering users to intuitively query and navigate reconstructed environments using natural language. However, current 3D Gaussian frameworks are often bottlenecked by restrictive multiview capture requirements, costly scene-specific optimization, and the massive memory overhead of storing dense language features. We present a novel, training-free pipeline that fundamentally reimagines this paradigm by explicitly decoupling 3D geometric reconstruction from semantic integration. Given a standard monocular video sequence as input, our method efficiently outputs a compact, highly interpretable, and fully searchable object-level semantic Gaussian map. Rather than entangling heavy language embeddings within the mapping loop, we extract geometry independently and ground semantics through a lightweight, modular post-processing framework. Extensive evaluations on the Replica dataset demonstrate that this decoupled architecture preserves strong rendering fidelity and competitive segmentation accuracy. Crucially, by replacing dense per-Gaussian storage with modular, object-level semantic embeddings, our approach delivers an order-of-magnitude reduction in memory usage compared to SOTA baselines. This provides a highly efficient, scalable, and practical solution for open-vocabulary 3D retrieval and question answering directly from everyday monocular video.
-
----
-
-## 163. 3DGBGS: 3D Granular Ball Gaussian Splatting for Compact Novel View Synthesis
+## 98. 3DGBGS: 3D Granular Ball Gaussian Splatting for Compact Novel View Synthesis
 
 - **作者**: Meng Yang, Shuyin Xia, Dawei Dai, YiWang
 - **发布时间**: 2026-07-29
@@ -1553,7 +939,7 @@
 
 ---
 
-## 164. GenSplatCodec: Feed-Forward Gaussian Splatting Compression via One-Step Diffusion
+## 99. GenSplatCodec: Feed-Forward Gaussian Splatting Compression via One-Step Diffusion
 
 - **作者**: Qiang Hu, Zhenlong Wu, Lei Huang et al.
 - **发布时间**: 2026-07-27
@@ -1562,7 +948,7 @@
 
 ---
 
-## 165. 3D Gaussian Splatting for Scientific Particle Data Compression and Rendering
+## 100. 3D Gaussian Splatting for Scientific Particle Data Compression and Rendering
 
 - **作者**: Bo Jiang, Youyuan Liu, Taolue Yang, Sheng Di, Sian Jin
 - **发布时间**: 2026-07-24
@@ -1572,7 +958,7 @@
 
 ---
 
-## 166. GrainGS: Gradient-Decoupled Gaussian Splatting for Efficient Dynamic Novel View Synthesis
+## 101. GrainGS: Gradient-Decoupled Gaussian Splatting for Efficient Dynamic Novel View Synthesis
 
 - **作者**: Jiahao He, Yihua Shao, Zhengkai Zhao et al.
 - **发布时间**: 2026-07-23
@@ -1581,7 +967,7 @@
 
 ---
 
-## 167. Construction and Dynamic Update of Channel Gain Maps via 3D Gaussian Splatting
+## 102. Construction and Dynamic Update of Channel Gain Maps via 3D Gaussian Splatting
 
 - **作者**: Yilong Chen, Yuan Guo, Juncong Zhou, Jie Xu, Rui Zhang
 - **发布时间**: 2026-07-23
@@ -1590,7 +976,7 @@
 
 ---
 
-## 168. ATSplat: Compact Feed-forward 3D Gaussian Splatting with Adaptive Token Expansion
+## 103. ATSplat: Compact Feed-forward 3D Gaussian Splatting with Adaptive Token Expansion
 
 - **作者**: In Cho, Jeonghwan Cho, Mijin Yoo, Gim Hee Lee, Seon Joo Kim
 - **发布时间**: 2026-07-22
@@ -1600,7 +986,7 @@
 
 ---
 
-## 169. MR-Compare: A Mixed-Reality Framework for Spatially Grounded Visual Comparison of 3D Gaussian Splatting and Mesh Reconstructions with the Physical Environment
+## 104. MR-Compare: A Mixed-Reality Framework for Spatially Grounded Visual Comparison of 3D Gaussian Splatting and Mesh Reconstructions with the Physical Environment
 
 - **作者**: Changrui Zhu, Ernst Kruijff, Pengju Zhang, Simon Julier
 - **发布时间**: 2026-07-22
@@ -1611,7 +997,7 @@
 
 ---
 
-## 170. Look Before You Edit: Attention-Guided Camera Placement and Multi-View Alignment for 3D Gaussian Splatting Editing
+## 105. Look Before You Edit: Attention-Guided Camera Placement and Multi-View Alignment for 3D Gaussian Splatting Editing
 
 - **作者**: Jaeyeon Park, Taeho Kang, Youngki Lee
 - **发布时间**: 2026-07-22
@@ -1620,7 +1006,7 @@
 
 ---
 
-## 171. ECoNGS: Efficient Compressive Neural Gaussian Splats for Volume Visualization
+## 106. ECoNGS: Efficient Compressive Neural Gaussian Splats for Volume Visualization
 
 - **作者**: Kaiyuan Tang, Chaoli Wang
 - **发布时间**: 2026-07-20
@@ -1631,7 +1017,7 @@
 
 ---
 
-## 172. QIRF Quantum-Inspired Non-Orthogonal Function-Space Compression for 3D Gaussian Splatting
+## 107. QIRF Quantum-Inspired Non-Orthogonal Function-Space Compression for 3D Gaussian Splatting
 
 - **作者**: Shizeng Jiang, Hao Zhang, Xuerui Ma, Ying Hu, Tao Zhang
 - **发布时间**: 2026-07-20
@@ -1640,7 +1026,7 @@
 
 ---
 
-## 173. Packet-Loss Robust 3D Gaussian Compression via Atomic Packaging and GNN-based Error Concealment
+## 108. Packet-Loss Robust 3D Gaussian Compression via Atomic Packaging and GNN-based Error Concealment
 
 - **作者**: Yuxuan Tao, Xuerui Ma, Hao Zhang, Chunhua Peng
 - **发布时间**: 2026-07-20
@@ -1650,7 +1036,7 @@
 
 ---
 
-## 174. SPARE-GS: Structural Parsimony and Resource Efficiency for 3D Gaussian Splatting
+## 109. SPARE-GS: Structural Parsimony and Resource Efficiency for 3D Gaussian Splatting
 
 - **作者**: Zhang Chen, Shuai Wan, Fuzheng Yang et al.
 - **发布时间**: 2026-07-18
@@ -1659,7 +1045,7 @@
 
 ---
 
-## 175. Compression of 3D Gaussian Splatting Data Using GPU-friendly Graphics Texture Coding
+## 110. Compression of 3D Gaussian Splatting Data Using GPU-friendly Graphics Texture Coding
 
 - **作者**: Amir Said, Randall Rauwendaal
 - **发布时间**: 2026-07-16
@@ -1668,7 +1054,7 @@
 
 ---
 
-## 176. SpeedyGS: Content-Aware 3D Gaussian Splatting Compression via Two-Stage Optimization
+## 111. SpeedyGS: Content-Aware 3D Gaussian Splatting Compression via Two-Stage Optimization
 
 - **作者**: Junteng Zhang, Tong Chen, Yuxin Zhao et al.
 - **发布时间**: 2026-07-14
@@ -1677,7 +1063,7 @@
 
 ---
 
-## 177. GeoFovea-GS: Geometry-Aware Cross-Layer Gaussian Splatting for Wireless Aerial VR
+## 112. GeoFovea-GS: Geometry-Aware Cross-Layer Gaussian Splatting for Wireless Aerial VR
 
 - **作者**: Zeyi Ren, Wencheng Yan, Jiawen Zhang et al.
 - **发布时间**: 2026-07-14
@@ -1687,7 +1073,7 @@
 
 ---
 
-## 178. VistaVLA: Geometry- and Semantic-Aware 3D Gaussian-Grounded VLA for Robotic Manipulation
+## 113. VistaVLA: Geometry- and Semantic-Aware 3D Gaussian-Grounded VLA for Robotic Manipulation
 
 - **作者**: Mohan Liu, Zhihao Gu, Xuanyu Chen et al.
 - **发布时间**: 2026-07-14
@@ -1696,7 +1082,7 @@
 
 ---
 
-## 179. Real-Time LiDAR Gaussian Splatting SLAM
+## 114. Real-Time LiDAR Gaussian Splatting SLAM
 
 - **作者**: Seungjun Tak, Yewon Jeon, Jaeik Hwang et al.
 - **发布时间**: 2026-07-05
@@ -1706,7 +1092,7 @@
 
 ---
 
-## 180. Provable Pruning for Efficient 3D Gaussian Splatting via Coresets
+## 115. Provable Pruning for Efficient 3D Gaussian Splatting via Coresets
 
 - **作者**: Waseem Mousa, Alaa Maalouf
 - **发布时间**: 2026-07-02
@@ -1717,7 +1103,7 @@
 
 ---
 
-## 181. DL-SLAM: Enabling High-Fidelity Gaussian Splatting SLAM in Dynamic Environments based on Dual-Level Probability
+## 116. DL-SLAM: Enabling High-Fidelity Gaussian Splatting SLAM in Dynamic Environments based on Dual-Level Probability
 
 - **作者**: Ziheng Xu, Qingfeng Li, Xuefeng Liu, Chen Chen, Jianwei Niu
 - **发布时间**: 2026-07-02
@@ -1726,16 +1112,16 @@
 
 ---
 
-## 182. Efficient Compression of Structured and Unstructured Volumes via Learned 3D Gaussian Representation
+## 117. Explicit 3D Gaussian Models for Fast, Mesh-Free Compression of Structured and Unstructured Volumes
 
 - **作者**: Landon Dyken, Sharmistha Chakrabarti, Nathan Debardeleben et al.
 - **发布时间**: 2026-07-01
-- **arXiv链接**: [arXiv:2607.01164v1](http://arxiv.org/abs/2607.01164v1)
-- **英文摘要**: Recent work has shown that implicit neural representations (INRs) can be trained to effectively compress structured and unstructured volume data, allowing for direct data querying with a reduced memory footprint. However, as existing INRs for unstructured volumes do not encode geometry, they require partial mesh storage for later sampling, limiting achievable compression. At the same time, novel view synthesis methods have shown that explicit collections of 3D Gaussians can be used to accurately visualize volume data. In this work, we introduce an explicit model for volume data compression based on 3D Gaussian primitives. We reinterpret collections of 3D Gaussians as an explicit representation of a scalar field and use a sampling strategy that reconstructs scalar values at spatial locations through weighted aggregation of intersecting Gaussians. We develop optimized CUDA-accelerated pipelines for structured and unstructured model sampling, loss functions that encourage accurate domain encoding by our models, and a novel sampling-error based densification strategy. Our explicit formulation naturally encodes domain geometry, eliminating the need for mesh storage in unstructured volumes and introducing significantly higher compression opportunities. Compared to existing INRs, we demonstrate that our explicit model achieves competitive reconstruction quality with significant training speedups on structured volumes, while markedly outperforming in all metrics on unstructured volum...
+- **arXiv链接**: [arXiv:2607.01164v2](http://arxiv.org/abs/2607.01164v2)
+- **英文摘要**: Recent work has shown that implicit neural representations (INRs) can be trained to effectively compress structured and unstructured volume data, allowing for direct data querying with a reduced memory footprint. However, as existing INRs for unstructured volumes do not encode geometry, they require partial mesh storage for later sampling, limiting achievable compression. At the same time, novel view synthesis methods have shown that explicit collections of 3D Gaussians can be used to accurately visualize volume data. In this work, we introduce an explicit model for volume data compression based on 3D Gaussian primitives. We reinterpret collections of 3D Gaussians as an explicit representation of a volume's scalar field and use a sampling strategy that reconstructs scalar values at spatial locations through weighted aggregation of intersecting Gaussians. We develop optimized CUDA-accelerated pipelines for structured and unstructured model sampling, loss functions that encourage accurate domain coverage of our models, and a novel sampling-error based densification strategy. Our explicit formulation naturally encodes domain geometry, eliminating the need for mesh storage in unstructured volumes and introducing significantly higher compression opportunities. Compared to existing INRs, we demonstrate that our explicit model achieves significant training speed and reconstruction quality improvements on both structured and unstructured volumes, while enabling compression ratios muc...
 
 ---
 
-## 183. Robust and Efficient Monocular 3D Gaussian SLAM for Kilometer-Scale Outdoor Scenes
+## 118. Robust and Efficient Monocular 3D Gaussian SLAM for Kilometer-Scale Outdoor Scenes
 
 - **作者**: Sicheng Yu, Dongxu Shen, Beizhen Zhao, Guanzhi Ding, Hao Wang
 - **发布时间**: 2026-06-29
@@ -1744,7 +1130,7 @@
 
 ---
 
-## 184. Vis4GS: A Visual Analytic Tool for 3D Gaussian Splatting Reconstruction
+## 119. Vis4GS: A Visual Analytic Tool for 3D Gaussian Splatting Reconstruction
 
 - **作者**: Kai-Yuan Lin, Aryabima Mandala Putra, Jui-Chi Lee, Shih-Hsuan Hung
 - **发布时间**: 2026-06-25
@@ -1754,7 +1140,7 @@
 
 ---
 
-## 185. ACE-GS: Acing the Trade-off with Accurate, Compact and Efficient 3D Gaussian Splatting
+## 120. ACE-GS: Acing the Trade-off with Accurate, Compact and Efficient 3D Gaussian Splatting
 
 - **作者**: Jijian Zhao
 - **发布时间**: 2026-06-19
@@ -1763,7 +1149,7 @@
 
 ---
 
-## 186. AIGS-Net: Compact Illumination Field Modeling via 2D Gaussian Splatting for Fast Low-Light Image Enhancement
+## 121. AIGS-Net: Compact Illumination Field Modeling via 2D Gaussian Splatting for Fast Low-Light Image Enhancement
 
 - **作者**: Yuhan Chen, Kunyang Huang, Fuchen Li et al.
 - **发布时间**: 2026-06-16
@@ -1772,7 +1158,7 @@
 
 ---
 
-## 187. Renderable Partial Representations for Dynamic Gaussian Splatting under Incomplete Delivery
+## 122. Renderable Partial Representations for Dynamic Gaussian Splatting under Incomplete Delivery
 
 - **作者**: Faruk Alpay, Levent Sarioglu, Yaser Hadri
 - **发布时间**: 2026-06-15
@@ -1782,7 +1168,7 @@
 
 ---
 
-## 188. PolyMerge: Compressing 3D Gaussian Splats with Polytope Coverings for Provably Safe Resource-Constrained Navigation
+## 123. PolyMerge: Compressing 3D Gaussian Splats with Polytope Coverings for Provably Safe Resource-Constrained Navigation
 
 - **作者**: Jihoon Hong, Chih-Yuan Chiu, Sara Fridovich-Keil, Glen Chou
 - **发布时间**: 2026-06-15
@@ -1791,7 +1177,7 @@
 
 ---
 
-## 189. Dehaze-GaussianImage: Zero-Shot Dehazing via Efficient 2D Gaussian Splatting Representation
+## 124. Dehaze-GaussianImage: Zero-Shot Dehazing via Efficient 2D Gaussian Splatting Representation
 
 - **作者**: Yuhan Chen, Wenxuan Yu, Guofa Li et al.
 - **发布时间**: 2026-06-15
@@ -1800,7 +1186,7 @@
 
 ---
 
-## 190. Scene-Adaptive Nonlinear Tone Curves for Pseudo Ground-Truth Generation in Low-Light 3D Gaussian Splatting
+## 125. Scene-Adaptive Nonlinear Tone Curves for Pseudo Ground-Truth Generation in Low-Light 3D Gaussian Splatting
 
 - **作者**: Mingzhe Lyu, Jinqiang Cui, Hong Zhang
 - **发布时间**: 2026-06-10
@@ -1810,7 +1196,7 @@
 
 ---
 
-## 191. REFINE: Super-efficient 3D Gaussian Splatting Pruning via Rendering-Free Primitive Importance
+## 126. REFINE: Super-efficient 3D Gaussian Splatting Pruning via Rendering-Free Primitive Importance
 
 - **作者**: Zhang Chen, Shuai Wan, Mengting Yu, Fuzheng Yang, Junhui Hou
 - **发布时间**: 2026-06-08
@@ -1820,7 +1206,7 @@
 
 ---
 
-## 192. MaterialClusterGS: Palette-Based Material Decomposition and Physically-Based Relighting with 2D Gaussian Splatting
+## 127. MaterialClusterGS: Palette-Based Material Decomposition and Physically-Based Relighting with 2D Gaussian Splatting
 
 - **作者**: Hao Zhang, Ang Li, Boyan Du et al.
 - **发布时间**: 2026-06-08
@@ -1829,17 +1215,17 @@
 
 ---
 
-## 193. EvoGS: Constructing Continuous-Layered Gaussian Splatting with Evolution Tree for Scalable 3D Streaming
+## 128. Lifting 3D Gaussians: A Wavelet Multiresolution Representation for Scalable Gaussian Splatting Streaming
 
-- **作者**: Yuang Shi, Simone Gasparini, Géraldine Morin, Wei Tsang Ooi
+- **作者**: Yuang Shi, Géraldine Morin, Simone Gasparini, Wei Tsang Ooi
 - **发布时间**: 2026-06-05
-- **arXiv链接**: [arXiv:2606.07179v1](http://arxiv.org/abs/2606.07179v1)
-- **说明**: Project page: https://yuang-ian.github.io/evogs/
-- **英文摘要**: Streaming 3D Gaussian Splatting requires highly scalable, progressive representations. Existing progressive methods rely on \textit{discrete layering}, accumulating separate splat sets for each level of detail. This structural independence between layers inherently leads to error accumulation, severe splat redundancy, and uncontrolled quality transitions. We propose EvoGS, the first \textit{continuous-layering} representation. Organized as an Evolution Tree, EvoGS generates finer details via an explicit, wavelet-inspired parent-child refinement. This empowers child nodes to structurally correct ancestral errors, yield inherently sparse and highly compressible inter-layer signals. Extensive experiments show EvoGS eliminates splat redundancy from over 65\% to under 25\%. Compared to state-of-the-art baselines, it reduces transmission payload and GPU VRAM footprint by up to 2.4$\times$ and 5.5$\times$, respectively, and achieves smooth quality transitions optimal for real-time adaptive streaming. Project page: https://yuang-ian.github.io/evogs/
+- **arXiv链接**: [arXiv:2606.07179v2](http://arxiv.org/abs/2606.07179v2)
+- **说明**: Accepted by MMSys'27; Project page: https://yuang-ian.github.io/liftgs/
+- **英文摘要**: 3D Gaussian Splatting (3DGS) represents a scene as an unstructured set of primitives optimized at a single scale, offering no native support for progressive delivery to heterogeneous devices. Existing scalable approaches organize these primitives into independent quality layers or spatial hierarchies. However, maintaining separate splat representations across scales introduces redundancy, while independent layers have limited ability to correct coarse geometry as finer detail arrives. We present LiftGS, a multiresolution representation that organizes a scene into a coarse Gaussian set and a tree of refinements. Each refinement replaces one coarse Gaussian with two finer children whose attributes are learned relative to their parent. Inspired by wavelet lifting, we encode these changes using a shared detail vector and per-attribute factors that allow the two children to differ asymmetrically from the parent. A client first receives the coarse set, then reconstructs and substitutes children as refinement data arrives. This construction reuses previously transmitted attributes to encode finer detail and removes replaced parents from the active rendering set, reducing both refinement payload and rendering memory. Extensive experiments on four benchmark datasets show LiftGS cuts splat redundancy from over 65% to under 25%, reduces transmission payload and GPU memory by up to 2.4x and 5.5x over state-of-the-art scalable-3DGS baselines, achieves smooth quality transitions in simulat...
 
 ---
 
-## 194. GS-NFS: Bandwidth-adaptive Streaming of Dynamic Gaussian Splats and Point Clouds
+## 129. GS-NFS: Bandwidth-adaptive Streaming of Dynamic Gaussian Splats and Point Clouds
 
 - **作者**: Rajrup Ghosh, Haodong Wang, Haoran Hong et al.
 - **发布时间**: 2026-06-04
@@ -1848,7 +1234,7 @@
 
 ---
 
-## 195. SparseStreet: Sparse Gaussian Splatting for Real-Time Street Scene Simulation
+## 130. SparseStreet: Sparse Gaussian Splatting for Real-Time Street Scene Simulation
 
 - **作者**: Qingpo Wuwu, Xiaobao Wei, Peng Chen et al.
 - **发布时间**: 2026-06-02
@@ -1857,7 +1243,7 @@
 
 ---
 
-## 196. VEDAL: Variational Error-Driven Asynchronous Learning for 3D Gaussian Splatting Pruning
+## 131. VEDAL: Variational Error-Driven Asynchronous Learning for 3D Gaussian Splatting Pruning
 
 - **作者**: Aoduo Li, Jiancheng Li, Huan Ye et al.
 - **发布时间**: 2026-06-01
@@ -1867,7 +1253,7 @@
 
 ---
 
-## 197. Smaller and Faster 3DGS via Post-Training Dictionary Learning
+## 132. Smaller and Faster 3DGS via Post-Training Dictionary Learning
 
 - **作者**: Jiarong Gong, Jonas Unger, Ehsan Miandji
 - **发布时间**: 2026-05-28
@@ -1876,7 +1262,7 @@
 
 ---
 
-## 198. BitC-3DGS: High-Capacity 3D Gaussian Splatting Watermarking via Bit Compression
+## 133. BitC-3DGS: High-Capacity 3D Gaussian Splatting Watermarking via Bit Compression
 
 - **作者**: Yuquan Bi, Baosheng Yu, Yingke Lei et al.
 - **发布时间**: 2026-05-28
@@ -1885,7 +1271,7 @@
 
 ---
 
-## 199. GScomp-QA: A Subjective Dataset for Quality Assessment of Compressed Gaussian Splatting
+## 134. GScomp-QA: A Subjective Dataset for Quality Assessment of Compressed Gaussian Splatting
 
 - **作者**: Pedro Martin, António Rodrigues, João Ascenso, Maria Paula Queluz
 - **发布时间**: 2026-05-26
@@ -1894,17 +1280,7 @@
 
 ---
 
-## 200. OctCGS: Octree-Contextual Gaussian Splatting with Explicit Multi-Order Propagation Modeling for Channel Knowledge Map Construction
-
-- **作者**: Jinghan Zhang, Xitao Gong, Qi Wang, Richard A. Stirling-Gallacher, Giuseppe Caire
-- **发布时间**: 2026-05-21
-- **arXiv链接**: [arXiv:2605.22961v1](http://arxiv.org/abs/2605.22961v1)
-- **说明**: Submitted to IEEE GLOBECOM 2026
-- **英文摘要**: Channel knowledge maps (CKMs) learn the relation between transmitter (Tx) and receiver (Rx) positions and channel knowledge to support environment-aware wireless communications. Implicit neural methods can model continuous channel variation but often incur high training and inference cost, while existing Gaussian-splatting-based CKM methods improve efficiency yet still compress wireless multipath interactions into aggregated scattering representations. Consequently, explicit modeling of multi-bounce wireless propagation remains absent from CKM construction. We propose OctCGS, an octree-contextual Gaussian splatting framework that explicitly models the order of bounce jointly over Tx/Rx positions and carrier frequencies. OctCGS partitions the environment into a multi-resolution octree and anchors one Gaussian primitive to each leaf node. Rather than having each Gaussian independently encode all multi-path propagations, it models complex electromagnetic interactions among scatterers through tree attention over the octree hierarchy with controlled complexity. Experiments on simulated benchmarks show that OctCGS achieves a 2.99 dB channel-gain mean absolute error (MAE) and 0.065 channel gain normalized mean absolute error (NMAE), outperforming the strongest baseline by 0.88 dB MAE and 0.021 NMAE.
-
----
-
-## 201. ForeSplat: Optimization-Aware Foresight for Feed-Forward 3D Gaussian Splatting
+## 135. ForeSplat: Optimization-Aware Foresight for Feed-Forward 3D Gaussian Splatting
 
 - **作者**: Yuke Li, Weihang Liu, Cheng Zhang et al.
 - **发布时间**: 2026-05-21
@@ -1913,7 +1289,7 @@
 
 ---
 
-## 202. AIR: Amortized Image Reconstruction Framework for Self-Supervised Feed-Forward 2D Gaussian Splatting
+## 136. AIR: Amortized Image Reconstruction Framework for Self-Supervised Feed-Forward 2D Gaussian Splatting
 
 - **作者**: Zhaojie Zeng, Yuesong Wang, Yawei Luo, Tao Guan
 - **发布时间**: 2026-05-20
@@ -1924,17 +1300,7 @@
 
 ---
 
-## 203. GLUT: 3D Gaussian Lookup Table for Continuous Color Transformation
-
-- **作者**: Danna Xue, David Serrano-Lozano, Shaolin Su, Javier Vazquez-Corral
-- **发布时间**: 2026-05-19
-- **arXiv链接**: [arXiv:2605.19889v1](http://arxiv.org/abs/2605.19889v1)
-- **说明**: Project page: https://color.cvc.uab.cat/glut/
-- **英文摘要**: 3D Lookup Tables (3D LUTs) are widely used for color mapping, but their grid-based representation requires discretizing the RGB space, leading to a capacity-memory trade-off that becomes prohibitive when storing large numbers of LUTs. Recent approaches adopt implicit neural representations to improve scalability, yet their black-box nature limits interpretability and hinders intuitive, localized editing. In this paper, we propose Gaussian LUT (GLUT), a continuous and explicit color representation that models color transformations using a set of learnable 3D Gaussian primitives. By avoiding fixed-resolution grids, GLUT achieves flexible representational capacity while maintaining a compact memory footprint. Its explicit, spatially localized formulation further enables both accurate modeling and interpretability. Building on this representation, we introduce a compact conditional generator (CGLUT) that predicts GLUT parameters for multiple LUT instances, encoding diverse color styles in a single framework to enable smooth and controllable LUT style blending. Moreover, GLUT supports efficient, user-friendly editing by allowing localized adjustments to specific color regions without global retraining. Experimental results demonstrate that our approach outperforms prior neural LUT representations in both accuracy and efficiency, while offering improved interpretability and interactive control.
-
----
-
-## 204. MMGS: 10$\times$ Compressed 3DGS through Optimal Transport Aggregation based on Multi-view Ranking
+## 137. MMGS: 10$\times$ Compressed 3DGS through Optimal Transport Aggregation based on Multi-view Ranking
 
 - **作者**: Beizhen Zhao, Sicheng Yu, Ziran Yin, Dongxu Shen, Hao Wang
 - **发布时间**: 2026-05-19
@@ -1944,7 +1310,7 @@
 
 ---
 
-## 205. 3D Skew Gaussian Splatting with Any Camera Trajectory Visualization Engine
+## 138. 3D Skew Gaussian Splatting with Any Camera Trajectory Visualization Engine
 
 - **作者**: Beizhen Zhao, Yifan Zhou, Gaochao Song, Ziran Yin, Hao Wang
 - **发布时间**: 2026-05-18
@@ -1954,7 +1320,7 @@
 
 ---
 
-## 206. A Single Atlas is All You Need: Decoder-Side Gaussian Splatting for Immersive Video
+## 139. A Single Atlas is All You Need: Decoder-Side Gaussian Splatting for Immersive Video
 
 - **作者**: Dawid Mieloch, Stuart Perry
 - **发布时间**: 2026-05-16
@@ -1963,7 +1329,7 @@
 
 ---
 
-## 207. Smart target point control for Gaussian Splatting methods
+## 140. Smart target point control for Gaussian Splatting methods
 
 - **作者**: Pratik Singh Bisht, Andreas Kolb
 - **发布时间**: 2026-05-15
@@ -1972,7 +1338,7 @@
 
 ---
 
-## 208. P-WRFGS: Pruning 3D Gaussians for Efficient Wireless Radiance Field Construction
+## 141. P-WRFGS: Pruning 3D Gaussians for Efficient Wireless Radiance Field Construction
 
 - **作者**: Chenghong Bian, Meng Hua, Deniz Gunduz
 - **发布时间**: 2026-05-14
@@ -1982,7 +1348,7 @@
 
 ---
 
-## 209. Denoising-GS: Gaussian Splatting with Spatial-aware Denoising
+## 142. Denoising-GS: Gaussian Splatting with Spatial-aware Denoising
 
 - **作者**: Qingyuan Zhou, Xinyi Liu, Weidong Yang et al.
 - **发布时间**: 2026-05-14
@@ -1991,7 +1357,7 @@
 
 ---
 
-## 210. BlitzGS: City-Scale Gaussian Splatting at Lightning Speed
+## 143. BlitzGS: City-Scale Gaussian Splatting at Lightning Speed
 
 - **作者**: Zhongtao Wang, Huishan Au, Yilong Li et al.
 - **发布时间**: 2026-05-13
@@ -2001,7 +1367,7 @@
 
 ---
 
-## 211. Sparse Code Uplifting for Efficient 3D Language Gaussian Splatting
+## 144. Sparse Code Uplifting for Efficient 3D Language Gaussian Splatting
 
 - **作者**: Lovre Antonio Budimir, Yushi Guan, Steve Ryhner, Sven Lončarić, Nandita Vijaykumar
 - **发布时间**: 2026-05-13
@@ -2011,7 +1377,7 @@
 
 ---
 
-## 212. HarmoGS: Robust 3D Gaussian Splatting in the Wild via Conflict-Aware Gradient Harmonization
+## 145. HarmoGS: Robust 3D Gaussian Splatting in the Wild via Conflict-Aware Gradient Harmonization
 
 - **作者**: Yulei Kang, Tianze Zhu, Jian-Fang Hu, Jianhuang Lai, Wei-Shi Zheng
 - **发布时间**: 2026-05-13
@@ -2020,7 +1386,7 @@
 
 ---
 
-## 213. 3DGS$^3$: Joint Super Sampling and Frame Interpolation for Real-Time Large-Scale 3DGS Rendering
+## 146. 3DGS$^3$: Joint Super Sampling and Frame Interpolation for Real-Time Large-Scale 3DGS Rendering
 
 - **作者**: Yibo Zhao, Fan Gao, Youcheng Cai, Ligang Liu
 - **发布时间**: 2026-05-12
@@ -2029,7 +1395,7 @@
 
 ---
 
-## 214. PD-4DGS:Progressive Decomposition of 4D Gaussian Splatting for Bandwidth-Adaptive Dynamic Scene Streaming
+## 147. PD-4DGS:Progressive Decomposition of 4D Gaussian Splatting for Bandwidth-Adaptive Dynamic Scene Streaming
 
 - **作者**: Jiachen Li, Guangzhi Han, Jin Wan et al.
 - **发布时间**: 2026-05-12
@@ -2038,7 +1404,7 @@
 
 ---
 
-## 215. MAGS-SLAM: Monocular Multi-Agent Gaussian Splatting SLAM for Geometrically and Photometrically Consistent Reconstruction
+## 148. MAGS-SLAM: Monocular Multi-Agent Gaussian Splatting SLAM for Geometrically and Photometrically Consistent Reconstruction
 
 - **作者**: Zhihao Cao, Qi Shao, Shuhao Zhai et al.
 - **发布时间**: 2026-05-11
@@ -2048,7 +1414,7 @@
 
 ---
 
-## 216. GETA-3DGS: Automatic Joint Structured Pruning and Quantization for 3D Gaussian Splatting
+## 149. GETA-3DGS: Automatic Joint Structured Pruning and Quantization for 3D Gaussian Splatting
 
 - **作者**: Baobing Zhang, Wanxin Sui
 - **发布时间**: 2026-05-03
@@ -2057,7 +1423,7 @@
 
 ---
 
-## 217. 2D-SuGaR: Surface-Aware Gaussian Splatting for Geometrically Accurate Mesh Reconstruction
+## 150. 2D-SuGaR: Surface-Aware Gaussian Splatting for Geometrically Accurate Mesh Reconstruction
 
 - **作者**: Prajwal Gupta C. R., Divyam Sheth, Jinjoo Ha, Mirela Ostrek, Justus Thies
 - **发布时间**: 2026-05-01
@@ -2066,7 +1432,7 @@
 
 ---
 
-## 218. MesonGS++: Post-training Compression of 3D Gaussian Splatting with Hyperparameter Searching
+## 151. MesonGS++: Post-training Compression of 3D Gaussian Splatting with Hyperparameter Searching
 
 - **作者**: Shuzhao Xie, Junchen Ge, Weixiang Zhang et al.
 - **发布时间**: 2026-04-29
@@ -2077,7 +1443,7 @@
 
 ---
 
-## 219. Generalizable 3D Gaussian Splatting enabled Semantic Coding for Real-Time Immersive Video Communications
+## 152. Generalizable 3D Gaussian Splatting enabled Semantic Coding for Real-Time Immersive Video Communications
 
 - **作者**: Dingxi Yang, Wenqi Guo, Yue Liu, Jungong Han, Zhijin Qin
 - **发布时间**: 2026-04-28
@@ -2087,7 +1453,7 @@
 
 ---
 
-## 220. Gaussians on a Diet: High-Quality Memory-Bounded 3D Gaussian Splatting Training
+## 153. Gaussians on a Diet: High-Quality Memory-Bounded 3D Gaussian Splatting Training
 
 - **作者**: Yangming Zhang, Jian Xu, Chaojian Li et al.
 - **发布时间**: 2026-04-21
@@ -2096,7 +1462,7 @@
 
 ---
 
-## 221. OT-UVGS: Revisiting UV Mapping for Gaussian Splatting as a Capacity Allocation Problem
+## 154. OT-UVGS: Revisiting UV Mapping for Gaussian Splatting as a Capacity Allocation Problem
 
 - **作者**: Byunghyun Kim
 - **发布时间**: 2026-04-21
@@ -2106,7 +1472,7 @@
 
 ---
 
-## 222. Incoherent Deformation, Not Capacity: Diagnosing and Mitigating Overfitting in Dynamic Gaussian Splatting
+## 155. Incoherent Deformation, Not Capacity: Diagnosing and Mitigating Overfitting in Dynamic Gaussian Splatting
 
 - **作者**: Ahmad Droby
 - **发布时间**: 2026-04-17
@@ -2116,7 +1482,7 @@
 
 ---
 
-## 223. Splats in Splats++: Robust and Generalizable 3D Gaussian Splatting Steganography
+## 156. Splats in Splats++: Robust and Generalizable 3D Gaussian Splatting Steganography
 
 - **作者**: Yijia Guo, Wenkai Huang, Tong Hu et al.
 - **发布时间**: 2026-04-17
@@ -2125,7 +1491,7 @@
 
 ---
 
-## 224. GaussianFlow SLAM: Monocular Gaussian Splatting SLAM Guided by GaussianFlow
+## 157. GaussianFlow SLAM: Monocular Gaussian Splatting SLAM Guided by GaussianFlow
 
 - **作者**: Dong-Uk Seo, Jinwoo Jeon, Eungchang Mason Lee, Hyun Myung
 - **发布时间**: 2026-04-17
@@ -2136,7 +1502,7 @@
 
 ---
 
-## 225. GlobalSplat: Efficient Feed-Forward 3D Gaussian Splatting via Global Scene Tokens
+## 158. GlobalSplat: Efficient Feed-Forward 3D Gaussian Splatting via Global Scene Tokens
 
 - **作者**: Roni Itkin, Noam Issachar, Yehonatan Keypur et al.
 - **发布时间**: 2026-04-16
@@ -2145,7 +1511,7 @@
 
 ---
 
-## 226. Unfolding 3D Gaussian Splatting via Iterative Gaussian Synopsis
+## 159. Unfolding 3D Gaussian Splatting via Iterative Gaussian Synopsis
 
 - **作者**: Yuqin Lu, Yihua Dai, Yang Zhou, Guiqing Li, Shengfeng He
 - **发布时间**: 2026-04-13
@@ -2155,7 +1521,7 @@
 
 ---
 
-## 227. GS4City: Hierarchical Semantic Gaussian Splatting via City-Model Priors
+## 160. GS4City: Hierarchical Semantic Gaussian Splatting via City-Model Priors
 
 - **作者**: Qilin Zhang, Jinyu Zhu, Olaf Wysocki, Benjamin Busam, Boris Jutzi
 - **发布时间**: 2026-04-13
@@ -2165,7 +1531,7 @@
 
 ---
 
-## 228. Naka-GS: Naka-Guided Chroma Correction and Point-Prior Compaction for Low-Light 3D Gaussian Splatting
+## 161. Naka-GS: Naka-Guided Chroma Correction and Point-Prior Compaction for Low-Light 3D Gaussian Splatting
 
 - **作者**: Runyu Zhu, SiXun Dong, Zhiqiang Zhang et al.
 - **发布时间**: 2026-04-13
@@ -2175,7 +1541,7 @@
 
 ---
 
-## 229. A 129FPS Full HD Real-Time Accelerator for 3D Gaussian Splatting
+## 162. A 129FPS Full HD Real-Time Accelerator for 3D Gaussian Splatting
 
 - **作者**: Fang-Chi Chang, Tian-Sheuan Chang
 - **发布时间**: 2026-04-11
@@ -2184,7 +1550,7 @@
 
 ---
 
-## 230. DOC-GS: Dual-Domain Observation and Calibration for Reliable Sparse-View Gaussian Splatting
+## 163. DOC-GS: Dual-Domain Observation and Calibration for Reliable Sparse-View Gaussian Splatting
 
 - **作者**: Hantang Li, Qiang Zhu, Xiandong Meng, Debin Zhao, Xiaopeng Fan
 - **发布时间**: 2026-04-08
@@ -2194,7 +1560,7 @@
 
 ---
 
-## 231. GaussFly: Contrastive Reinforcement Learning for Visuomotor Policies in 3D Gaussian Fields
+## 164. GaussFly: Contrastive Reinforcement Learning for Visuomotor Policies in 3D Gaussian Fields
 
 - **作者**: Yuhang Zhang, Mingsheng Li, Yujing Shang et al.
 - **发布时间**: 2026-04-06
@@ -2203,7 +1569,7 @@
 
 ---
 
-## 232. Flash-Mono: Feed-Forward Accelerated Gaussian Splatting Monocular SLAM
+## 165. Flash-Mono: Feed-Forward Accelerated Gaussian Splatting Monocular SLAM
 
 - **作者**: Zicheng Zhang, Ke Wu, Xiangting Meng et al.
 - **发布时间**: 2026-04-03
@@ -2212,7 +1578,7 @@
 
 ---
 
-## 233. SparseSplat: Towards Applicable Feed-Forward 3D Gaussian Splatting with Pixel-Unaligned Prediction
+## 166. SparseSplat: Towards Applicable Feed-Forward 3D Gaussian Splatting with Pixel-Unaligned Prediction
 
 - **作者**: Zicheng Zhang, Xiangting Meng, Ke Wu, Wenchao Ding
 - **发布时间**: 2026-04-03
@@ -2221,7 +1587,7 @@
 
 ---
 
-## 234. GS^2: Graph-based Spatial Distribution Optimization for Compact 3D Gaussian Splatting
+## 167. GS^2: Graph-based Spatial Distribution Optimization for Compact 3D Gaussian Splatting
 
 - **作者**: Xianben Yang, Tao Wang, Yuxuan Li, Yi Jin, Haibin Ling
 - **发布时间**: 2026-04-02
@@ -2230,7 +1596,7 @@
 
 ---
 
-## 235. Autoregressive Appearance Prediction for 3D Gaussian Avatars
+## 168. Autoregressive Appearance Prediction for 3D Gaussian Avatars
 
 - **作者**: Michael Steiner, Zhang Chen, Alexander Richard et al.
 - **发布时间**: 2026-04-01
@@ -2240,7 +1606,7 @@
 
 ---
 
-## 236. Compact Keyframe-Optimized Multi-Agent Gaussian Splatting SLAM
+## 169. Compact Keyframe-Optimized Multi-Agent Gaussian Splatting SLAM
 
 - **作者**: Monica M. Q. Li, Pierre-Yves Lajoie, Jialiang Liu, Giovanni Beltrame
 - **发布时间**: 2026-04-01
@@ -2250,7 +1616,7 @@
 
 ---
 
-## 237. Gleanmer: A 6 mW SoC for Real-Time 3D Gaussian Occupancy Mapping
+## 170. Gleanmer: A 6 mW SoC for Real-Time 3D Gaussian Occupancy Mapping
 
 - **作者**: Zih-Sing Fu, Peter Zhi Xuan Li, Sertac Karaman, Vivienne Sze
 - **发布时间**: 2026-03-30
@@ -2260,7 +1626,7 @@
 
 ---
 
-## 238. LG-HCC: Local Geometry-Aware Hierarchical Context Compression for 3D Gaussian Splatting
+## 171. LG-HCC: Local Geometry-Aware Hierarchical Context Compression for 3D Gaussian Splatting
 
 - **作者**: Xuan Deng, Xiandong Meng, Hengyu Man et al.
 - **发布时间**: 2026-03-30
@@ -2270,7 +1636,7 @@
 
 ---
 
-## 239. FilterGS: Traversal-Free Parallel Filtering and Adaptive Shrinking for Large-Scale LoD 3D Gaussian Splatting
+## 172. FilterGS: Traversal-Free Parallel Filtering and Adaptive Shrinking for Large-Scale LoD 3D Gaussian Splatting
 
 - **作者**: Yixian Wang, Haolin Yu, Jiadong Tang et al.
 - **发布时间**: 2026-03-25
@@ -2280,7 +1646,7 @@
 
 ---
 
-## 240. F4Splat: Feed-Forward Predictive Densification for Feed-Forward 3D Gaussian Splatting
+## 173. F4Splat: Feed-Forward Predictive Densification for Feed-Forward 3D Gaussian Splatting
 
 - **作者**: Injae Kim, Chaehyeon Kim, Minseong Bae, Minseok Joo, Hyunwoo J. Kim
 - **发布时间**: 2026-03-22
@@ -2290,7 +1656,7 @@
 
 ---
 
-## 241. Matryoshka Gaussian Splatting
+## 174. Matryoshka Gaussian Splatting
 
 - **作者**: Zhilin Guo, Boqiao Zhang, Hakan Aktas et al.
 - **发布时间**: 2026-03-19
@@ -2300,7 +1666,7 @@
 
 ---
 
-## 242. Direct Object-Level Reconstruction via Probabilistic Gaussian Splatting
+## 175. Direct Object-Level Reconstruction via Probabilistic Gaussian Splatting
 
 - **作者**: Shuai Guo, Ao Guo, Junchao Zhao et al.
 - **发布时间**: 2026-03-15
@@ -2309,7 +1675,7 @@
 
 ---
 
-## 243. Spectral Defense Against Resource-Targeting Attack in 3D Gaussian Splatting
+## 176. Spectral Defense Against Resource-Targeting Attack in 3D Gaussian Splatting
 
 - **作者**: Yang Chen, Yi Yu, Jiaming He et al.
 - **发布时间**: 2026-03-13
@@ -2318,7 +1684,7 @@
 
 ---
 
-## 244. Mobile-GS: Real-time Gaussian Splatting for Mobile Devices
+## 177. Mobile-GS: Real-time Gaussian Splatting for Mobile Devices
 
 - **作者**: Xiaobiao Du, Yida Wang, Kun Zhan, Xin Yu
 - **发布时间**: 2026-03-12
@@ -2328,7 +1694,7 @@
 
 ---
 
-## 245. ReCoSplat: Online Feed-Forward Gaussian Splatting via Render-and-Compare
+## 178. ReCoSplat: Online Feed-Forward Gaussian Splatting via Render-and-Compare
 
 - **作者**: Freeman Cheng, Botao Ye, Xueting Li et al.
 - **发布时间**: 2026-03-10
@@ -2338,7 +1704,7 @@
 
 ---
 
-## 246. GSStream: 3D Gaussian Splatting based Volumetric Scene Streaming System
+## 179. GSStream: 3D Gaussian Splatting based Volumetric Scene Streaming System
 
 - **作者**: Zhiye Tang, Qiudan Zhang, Lei Zhang et al.
 - **发布时间**: 2026-03-10
@@ -2347,7 +1713,7 @@
 
 ---
 
-## 247. Improving Continual Learning for Gaussian Splatting based Environments Reconstruction on Commercial Off-the-Shelf Edge Devices
+## 180. Improving Continual Learning for Gaussian Splatting based Environments Reconstruction on Commercial Off-the-Shelf Edge Devices
 
 - **作者**: Ivan Zaino, Matteo Risso, Daniele Jahier Pagliari et al.
 - **发布时间**: 2026-03-09
@@ -2356,7 +1722,7 @@
 
 ---
 
-## 248. Multimodal-Prior-Guided Importance Sampling for Hierarchical Gaussian Splatting in Sparse-View Novel View Synthesis
+## 181. Multimodal-Prior-Guided Importance Sampling for Hierarchical Gaussian Splatting in Sparse-View Novel View Synthesis
 
 - **作者**: Kaiqiang Xiong, Zhanke Wang, Ronggang Wang
 - **发布时间**: 2026-03-03
@@ -2365,7 +1731,7 @@
 
 ---
 
-## 249. HeroGS: Hierarchical Guidance for Robust 3D Gaussian Splatting under Sparse Views
+## 182. HeroGS: Hierarchical Guidance for Robust 3D Gaussian Splatting under Sparse Views
 
 - **作者**: Jiashu Li, Xumeng Han, Zhaoyang Wei et al.
 - **发布时间**: 2026-03-01
@@ -2374,7 +1740,7 @@
 
 ---
 
-## 250. Semantic-Guided 3D Gaussian Splatting for Transient Object Removal
+## 183. Semantic-Guided 3D Gaussian Splatting for Transient Object Removal
 
 - **作者**: Aditi Prabakaran, Priyesh Shukla
 - **发布时间**: 2026-02-17
@@ -2383,7 +1749,7 @@
 
 ---
 
-## 251. CompSplat: Compression-aware 3D Gaussian Splatting for Real-world Video
+## 184. CompSplat: Compression-aware 3D Gaussian Splatting for Real-world Video
 
 - **作者**: Hojun Song, Heejung Choi, Aro Kim et al.
 - **发布时间**: 2026-02-10
@@ -2393,7 +1759,7 @@
 
 ---
 
-## 252. Forecasting as Rendering: A 2D Gaussian Splatting Framework for Time Series Forecasting
+## 185. Forecasting as Rendering: A 2D Gaussian Splatting Framework for Time Series Forecasting
 
 - **作者**: Yixin Wang, Yifan Hu, Peiyuan Liu et al.
 - **发布时间**: 2026-02-10
@@ -2403,7 +1769,7 @@
 
 ---
 
-## 253. GaussianPOP: Principled Simplification Framework for Compact 3D Gaussian Splatting via Error Quantification
+## 186. GaussianPOP: Principled Simplification Framework for Compact 3D Gaussian Splatting via Error Quantification
 
 - **作者**: Soonbin Lee, Yeong-Gyu Kim, Simon Sasse et al.
 - **发布时间**: 2026-02-06
@@ -2412,7 +1778,7 @@
 
 ---
 
-## 254. Nix and Fix: Targeting 1000x Compression of 3D Gaussian Splatting with Diffusion Models
+## 187. Nix and Fix: Targeting 1000x Compression of 3D Gaussian Splatting with Diffusion Models
 
 - **作者**: Cem Eteke, Enzo Tartaglione
 - **发布时间**: 2026-02-04
@@ -2422,7 +1788,7 @@
 
 ---
 
-## 255. Constrained Dynamic Gaussian Splatting
+## 188. Constrained Dynamic Gaussian Splatting
 
 - **作者**: Zihan Zheng, Zhenlong Wu, Xuanxuan Wang et al.
 - **发布时间**: 2026-02-03
@@ -2431,7 +1797,7 @@
 
 ---
 
-## 256. WebSplatter: Enabling Cross-Device Efficient Gaussian Splatting in Web Browsers via WebGPU
+## 189. WebSplatter: Enabling Cross-Device Efficient Gaussian Splatting in Web Browsers via WebGPU
 
 - **作者**: Yudong Han, Chao Xu, Xiaodan Ye et al.
 - **发布时间**: 2026-02-03
@@ -2440,7 +1806,7 @@
 
 ---
 
-## 257. SharpTimeGS: Sharp and Stable Dynamic Gaussian Splatting via Lifespan Modulation
+## 190. SharpTimeGS: Sharp and Stable Dynamic Gaussian Splatting via Lifespan Modulation
 
 - **作者**: Zhanfeng Liao, Jiajun Zhang, Hanzhang Tu et al.
 - **发布时间**: 2026-02-03
@@ -2449,16 +1815,17 @@
 
 ---
 
-## 258. HPC: Hierarchical Point-based Latent Representation for Streaming Dynamic Gaussian Splatting Compression
+## 191. HPC: Hierarchical Point-based Latent Representation for Streaming Dynamic Gaussian Splatting Compression
 
 - **作者**: Yangzhi Ma, Bojun Liu, Wenting Liao et al.
 - **发布时间**: 2026-01-31
-- **arXiv链接**: [arXiv:2602.00671v1](http://arxiv.org/abs/2602.00671v1)
+- **arXiv链接**: [arXiv:2602.00671v2](http://arxiv.org/abs/2602.00671v2)
+- **说明**: Code available at: https://github.com/USTC-iVC-3D-Group/HPC
 - **英文摘要**: While dynamic Gaussian Splatting has driven significant advances in free-viewpoint video, maintaining its rendering quality with a small memory footprint for efficient streaming transmission still presents an ongoing challenge. Existing streaming dynamic Gaussian Splatting compression methods typically leverage a latent representation to drive the neural network for predicting Gaussian residuals between frames. Their core latent representations can be categorized into structured grid-based and unstructured point-based paradigms. However, the former incurs significant parameter redundancy by inevitably modeling unoccupied space, while the latter suffers from limited compactness as it fails to exploit local correlations. To relieve these limitations, we propose HPC, a novel streaming dynamic Gaussian Splatting compression framework. It employs a hierarchical point-based latent representation that operates on a per-Gaussian basis to avoid parameter redundancy in unoccupied space. Guided by a tailored aggregation scheme, these latent points achieve high compactness with low spatial redundancy. To improve compression efficiency, we further undertake the first investigation to compress neural networks for streaming dynamic Gaussian Splatting through mining and exploiting the inter-frame correlation of parameters. Combined with latent compression, this forms a fully end-to-end compression framework. Comprehensive experimental evaluations demonstrate that HPC substantially outperform...
 
 ---
 
-## 259. LangGS-SLAM: Real-Time Language-Feature Gaussian Splatting SLAM
+## 192. LangGS-SLAM: Real-Time Language-Feature Gaussian Splatting SLAM
 
 - **作者**: Seongbo Ha, Sibaek Lee, Kyungsu Kang et al.
 - **发布时间**: 2026-01-28
@@ -2468,7 +1835,7 @@
 
 ---
 
-## 260. LoD-Structured 3D Gaussian Splatting for Streaming Video Reconstruction
+## 193. LoD-Structured 3D Gaussian Splatting for Streaming Video Reconstruction
 
 - **作者**: Xinhui Liu, Can Wang, Lei Liu et al.
 - **发布时间**: 2026-01-26
@@ -2477,7 +1844,7 @@
 
 ---
 
-## 261. LL-GaussianImage: Efficient Image Representation for Zero-shot Low-Light Enhancement with 2D Gaussian Splatting
+## 194. LL-GaussianImage: Efficient Image Representation for Zero-shot Low-Light Enhancement with 2D Gaussian Splatting
 
 - **作者**: Yuhan Chen, Wenxuan Yu, Guofa Li et al.
 - **发布时间**: 2026-01-22
@@ -2486,7 +1853,7 @@
 
 ---
 
-## 262. POTR: Post-Training 3DGS Compression
+## 195. POTR: Post-Training 3DGS Compression
 
 - **作者**: Bert Ramlot, Martijn Courteaux, Peter Lambert, Glenn Van Wallendael
 - **发布时间**: 2026-01-21
@@ -2496,7 +1863,7 @@
 
 ---
 
-## 263. Structured Image-based Coding for Efficient Gaussian Splatting Compression
+## 196. Structured Image-based Coding for Efficient Gaussian Splatting Compression
 
 - **作者**: Pedro Martin, Antonio Rodrigues, Joao Ascenso, Maria Paula Queluz
 - **发布时间**: 2026-01-20
@@ -2505,7 +1872,7 @@
 
 ---
 
-## 264. OctoSplat: Hybrid OctoMap-Gaussian Splatting for Active Semantic Mapping and Phenotyping with Horticultural Robots
+## 197. OctoSplat: Hybrid OctoMap-Gaussian Splatting for Active Semantic Mapping and Phenotyping with Horticultural Robots
 
 - **作者**: Jose Cuaran, Naveen K. Uppalapati, Girish Chowdhary
 - **发布时间**: 2026-01-17
@@ -2515,7 +1882,7 @@
 
 ---
 
-## 265. TIDI-GS: Floater Suppression in 3D Gaussian Splatting for Enhanced Indoor Scene Fidelity
+## 198. TIDI-GS: Floater Suppression in 3D Gaussian Splatting for Enhanced Indoor Scene Fidelity
 
 - **作者**: Sooyeun Yang, Cheyul Im, Jee Won Lee, Jongseong Brad Choi
 - **发布时间**: 2026-01-14
@@ -2524,7 +1891,7 @@
 
 ---
 
-## 266. Sketch&Patch++: Efficient Structure-Aware 3D Gaussian Representation
+## 199. Sketch&Patch++: Efficient Structure-Aware 3D Gaussian Representation
 
 - **作者**: Yuang Shi, Géraldine Morin, Simone Gasparini, Wei Tsang Ooi
 - **发布时间**: 2026-01-08
@@ -2533,7 +1900,7 @@
 
 ---
 
-## 267. SCAR-GS: Spatial Context Attention for Residuals in Progressive Gaussian Splatting
+## 200. SCAR-GS: Spatial Context Attention for Residuals in Progressive Gaussian Splatting
 
 - **作者**: Diego Revilla, Pooja Suresh, Ooi Wei Tsang, Anand Bhojan
 - **发布时间**: 2026-01-07
@@ -2542,7 +1909,7 @@
 
 ---
 
-## 268. Voxel-GS: Quantized Scaffold Gaussian Splatting Compression with Run-Length Coding
+## 201. Voxel-GS: Quantized Scaffold Gaussian Splatting Compression with Run-Length Coding
 
 - **作者**: Chunyang Fu, Xiangrui Liu, Shiqi Wang, Zhu Li
 - **发布时间**: 2025-12-19
@@ -2553,7 +1920,7 @@
 
 ---
 
-## 269. Lightweight 3D Gaussian Splatting Compression via Video Codec
+## 202. Lightweight 3D Gaussian Splatting Compression via Video Codec
 
 - **作者**: Qi Yang, Geert Van Der Auwera, Zhu Li
 - **发布时间**: 2025-12-12
@@ -2564,7 +1931,7 @@
 
 ---
 
-## 270. SF-Recon: Simplification-Free Lightweight Building Reconstruction via 3D Gaussian Splatting
+## 203. SF-Recon: Simplification-Free Lightweight Building Reconstruction via 3D Gaussian Splatting
 
 - **作者**: Zihan Li, Tengfei Wang, Wentian Gan et al.
 - **发布时间**: 2025-11-17
@@ -2574,7 +1941,7 @@
 
 ---
 
-## 271. Compact 3D Gaussian Splatting For Dense Visual SLAM
+## 204. Compact 3D Gaussian Splatting For Dense Visual SLAM
 
 - **作者**: Tianchen Deng, Chang Nie, Shuhong Liu et al.
 - **发布时间**: 2024-03-17

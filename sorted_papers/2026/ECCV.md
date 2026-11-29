@@ -1,6 +1,6 @@
 # ECCV 2026
 
-> **最后更新**： 2026-11-01 04:31:45
+> **最后更新**： 2026-11-29 05:38:28
 
 本页面包含 2026 年 ECCV 会议的论文列表。
 
@@ -14,17 +14,7 @@
 
 ---
 
-## 2. DecoupleGS: Interactive 3D Gaussian Splatting for End-to-End Autonomous Driving Testing
-
-- **作者**: Siying Li, Ying Ni, Jie Sun, Jian Sun, Haotian Shi
-- **发布时间**: 2026-08-03
-- **arXiv链接**: [arXiv:2608.01761v1](http://arxiv.org/abs/2608.01761v1)
-- **说明**: Accepted to ECCV 2026
-- **英文摘要**: End-to-end (E2E) autonomous driving algorithms require rigorous closed-loop validation in simulation environments offering high visual fidelity, strong interactivity, and real-time performance. Existing approaches, from game engines to static neural rendering, inherently trade off these requirements and struggle with the dynamic scene composition essential for E2E testing. To bridge this gap, we propose a novel decoupled 3D Gaussian Splatting (3DGS) framework tailored for large-scale E2E evaluation. We fundamentally decompose scenes into a high-fidelity static background and manipulable dynamic agents using an object-centric canonical representation. To resolve resulting representational conflicts, we introduce three targeted modules: (1) asset compression via perceptual pruning and vector quantization for real-time traffic rendering; (2) map-guided geometric registration leveraging semantic topology to strictly align trajectories; and (3) proxy-based relighting transferring ambient illumination for seamless photometric integration. Extensive experiments demonstrate that DecoupleGS achieves a balanced fidelity-efficiency trade-off, improves metric and photometric consistency, and provides a practical closed-loop sensor simulation platform for E2E autonomous driving evaluation.
-
----
-
-## 3. StructureGS: Structure-aware Gaussian Splatting for Articulated Object Reconstruction
+## 2. StructureGS: Structure-aware Gaussian Splatting for Articulated Object Reconstruction
 
 - **作者**: Gahye Lee, Gyoonseo Kim, Wonjong Jang, Jooeun Son, Seungyong Lee
 - **发布时间**: 2026-07-29
@@ -34,17 +24,7 @@
 
 ---
 
-## 4. StructureGS: Structure-aware Gaussian Splatting for Articulated Object Reconstruction
-
-- **作者**: Gahye Lee, Gyoonseo Kim, Wonjong Jang, Jooeun Son, Seungyong Lee
-- **发布时间**: 2026-07-29
-- **arXiv链接**: [arXiv:2607.26889v1](http://arxiv.org/abs/2607.26889v1)
-- **说明**: accepted at ECCV 2026
-- **英文摘要**: Reconstructing articulated objects with multiple movable parts is essential for understanding object structure and enabling physical interaction. However, this reconstruction task poses significant challenges due to the entanglement of geometry, appearance, and motion parameters during optimization. Existing methods rely primarily on photometric supervision, which commonly fails to disentangle these interdependent components, resulting in poor part decomposition with blurred boundaries and geometric artifacts. To address this limitation, we introduce StructureGS, a reconstruction framework for articulated objects that integrates structure-aware guidance into 3D Gaussian Splatting. Our approach leverages oriented bounding boxes of object parts to enforce two key structural properties: spatial coherence, which constrains each part's geometry to remain compact and spatially coherent within its designated region, and structural connectivity, which enforces physically plausible contact relationships between adjacent parts. These properties are realized through structure-aware losses that inject explicit structural constraints into the optimization process. Extensive experiments demonstrate that our method achieves state-of-the-art performance in articulated object reconstruction, producing high-quality results with well-defined part geometries.
-
----
-
-## 5. TopoGS: Planar Reconstruction via Topology-aware 3D Gaussian Splatting
+## 3. TopoGS: Planar Reconstruction via Topology-aware 3D Gaussian Splatting
 
 - **作者**: Shanshan Pan, Jiale Chen, Yilin Liu, Hui Huang
 - **发布时间**: 2026-07-18
@@ -54,7 +34,7 @@
 
 ---
 
-## 6. AdaptiveSplat:Texture Aware Controllable 3D Gaussian Allocation for Feed-Forward Reconstruction
+## 4. AdaptiveSplat:Texture Aware Controllable 3D Gaussian Allocation for Feed-Forward Reconstruction
 
 - **作者**: Badrinath Singhal, Srihari K G, Sreehari Iyer, Ankit Dhiman, Venkatesh Babu Radhakrishnan
 - **发布时间**: 2026-07-05
@@ -64,7 +44,7 @@
 
 ---
 
-## 7. PixGS: Pixel-Space Diffusion for Direct 3D Gaussian Splat Generation
+## 5. PixGS: Pixel-Space Diffusion for Direct 3D Gaussian Splat Generation
 
 - **作者**: Cao Duy, Phong Nguyen-Ha
 - **发布时间**: 2026-07-02
@@ -74,7 +54,7 @@
 
 ---
 
-## 8. Monte Carlo Energy Aggregation for Mobile 3D Gaussian Splatting
+## 6. Monte Carlo Energy Aggregation for Mobile 3D Gaussian Splatting
 
 - **作者**: Xiaobiao Du, YuAn Wang, Hao Li et al.
 - **发布时间**: 2026-06-29
@@ -84,7 +64,7 @@
 
 ---
 
-## 9. Multi4D: High-Fidelity Dynamic Gaussian Splatting via Multi-Level Competitive Allocation
+## 7. Multi4D: High-Fidelity Dynamic Gaussian Splatting via Multi-Level Competitive Allocation
 
 - **作者**: Rui Wang, Quentin Lohmeyer, Siyu Tang, Mirko Meboldt
 - **发布时间**: 2026-06-20
@@ -94,7 +74,7 @@
 
 ---
 
-## 10. Large-Scale High-Quality 3D Gaussian Head Reconstruction from Multi-View Captures
+## 8. Large-Scale High-Quality 3D Gaussian Head Reconstruction from Multi-View Captures
 
 - **作者**: Evangelos Ntavelis, Sean Wu, Mohamad Shahbazi et al.
 - **发布时间**: 2026-05-05
@@ -104,7 +84,7 @@
 
 ---
 
-## 11. FaCT-GS: Fast and Scalable CT Reconstruction with Gaussian Splatting
+## 9. FaCT-GS: Fast and Scalable CT Reconstruction with Gaussian Splatting
 
 - **作者**: Pawel Tomasz Pieta, Rasmus Juul Pedersen, Sina Borgi et al.
 - **发布时间**: 2026-04-02
@@ -115,7 +95,7 @@
 
 ---
 
-## 12. GaussianGPT: Towards Autoregressive 3D Gaussian Scene Generation
+## 10. GaussianGPT: Towards Autoregressive 3D Gaussian Scene Generation
 
 - **作者**: Nicolas von Lützow, Barbara Rössle, Katharina Schmid, Matthias Nießner
 - **发布时间**: 2026-03-27
@@ -125,7 +105,7 @@
 
 ---
 
-## 13. Drop-In Perceptual Optimization for 3D Gaussian Splatting
+## 11. Drop-In Perceptual Optimization for 3D Gaussian Splatting
 
 - **作者**: Ezgi Ozyilkan, Zhiqi Chen, Oren Rippel, Jona Ballé, Kedar Tatwawadi
 - **发布时间**: 2026-03-23
@@ -135,7 +115,7 @@
 
 ---
 
-## 14. NanoGS: Training-Free Gaussian Splat Simplification
+## 12. NanoGS: Training-Free Gaussian Splat Simplification
 
 - **作者**: Butian Xiong, Rong Liu, Tiantian Zhou et al.
 - **发布时间**: 2026-03-17
@@ -145,7 +125,17 @@
 
 ---
 
-## 15. ReSplat: Learning Recurrent Gaussian Splatting
+## 13. FLEG: Feed-Forward Language Embedded Gaussian Splatting from Any Views via Compact Semantic Representation
+
+- **作者**: Qijian Tian, Jiayu Ying, Xuhong Wang et al.
+- **发布时间**: 2025-12-19
+- **arXiv链接**: [arXiv:2512.17541v3](http://arxiv.org/abs/2512.17541v3)
+- **说明**: Accepted by ECCV 2026. Project Page: https://fangzhou2000.github.io/projects/fleg
+- **英文摘要**: We present FLEG, a feed-forward network that reconstructs language-embedded 3D Gaussians from multi-view images. Previous feed-forward language-embedded Gaussian reconstruction methods are restricted to a fixed number of input views and typically attach a language-aligned semantic embedding to each Gaussian, resulting in impractical input settings and semantic redundancy. In contrast, we introduce a geometry-semantic dual-branch distillation framework that supports a variable number of uncalibrated and unposed multi-view images as input. We also propose a novel-view-based distillation strategy during training that mitigates overfitting to input views. In addition, we observe that semantic representations are significantly sparser than geometric ones, and per-Gaussian language embedding is unnecessary. To exploit this sparsity, we design a decoupled language embedding strategy that represents language information with a sparse set of semantic Gaussians, rather than attaching embeddings to every Gaussian. Compared with dense pixel-aligned per-Gaussian embedding schemes, our method uses only 5% of the language embeddings while maintaining comparable semantic fidelity, effectively reducing storage costs. Extensive experiments demonstrate that FLEG outperforms state-of-the-art feed-forward reconstruction and language-embedded Gaussian methods in both reconstruction quality and language-aligned semantic representation.
+
+---
+
+## 14. ReSplat: Learning Recurrent Gaussian Splatting
 
 - **作者**: Haofei Xu, Daniel Barath, Andreas Geiger, Marc Pollefeys
 - **发布时间**: 2025-10-09
@@ -155,7 +145,7 @@
 
 ---
 
-## 16. HandSCS: Structural Coordinate Space for Animatable Hand Gaussian Splatting
+## 15. HandSCS: Structural Coordinate Space for Animatable Hand Gaussian Splatting
 
 - **作者**: Yilan Dong, Wenqing Wang, Qing Wang et al.
 - **发布时间**: 2025-03-18

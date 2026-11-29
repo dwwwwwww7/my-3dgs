@@ -1,3 +1,166 @@
+# 2026-11-29 05:08:39
+
+# 论文更新日志  
+
+**上次更新时间**: 2026-08-23 00:57:13  
+**本次更新时间**: 2026-11-29 05:08:39  
+**新增论文数量**: 24  
+**变更论文数量**: 11  
+
+## 更新详情  
+
+### 新增论文  
+#### **1. [SprintGS: Eliminating Redundancy for Fast 3D Gaussian Splatting Training](http://arxiv.org/abs/2611.33796v1)** (ID: 2611.33796v1)
+
+#### **2. [VersionGS: Compact and Motion-Robust Dynamic Gaussian Splatting via Versioned Gaussians](http://arxiv.org/abs/2611.33374v1)** (ID: 2611.33374v1)
+
+#### **3. [AnyPrune: Optimization-Free Pruning for Any Feedforward 3D Gaussian Splatting Pipeline](http://arxiv.org/abs/2611.32735v1)** (ID: 2611.32735v1)
+
+#### **4. [Completion-Aware Compression for Progressive 3D Gaussian Splatting](http://arxiv.org/abs/2611.32628v1)** (ID: 2611.32628v1)
+
+#### **5. [GOLD-SLAM: Gaussian-splatting Omnidirectional LiDAR-Depth SLAM](http://arxiv.org/abs/2611.32335v2)** (ID: 2611.32335v2)
+
+#### **6. [SplatTok: Data-Driven Compression of 3D Gaussian Splats with Scene-Level Tokens](http://arxiv.org/abs/2611.32202v1)** (ID: 2611.32202v1)
+
+#### **7. [InterGS+: Inter-Frame Gaussian Splatting Compression with Geometry-Aware Transformer Prediction and Adaptive Residual Coding](http://arxiv.org/abs/2611.31482v1)** (ID: 2611.31482v1)
+
+#### **8. [LMnOP: Pruning 3D Gaussian Splatting via Leave-Many-Out Importance](http://arxiv.org/abs/2611.30102v1)** (ID: 2611.30102v1)
+
+#### **9. [VeilGS: Solving Darkness as a Veil of 2D Basis Maps over Retinex 3DGS](http://arxiv.org/abs/2611.27719v1)** (ID: 2611.27719v1)
+
+#### **10. [GC-GS: Optimizing 3D Gaussian Splatting with Gradient Conflict as a Geometry Signal](http://arxiv.org/abs/2611.28111v1)** (ID: 2611.28111v1)
+
+#### **11. [QuantileGS: Quantile-Based Conformal Bounds on RGB Rendering Errors for Novel View Synthesis with 3D Gaussian Splatting](http://arxiv.org/abs/2611.21253v1)** (ID: 2611.21253v1)
+
+#### **12. [Reconstruct What You Can: Distractor-free 4D Gaussian Splatting](http://arxiv.org/abs/2611.16259v1)** (ID: 2611.16259v1)
+
+#### **13. [FastWild-GS: Minutes-Scale In-the-Wild Gaussian Splatting via Compact Per-Image Appearance Adaptation](http://arxiv.org/abs/2611.13808v1)** (ID: 2611.13808v1)
+
+#### **14. [PLS-GS: Probabilistic Lidar Scaffolds for Compact, Surface-Aligned Gaussian Splatting](http://arxiv.org/abs/2611.10699v1)** (ID: 2611.10699v1)
+
+#### **15. [SHIN: Scalable Hierarchy for INcremental 3D Gaussian Splatting](http://arxiv.org/abs/2611.10652v1)** (ID: 2611.10652v1)
+
+#### **16. [BudgetSplat: Budget-Controllable Generalizable Gaussian Splatting](http://arxiv.org/abs/2611.06593v1)** (ID: 2611.06593v1)
+
+#### **17. [CrossPressor: Scalable Cross-View Fusion for Feed-Forward 3D Gaussian Splatting](http://arxiv.org/abs/2611.06258v1)** (ID: 2611.06258v1)
+
+#### **18. [GaussianRenderFormer: Transformer-based Rendering of 3D Gaussian Splats](http://arxiv.org/abs/2611.05593v1)** (ID: 2611.05593v1)
+
+#### **19. [GSCV++: Lightweight 3D Gaussian Splatting Sequence Compression via Standard Video Codecs](http://arxiv.org/abs/2611.05359v2)** (ID: 2611.05359v2)
+
+#### **20. [GSPIM: A Temporal-Locality-Aware 4D Gaussian Splatting Accelerator with Polymorphic PIM and Multi-Frame Rendering Dataflow](http://arxiv.org/abs/2611.04804v5)** (ID: 2611.04804v5)
+
+#### **21. [3DGS-VBench+ and 3DGSV-Assessor: A Multi-Dimensional Subjective Benchmark and a Reference-Flexible Objective Model for 3D Gaussian Splatting Video Quality Assessment](http://arxiv.org/abs/2611.04498v1)** (ID: 2611.04498v1)
+
+#### **22. [AbacusGS: Gaussian Splatting without Per-Splat Sorting](http://arxiv.org/abs/2611.01534v2)** (ID: 2611.01534v2)
+
+#### **23. [SHield: Watermarking 4D Gaussian Splatting via Spherical Harmonic Coefficient Perturbation](http://arxiv.org/abs/2611.01162v1)** (ID: 2611.01162v1)
+
+#### **24. [MoRE-GS: Motion-Regime Experts for Future Gaussian Splatting](http://arxiv.org/abs/2611.00375v2)** (ID: 2611.00375v2)
+
+
+### 变更论文  
+#### **1. [SplatLab: Autonomous Scientific Discovery for 3DGS Research](http://arxiv.org/abs/2610.30468v3)** (ID: 2610.30468v3)  
+   **变更类型**: arXiv版本更新, 更新日期变化  
+ 📘原版本: v1  
+ 📘新版本: v3  
+ ⏳原更新: 2026-10-21  
+ ⏳新更新: 2026-11-10  
+
+#### **2. [Feed-Forward Multi-View Feature Coding for 3D Gaussian Splatting](http://arxiv.org/abs/2610.20590v2)** (ID: 2610.20590v2)  
+   **变更类型**: arXiv版本更新, 更新日期变化, 说明变更  
+ 📘原版本: v1  
+ 📘新版本: v2  
+ ⏳原更新: 2026-10-14  
+ ⏳新更新: 2026-11-04  
+ 📝原说明:   
+ 📝新说明: 13 pages. Submitted to IEEE TCSVT. Revised the presentation and appendix, with additional minor changes  
+
+#### **3. [SplatQ: Interaction-Aware Pruning of 3D Gaussian Splatting via Quadratic Selection](http://arxiv.org/abs/2610.13503v2)** (ID: 2610.13503v2)  
+   **变更类型**: arXiv版本更新, 更新日期变化  
+ 📘原版本: v1  
+ 📘新版本: v2  
+ ⏳原更新: 2026-10-09  
+ ⏳新更新: 2026-11-19  
+
+#### **4. [Gaussian Splatting-based Volumetric Video Compression with Sparse 4D Anchors](http://arxiv.org/abs/2609.33969v2)** (ID: 2609.33969v2)  
+   **变更类型**: arXiv版本更新, 更新日期变化  
+ 📘原版本: v1  
+ 📘新版本: v2  
+ ⏳原更新: 2026-09-27  
+ ⏳新更新: 2026-10-30  
+
+#### **5. [Explicit 3D Gaussian Models for Fast, Mesh-Free Compression of Structured and Unstructured Volumes](http://arxiv.org/abs/2607.01164v2)** (ID: 2607.01164v2)  
+   **变更类型**: 标题变更, arXiv版本更新, 更新日期变化  
+ 🏷️原标题: Efficient Compression of Structured and Unstructured Volumes via Learned 3D Gaussian Representation  
+ 🏷️新标题: Explicit 3D Gaussian Models for Fast, Mesh-Free Compression of Structured and Unstructured Volumes  
+ 📘原版本: v1  
+ 📘新版本: v2  
+ ⏳原更新: 2026-07-01  
+ ⏳新更新: 2026-11-05  
+
+#### **6. [Lifting 3D Gaussians: A Wavelet Multiresolution Representation for Scalable Gaussian Splatting Streaming](http://arxiv.org/abs/2606.07179v2)** (ID: 2606.07179v2)  
+   **变更类型**: 标题变更, arXiv版本更新, 更新日期变化, 说明变更  
+ 🏷️原标题: EvoGS: Constructing Continuous-Layered Gaussian Splatting with Evolution Tree for Scalable 3D Streaming  
+ 🏷️新标题: Lifting 3D Gaussians: A Wavelet Multiresolution Representation for Scalable Gaussian Splatting Streaming  
+ 📘原版本: v1  
+ 📘新版本: v2  
+ ⏳原更新: 2026-06-05  
+ ⏳新更新: 2026-11-18  
+ 📝原说明: Project page: https://yuang-ian.github.io/evogs/  
+ 📝新说明: Accepted by MMSys'27; Project page: https://yuang-ian.github.io/liftgs/  
+
+#### **7. [GLUT: 3D Gaussian Lookup Table for Continuous Color Transformation](http://arxiv.org/abs/2605.19889v2)** (ID: 2605.19889v2)  
+   **变更类型**: arXiv版本更新, 更新日期变化, 说明变更  
+ 📘原版本: v1  
+ 📘新版本: v2  
+ ⏳原更新: 2026-05-19  
+ ⏳新更新: 2026-11-20  
+ 📝原说明: Project page: https://color.cvc.uab.cat/glut/  
+ 📝新说明: NeurIPS 2026. Project page: https://color.cvc.uab.cat/glut/  
+
+#### **8. [Disambiguating 2D-3D Correspondences in Gaussian Splatting-based Feature Fields for Visual Localization](http://arxiv.org/abs/2605.07351v3)** (ID: 2605.07351v3)  
+   **变更类型**: arXiv版本更新, 更新日期变化, 说明变更  
+ 📘原版本: v2  
+ 📘新版本: v3  
+ ⏳原更新: 2026-10-29  
+ ⏳新更新: 2026-11-12  
+ 📝原说明: Accepted to NeurIPS 2026  
+ 📝新说明: Accepted to NeurIPS 2026. Project Page: https://misoleekr.github.io/SplitGS-Loc/  
+
+#### **9. [HPC: Hierarchical Point-based Latent Representation for Streaming Dynamic Gaussian Splatting Compression](http://arxiv.org/abs/2602.00671v2)** (ID: 2602.00671v2)  
+   **变更类型**: arXiv版本更新, 更新日期变化, 说明变更  
+ 📘原版本: v1  
+ 📘新版本: v2  
+ ⏳原更新: 2026-01-31  
+ ⏳新更新: 2026-11-25  
+ 📝原说明:   
+ 📝新说明: Code available at: https://github.com/USTC-iVC-3D-Group/HPC  
+
+#### **10. [FLEG: Feed-Forward Language Embedded Gaussian Splatting from Any Views via Compact Semantic Representation](http://arxiv.org/abs/2512.17541v3)** (ID: 2512.17541v3)  
+   **变更类型**: arXiv版本更新, 更新日期变化, 说明变更  
+ 📘原版本: v2  
+ 📘新版本: v3  
+ ⏳原更新: 2026-04-05  
+ ⏳新更新: 2026-11-01  
+ 📝原说明: Project page: https://fangzhou2000.github.io/projects/fleg  
+ 📝新说明: Accepted by ECCV 2026. Project Page: https://fangzhou2000.github.io/projects/fleg  
+
+#### **11. [Optimized Minimal 4D Gaussian Splatting for Efficient Dynamic Scene Representation](http://arxiv.org/abs/2510.03857v2)** (ID: 2510.03857v2)  
+   **变更类型**: 标题变更, arXiv版本更新, 更新日期变化, 说明变更  
+ 🏷️原标题: Optimized Minimal 4D Gaussian Splatting  
+ 🏷️新标题: Optimized Minimal 4D Gaussian Splatting for Efficient Dynamic Scene Representation  
+ 📘原版本: v1  
+ 📘新版本: v2  
+ ⏳原更新: 2025-10-04  
+ ⏳新更新: 2026-11-11  
+ 📝原说明: 17 pages, 8 figures  
+ 📝新说明: 23 pages, 10 figures  
+
+
+
+---
+
 # 2026-11-01 03:56:32
 
 # 论文更新日志  

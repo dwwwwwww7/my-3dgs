@@ -1,6 +1,6 @@
 # 未知会议 2025
 
-> **最后更新**： 2026-11-01 04:31:45
+> **最后更新**： 2026-11-29 05:38:28
 
 本页面包含 2025 年 未知会议 会议的论文列表。
 
@@ -52,17 +52,7 @@
 
 ---
 
-## 6. FLEG: Feed-Forward Language Embedded Gaussian Splatting from Any Views via Compact Semantic Representation
-
-- **作者**: Qijian Tian, Xin Tan, Jiayu Ying et al.
-- **发布时间**: 2025-12-19
-- **arXiv链接**: [arXiv:2512.17541v2](http://arxiv.org/abs/2512.17541v2)
-- **说明**: Project page: https://fangzhou2000.github.io/projects/fleg
-- **英文摘要**: We present FLEG, a feed-forward network that reconstructs language-embedded 3D Gaussians from arbitrary views. Previous feed-forward language-embedded Gaussian reconstruction methods are restricted to a fixed number of input views and typically attach a language-aligned semantic embedding to each Gaussian, resulting in impractical input settings and semantic redundancy. In contrast, we introduce a geometry-semantic dual-branch distillation framework that enables flexible input from arbitrary multi-view images without camera parameters. We also propose a novel-view-based distillation strategy during training that mitigates overfitting to input views. In addition, we observe that semantic representations are significantly sparser than geometric ones, and per-Gaussian language embedding is unnecessary. To exploit this sparsity, we design a decoupled language embedding strategy that represents language information with a sparse set of semantic Gaussians, rather than attaching embeddings to every Gaussian. Compared with dense pixel-aligned per-Gaussian embedding schemes, our method uses only 5\% of the language embeddings while maintaining comparable semantic fidelity, effectively reducing storage costs. Extensive experiments demonstrate that FLEG outperforms state-of-the-art feed-forward reconstruction and language-embedded Gaussian methods in both reconstruction quality and language-aligned semantic representation. Project page: https://fangzhou2000.github.io/projects/fleg.
-
----
-
-## 7. HGS: Hybrid Gaussian Splatting with Static-Dynamic Decomposition for Compact Dynamic View Synthesis
+## 6. HGS: Hybrid Gaussian Splatting with Static-Dynamic Decomposition for Compact Dynamic View Synthesis
 
 - **作者**: Kaizhe Zhang, Yijie Zhou, Weizhan Zhang et al.
 - **发布时间**: 2025-12-16
@@ -72,7 +62,7 @@
 
 ---
 
-## 8. Moment-Based 3D Gaussian Splatting: Resolving Volumetric Occlusion with Order-Independent Transmittance
+## 7. Moment-Based 3D Gaussian Splatting: Resolving Volumetric Occlusion with Order-Independent Transmittance
 
 - **作者**: Jan U. Müller, Robin Tim Landsgesell, Leif Van Holland, Patrick Stotko, Reinhard Klein
 - **发布时间**: 2025-12-12
@@ -81,7 +71,7 @@
 
 ---
 
-## 9. YOPO-Nav: Visual Navigation using 3DGS Graphs from One-Pass Videos
+## 8. YOPO-Nav: Visual Navigation using 3DGS Graphs from One-Pass Videos
 
 - **作者**: Ryan Meegan, Adam D'Souza, Bryan Bo Cao, Shubham Jain, Kristin Dana
 - **发布时间**: 2025-12-10
@@ -90,7 +80,7 @@
 
 ---
 
-## 10. SUCCESS-GS: Survey of Compactness and Compression for Efficient Static and Dynamic Gaussian Splatting
+## 9. SUCCESS-GS: Survey of Compactness and Compression for Efficient Static and Dynamic Gaussian Splatting
 
 - **作者**: Seokhyun Youn, Soohyun Lee, Geonho Kim et al.
 - **发布时间**: 2025-12-08
@@ -100,7 +90,7 @@
 
 ---
 
-## 11. RAVE: Rate-Adaptive Visual Encoding for 3D Gaussian Splatting
+## 10. RAVE: Rate-Adaptive Visual Encoding for 3D Gaussian Splatting
 
 - **作者**: Hoang-Nhat Tran, Francesco Di Sario, Gabriele Spadaro, Giuseppe Valenzise, Enzo Tartaglione
 - **发布时间**: 2025-12-07
@@ -110,7 +100,7 @@
 
 ---
 
-## 12. SplatPainter: Interactive Authoring of 3D Gaussians from 2D Edits via Test-Time Training
+## 11. SplatPainter: Interactive Authoring of 3D Gaussians from 2D Edits via Test-Time Training
 
 - **作者**: Yang Zheng, Hao Tan, Kai Zhang et al.
 - **发布时间**: 2025-12-05
@@ -120,7 +110,7 @@
 
 ---
 
-## 13. TagSplat: Topology-Aware Gaussian Splatting for Dynamic Mesh Modeling and Tracking
+## 12. TagSplat: Topology-Aware Gaussian Splatting for Dynamic Mesh Modeling and Tracking
 
 - **作者**: Hanzhi Guo, Dongdong Weng, Mo Su et al.
 - **发布时间**: 2025-12-01
@@ -129,7 +119,7 @@
 
 ---
 
-## 14. Binary-Gaussian: Compact and Progressive Representation for 3D Gaussian Segmentation
+## 13. Binary-Gaussian: Compact and Progressive Representation for 3D Gaussian Segmentation
 
 - **作者**: An Yang, Chenyu Liu, Jun Du et al.
 - **发布时间**: 2025-11-30
@@ -138,7 +128,7 @@
 
 ---
 
-## 15. Feed-Forward 3D Gaussian Splatting Compression with Long-Context Modeling
+## 14. Feed-Forward 3D Gaussian Splatting Compression with Long-Context Modeling
 
 - **作者**: Zhening Liu, Rui Song, Yushi Huang et al.
 - **发布时间**: 2025-11-30
@@ -147,7 +137,7 @@
 
 ---
 
-## 16. Smol-GS: Compact Representations for Abstract 3D Gaussian Splatting
+## 15. Smol-GS: Compact Representations for Abstract 3D Gaussian Splatting
 
 - **作者**: Haishan Wang, Mohammad Hassan Vali, Arno Solin
 - **发布时间**: 2025-11-30
@@ -156,7 +146,7 @@
 
 ---
 
-## 17. TGSFormer: Scalable Temporal Gaussian Splatting for Embodied Semantic Scene Completion
+## 16. TGSFormer: Scalable Temporal Gaussian Splatting for Embodied Semantic Scene Completion
 
 - **作者**: Rui Qian, Haozhi Cao, Tianchen Deng et al.
 - **发布时间**: 2025-11-29
@@ -166,7 +156,7 @@
 
 ---
 
-## 18. GSpaRC: Gaussian Splatting for Real-time Reconstruction of RF Channels
+## 17. GSpaRC: Gaussian Splatting for Real-time Reconstruction of RF Channels
 
 - **作者**: Bhavya Sai Nukapotula, Rishabh Tripathi, Seth Pregler et al.
 - **发布时间**: 2025-11-27
@@ -176,7 +166,7 @@
 
 ---
 
-## 19. NVGS: Neural Visibility for Occlusion Culling in 3D Gaussian Splatting
+## 18. NVGS: Neural Visibility for Occlusion Culling in 3D Gaussian Splatting
 
 - **作者**: Brent Zoomers, Florian Hahlbohm, Joni Vanherck et al.
 - **发布时间**: 2025-11-24
@@ -186,7 +176,7 @@
 
 ---
 
-## 20. SegSplat: Feed-forward Gaussian Splatting and Open-Set Semantic Segmentation
+## 19. SegSplat: Feed-forward Gaussian Splatting and Open-Set Semantic Segmentation
 
 - **作者**: Peter Siegel, Federico Tombari, Marc Pollefeys, Daniel Barath
 - **发布时间**: 2025-11-23
@@ -195,7 +185,7 @@
 
 ---
 
-## 21. CUS-GS: A Compact Unified Structured Gaussian Splatting Framework for Multimodal Scene Representation
+## 20. CUS-GS: A Compact Unified Structured Gaussian Splatting Framework for Multimodal Scene Representation
 
 - **作者**: Yuhang Ming, Chenxin Fang, Xingyuan Yu et al.
 - **发布时间**: 2025-11-22
@@ -205,7 +195,7 @@
 
 ---
 
-## 22. Gradient-Driven Natural Selection for Compact 3D Gaussian Splatting
+## 21. Gradient-Driven Natural Selection for Compact 3D Gaussian Splatting
 
 - **作者**: Xiaobin Deng, Qiuli Yu, Changyu Diao, Min Li, Duanqing Xu
 - **发布时间**: 2025-11-21
@@ -214,7 +204,7 @@
 
 ---
 
-## 23. SymGS : Leveraging Local Symmetries for 3D Gaussian Splatting Compression
+## 22. SymGS : Leveraging Local Symmetries for 3D Gaussian Splatting Compression
 
 - **作者**: Keshav Gupta, Akshat Sanghvi, Shreyas Reddy Palley et al.
 - **发布时间**: 2025-11-17
@@ -224,7 +214,7 @@
 
 ---
 
-## 24. GFix: Perceptually Enhanced Gaussian Splatting Video Compression
+## 23. GFix: Perceptually Enhanced Gaussian Splatting Video Compression
 
 - **作者**: Siyue Teng, Ge Gao, Duolikun Danier et al.
 - **发布时间**: 2025-11-10
@@ -233,7 +223,7 @@
 
 ---
 
-## 25. FastGS: Training 3D Gaussian Splatting in 100 Seconds
+## 24. FastGS: Training 3D Gaussian Splatting in 100 Seconds
 
 - **作者**: Shiwei Ren, Tianci Wen, Yongchun Fang, Biao Lu
 - **发布时间**: 2025-11-06
@@ -243,7 +233,7 @@
 
 ---
 
-## 26. Gen-LangSplat: Generalized Language Gaussian Splatting with Pre-Trained Feature Compression
+## 25. Gen-LangSplat: Generalized Language Gaussian Splatting with Pre-Trained Feature Compression
 
 - **作者**: Pranav Saxena
 - **发布时间**: 2025-10-27
@@ -252,7 +242,7 @@
 
 ---
 
-## 27. Region-Adaptive Learned Hierarchical Encoding for 3D Gaussian Splatting Data
+## 26. Region-Adaptive Learned Hierarchical Encoding for 3D Gaussian Splatting Data
 
 - **作者**: Shashank N. Sridhara, Birendra Kathariya, Fangjun Pu et al.
 - **发布时间**: 2025-10-26
@@ -262,7 +252,7 @@
 
 ---
 
-## 28. PAGS: Priority-Adaptive Gaussian Splatting for Dynamic Driving Scenes
+## 27. PAGS: Priority-Adaptive Gaussian Splatting for Dynamic Driving Scenes
 
 - **作者**: Ying A, Wenzhang Sun, Chang Zeng et al.
 - **发布时间**: 2025-10-14
@@ -271,7 +261,7 @@
 
 ---
 
-## 29. UniGS: Unified Geometry-Aware Gaussian Splatting for Multimodal Rendering
+## 28. UniGS: Unified Geometry-Aware Gaussian Splatting for Multimodal Rendering
 
 - **作者**: Yusen Xie, Zhenmin Huang, Jianhao Jiao, Dimitrios Kanoulas, Jun Ma
 - **发布时间**: 2025-10-14
@@ -280,7 +270,7 @@
 
 ---
 
-## 30. Towards Efficient 3D Gaussian Human Avatar Compression: A Prior-Guided Framework
+## 29. Towards Efficient 3D Gaussian Human Avatar Compression: A Prior-Guided Framework
 
 - **作者**: Shanzhi Yin, Bolin Chen, Xinju Wu et al.
 - **发布时间**: 2025-10-12
@@ -290,7 +280,7 @@
 
 ---
 
-## 31. Opacity-Gradient Driven Density Control for Compact and Efficient Few-Shot 3D Gaussian Splatting
+## 30. Opacity-Gradient Driven Density Control for Compact and Efficient Few-Shot 3D Gaussian Splatting
 
 - **作者**: Abdelrhman Elrawy, Emad A. Mohammed
 - **发布时间**: 2025-10-11
@@ -299,7 +289,7 @@
 
 ---
 
-## 32. P-4DGS: Predictive 4D Gaussian Splatting with 90$\times$ Compression
+## 31. P-4DGS: Predictive 4D Gaussian Splatting with 90$\times$ Compression
 
 - **作者**: Henan Wang, Hanxin Zhu, Xinliang Gong et al.
 - **发布时间**: 2025-10-11
@@ -308,7 +298,7 @@
 
 ---
 
-## 33. VG-Mapping: Variation-aware Density Control for Online 3D Gaussian Mapping in Semi-static Scenes
+## 32. VG-Mapping: Variation-aware Density Control for Online 3D Gaussian Mapping in Semi-static Scenes
 
 - **作者**: Yicheng He, Jingwen Yu, Guangcheng Chen, Hong Zhang
 - **发布时间**: 2025-10-11
@@ -318,7 +308,7 @@
 
 ---
 
-## 34. PrismGS: Physically-Grounded Anti-Aliasing for High-Fidelity Large-Scale 3D Gaussian Splatting
+## 33. PrismGS: Physically-Grounded Anti-Aliasing for High-Fidelity Large-Scale 3D Gaussian Splatting
 
 - **作者**: Houqiang Zhong, Zhenglong Wu, Sihua Fu et al.
 - **发布时间**: 2025-10-09
@@ -327,7 +317,7 @@
 
 ---
 
-## 35. RTGS: Real-Time 3D Gaussian Splatting SLAM via Multi-Level Redundancy Reduction
+## 34. RTGS: Real-Time 3D Gaussian Splatting SLAM via Multi-Level Redundancy Reduction
 
 - **作者**: Leshu Li, Jiayin Qin, Jie Peng et al.
 - **发布时间**: 2025-10-08
@@ -338,7 +328,7 @@
 
 ---
 
-## 36. ArchitectHead: Continuous Level of Detail Control for 3D Gaussian Head Avatars
+## 35. ArchitectHead: Continuous Level of Detail Control for 3D Gaussian Head Avatars
 
 - **作者**: Peizhi Yan, Rabab Ward, Qiang Tang, Shan Du
 - **发布时间**: 2025-10-07
@@ -347,17 +337,17 @@
 
 ---
 
-## 37. Optimized Minimal 4D Gaussian Splatting
+## 36. Optimized Minimal 4D Gaussian Splatting for Efficient Dynamic Scene Representation
 
 - **作者**: Minseo Lee, Byeonghyeon Lee, Lucas Yunkyu Lee et al.
 - **发布时间**: 2025-10-04
-- **arXiv链接**: [arXiv:2510.03857v1](http://arxiv.org/abs/2510.03857v1)
-- **说明**: 17 pages, 8 figures
-- **英文摘要**: 4D Gaussian Splatting has emerged as a new paradigm for dynamic scene representation, enabling real-time rendering of scenes with complex motions. However, it faces a major challenge of storage overhead, as millions of Gaussians are required for high-fidelity reconstruction. While several studies have attempted to alleviate this memory burden, they still face limitations in compression ratio or visual quality. In this work, we present OMG4 (Optimized Minimal 4D Gaussian Splatting), a framework that constructs a compact set of salient Gaussians capable of faithfully representing 4D Gaussian models. Our method progressively prunes Gaussians in three stages: (1) Gaussian Sampling to identify primitives critical to reconstruction fidelity, (2) Gaussian Pruning to remove redundancies, and (3) Gaussian Merging to fuse primitives with similar characteristics. In addition, we integrate implicit appearance compression and generalize Sub-Vector Quantization (SVQ) to 4D representations, further reducing storage while preserving quality. Extensive experiments on standard benchmark datasets demonstrate that OMG4 significantly outperforms recent state-of-the-art methods, reducing model sizes by over 60% while maintaining reconstruction quality. These results position OMG4 as a significant step forward in compact 4D scene representation, opening new possibilities for a wide range of applications. Our source code is available at https://minshirley.github.io/OMG4/.
+- **arXiv链接**: [arXiv:2510.03857v2](http://arxiv.org/abs/2510.03857v2)
+- **说明**: 23 pages, 10 figures
+- **英文摘要**: 4D Gaussian Splatting has emerged as a new paradigm for dynamic scene representation, enabling real-time rendering of scenes with complex motions. However, it faces a major challenge of storage overhead, as millions of Gaussians are required for high-fidelity reconstruction. Compressing explicit 4D Gaussians is challenging because they exhibit heterogeneous redundancy across static and dynamic regions, and their temporal attributes make direct quantization unstable. In this work, we present OMG4 (Optimized Minimal 4D Gaussian Splatting), a framework that constructs a compact set of salient Gaussians capable of faithfully representing 4D Gaussian models. Our method progressively reduces Gaussians in three stages: (1) Gaussian Sampling to identify primitives critical to reconstruction fidelity, (2) Gaussian Pruning to remove redundancies, and (3) Gaussian Merging to fuse primitives with similar characteristics. In addition, we integrate implicit appearance compression and extend Sub-Vector Quantization (SVQ) to 4D representations with a staged quantization scheme, further reducing storage while preserving quality. Extensive experiments on standard benchmark datasets demonstrate that OMG4 achieves a favorable rate-distortion trade-off over recent state-of-the-art methods, reducing model sizes by over 60% while maintaining reconstruction quality. These results demonstrate the effectiveness of OMG4 as a practical framework for compact and high-fidelity 4D scene representation. Our...
 
 ---
 
-## 38. GS-Share: Enabling High-fidelity Map Sharing with Incremental Gaussian Splatting
+## 37. GS-Share: Enabling High-fidelity Map Sharing with Incremental Gaussian Splatting
 
 - **作者**: Xinran Zhang, Hanqi Zhu, Yifan Duan, Yanyong Zhang
 - **发布时间**: 2025-10-03
@@ -367,7 +357,7 @@
 
 ---
 
-## 39. From Tokens to Nodes: Semantic-Guided Motion Control for Dynamic 3D Gaussian Splatting
+## 38. From Tokens to Nodes: Semantic-Guided Motion Control for Dynamic 3D Gaussian Splatting
 
 - **作者**: Jianing Chen, Zehao Li, Yujun Cai et al.
 - **发布时间**: 2025-10-03
@@ -376,7 +366,7 @@
 
 ---
 
-## 40. Parameterizing Dataset Distillation via Gaussian Splatting
+## 39. Parameterizing Dataset Distillation via Gaussian Splatting
 
 - **作者**: Chenyang Jiang, Zhengcen Li, Hang Zhao et al.
 - **发布时间**: 2025-09-30
@@ -387,7 +377,7 @@
 
 ---
 
-## 41. GEM: 3D Gaussian Splatting for Efficient and Accurate Cryo-EM Reconstruction
+## 40. GEM: 3D Gaussian Splatting for Efficient and Accurate Cryo-EM Reconstruction
 
 - **作者**: Huaizhi Qu, Xiao Wang, Gengwei Zhang, Jie Peng, Tianlong Chen
 - **发布时间**: 2025-09-29
@@ -397,7 +387,7 @@
 
 ---
 
-## 42. ExGS: Extreme 3D Gaussian Compression with Diffusion Priors
+## 41. ExGS: Extreme 3D Gaussian Compression with Diffusion Priors
 
 - **作者**: Jiaqi Chen, Xinhao Ji, Yuanyuan Gao et al.
 - **发布时间**: 2025-09-29
@@ -407,7 +397,7 @@
 
 ---
 
-## 43. Proxy-GS: Unified Occlusion Priors for Training and Inference in Structured 3D Gaussian Splatting
+## 42. Proxy-GS: Unified Occlusion Priors for Training and Inference in Structured 3D Gaussian Splatting
 
 - **作者**: Yuanyuan Gao, Yuning Gong, Yifei Liu et al.
 - **发布时间**: 2025-09-29
@@ -417,7 +407,7 @@
 
 ---
 
-## 44. OMeGa: Joint Optimization of Explicit Meshes and Gaussian Splats for Robust Scene-Level Surface Reconstruction
+## 43. OMeGa: Joint Optimization of Explicit Meshes and Gaussian Splats for Robust Scene-Level Surface Reconstruction
 
 - **作者**: Yuhang Cao, Haojun Yan, Danya Yao
 - **发布时间**: 2025-09-29
@@ -427,7 +417,7 @@
 
 ---
 
-## 45. GaussianVision: Vision-Language Alignment from Compressed Image Representations using 2D Gaussian Splatting
+## 44. GaussianVision: Vision-Language Alignment from Compressed Image Representations using 2D Gaussian Splatting
 
 - **作者**: Yasmine Omri, Connor Ding, Tsachy Weissman, Thierry Tambe
 - **发布时间**: 2025-09-26
@@ -436,7 +426,7 @@
 
 ---
 
-## 46. Gaussian splatting holography
+## 45. Gaussian splatting holography
 
 - **作者**: Shuhe Zhang, Liangcai Cao
 - **发布时间**: 2025-09-25
@@ -445,7 +435,7 @@
 
 ---
 
-## 47. Neural-MMGS: Multi-modal Neural Gaussian Splats for Large-Scale Scene Reconstruction
+## 46. Neural-MMGS: Multi-modal Neural Gaussian Splats for Large-Scale Scene Reconstruction
 
 - **作者**: Sitian Shen, Georgi Pramatarov, Yifu Tao, Daniele De Martini
 - **发布时间**: 2025-09-22
@@ -454,7 +444,7 @@
 
 ---
 
-## 48. Improving 3D Gaussian Splatting Compression by Scene-Adaptive Lattice Vector Quantization
+## 47. Improving 3D Gaussian Splatting Compression by Scene-Adaptive Lattice Vector Quantization
 
 - **作者**: Hao Xu, Xiaolin Wu, Xi Zhang
 - **发布时间**: 2025-09-16
@@ -464,7 +454,7 @@
 
 ---
 
-## 49. 3D Gaussian Modeling and Ray Marching of OpenVDB datasets for Scientific Visualization
+## 48. 3D Gaussian Modeling and Ray Marching of OpenVDB datasets for Scientific Visualization
 
 - **作者**: Isha Sharma, Dieter Schmalstieg
 - **发布时间**: 2025-09-14
@@ -473,7 +463,7 @@
 
 ---
 
-## 50. ROSGS: Relightable Outdoor Scenes With Gaussian Splatting
+## 49. ROSGS: Relightable Outdoor Scenes With Gaussian Splatting
 
 - **作者**: Lianjun Liao, Chunhui Zhang, Tong Wu et al.
 - **发布时间**: 2025-09-14
@@ -482,7 +472,7 @@
 
 ---
 
-## 51. SVR-GS: Spatially Variant Regularization for Probabilistic Masks in 3D Gaussian Splatting
+## 50. SVR-GS: Spatially Variant Regularization for Probabilistic Masks in 3D Gaussian Splatting
 
 - **作者**: Ashkan Taghipour, Vahid Naghshin, Benjamin Southwell et al.
 - **发布时间**: 2025-09-14
@@ -491,7 +481,7 @@
 
 ---
 
-## 52. ContraGS: Codebook-Condensed and Trainable Gaussian Splatting for Fast, Memory-Efficient Reconstruction
+## 51. ContraGS: Codebook-Condensed and Trainable Gaussian Splatting for Fast, Memory-Efficient Reconstruction
 
 - **作者**: Sankeerth Durvasula, Sharanshangar Muhunthan, Zain Moustafa et al.
 - **发布时间**: 2025-09-03
@@ -500,7 +490,7 @@
 
 ---
 
-## 53. Efficient Geometry Compression and Communication for 3D Gaussian Splatting Point Clouds
+## 52. Efficient Geometry Compression and Communication for 3D Gaussian Splatting Point Clouds
 
 - **作者**: Liang Xie, Yanting Li, Luyang Tang, Wei Gao
 - **发布时间**: 2025-09-02
@@ -510,7 +500,7 @@
 
 ---
 
-## 54. Image-Conditioned 3D Gaussian Splat Quantization
+## 53. Image-Conditioned 3D Gaussian Splat Quantization
 
 - **作者**: Xinshuang Liu, Runfa Blark Li, Keito Suzuki, Truong Nguyen
 - **发布时间**: 2025-08-21
@@ -519,7 +509,7 @@
 
 ---
 
-## 55. GeMS: Efficient Gaussian Splatting for Extreme Motion Blur
+## 54. GeMS: Efficient Gaussian Splatting for Extreme Motion Blur
 
 - **作者**: Gopi Raju Matta, Trisha Reddypalli, Vemunuri Divya Madhuri, Kaushik Mitra
 - **发布时间**: 2025-08-20
@@ -528,7 +518,7 @@
 
 ---
 
-## 56. IGFuse: Interactive 3D Gaussian Scene Reconstruction via Multi-Scans Fusion
+## 55. IGFuse: Interactive 3D Gaussian Scene Reconstruction via Multi-Scans Fusion
 
 - **作者**: Wenhao Hu, Zesheng Li, Haonan Zhou et al.
 - **发布时间**: 2025-08-18
@@ -538,7 +528,7 @@
 
 ---
 
-## 57. Improving Densification in 3D Gaussian Splatting for High-Fidelity Rendering
+## 56. Improving Densification in 3D Gaussian Splatting for High-Fidelity Rendering
 
 - **作者**: Xiaobin Deng, Changyu Diao, Min Li, Ruohan Yu, Duanqing Xu
 - **发布时间**: 2025-08-17
@@ -548,7 +538,7 @@
 
 ---
 
-## 58. EntropyGS: An Efficient Entropy Coding on 3D Gaussian Splatting
+## 57. EntropyGS: An Efficient Entropy Coding on 3D Gaussian Splatting
 
 - **作者**: Yuning Huang, Jiahao Pang, Fengqing Zhu, Dong Tian
 - **发布时间**: 2025-08-13
@@ -557,7 +547,7 @@
 
 ---
 
-## 59. Gradient-Direction-Aware Density Control for 3D Gaussian Splatting
+## 58. Gradient-Direction-Aware Density Control for 3D Gaussian Splatting
 
 - **作者**: Zheng Zhou, Yu-Jie Xiong, Jia-Chen Zhang et al.
 - **发布时间**: 2025-08-12
@@ -566,7 +556,7 @@
 
 ---
 
-## 60. 3DGS-VBench: A Comprehensive Video Quality Evaluation Benchmark for 3DGS Compression
+## 59. 3DGS-VBench: A Comprehensive Video Quality Evaluation Benchmark for 3DGS Compression
 
 - **作者**: Yuke Xing, William Gordon, Qi Yang et al.
 - **发布时间**: 2025-08-09
@@ -576,7 +566,7 @@
 
 ---
 
-## 61. UW-3DGS: Underwater 3D Reconstruction with Physics-Aware Gaussian Splatting
+## 60. UW-3DGS: Underwater 3D Reconstruction with Physics-Aware Gaussian Splatting
 
 - **作者**: Wenpeng Xing, Jie Chen, Zaifeng Yang et al.
 - **发布时间**: 2025-08-08
@@ -585,7 +575,7 @@
 
 ---
 
-## 62. Refining Gaussian Splatting: A Volumetric Densification Approach
+## 61. Refining Gaussian Splatting: A Volumetric Densification Approach
 
 - **作者**: Mohamed Abdul Gafoor, Marius Preda, Titus Zaharia
 - **发布时间**: 2025-08-07
@@ -594,7 +584,7 @@
 
 ---
 
-## 63. Perceive-Sample-Compress: Towards Real-Time 3D Gaussian Splatting
+## 62. Perceive-Sample-Compress: Towards Real-Time 3D Gaussian Splatting
 
 - **作者**: Zijian Wang, Beizhen Zhao, Hao Wang
 - **发布时间**: 2025-08-07
@@ -603,7 +593,7 @@
 
 ---
 
-## 64. SA-3DGS: A Self-Adaptive Compression Method for 3D Gaussian Splatting
+## 63. SA-3DGS: A Self-Adaptive Compression Method for 3D Gaussian Splatting
 
 - **作者**: Liheng Zhang, Weihao Yu, Zubo Lu, Haozhi Gu, Jin Huang
 - **发布时间**: 2025-08-05
@@ -613,7 +603,7 @@
 
 ---
 
-## 65. AG$^2$aussian: Anchor-Graph Structured Gaussian Splatting for Instance-Level 3D Scene Understanding and Editing
+## 64. AG$^2$aussian: Anchor-Graph Structured Gaussian Splatting for Instance-Level 3D Scene Understanding and Editing
 
 - **作者**: Zhaonan Wang, Manyi Li, Changhe Tu
 - **发布时间**: 2025-08-03
@@ -622,7 +612,7 @@
 
 ---
 
-## 66. Robust and Efficient 3D Gaussian Splatting for Urban Scene Reconstruction
+## 65. Robust and Efficient 3D Gaussian Splatting for Urban Scene Reconstruction
 
 - **作者**: Zhensheng Yuan, Haozhi Huang, Zhen Xiong, Di Wang, Guanghua Yang
 - **发布时间**: 2025-07-30
@@ -631,7 +621,7 @@
 
 ---
 
-## 67. GaRe: Relightable 3D Gaussian Splatting for Outdoor Scenes from Unconstrained Photo Collections
+## 66. GaRe: Relightable 3D Gaussian Splatting for Outdoor Scenes from Unconstrained Photo Collections
 
 - **作者**: Haiyang Bai, Jiaqi Zhu, Songru Jiang et al.
 - **发布时间**: 2025-07-28
@@ -640,7 +630,7 @@
 
 ---
 
-## 68. Decomposing Densification in Gaussian Splatting for Faster 3D Scene Reconstruction
+## 67. Decomposing Densification in Gaussian Splatting for Faster 3D Scene Reconstruction
 
 - **作者**: Binxiao Huang, Zhengwu Liu, Ngai Wong
 - **发布时间**: 2025-07-27
@@ -649,7 +639,7 @@
 
 ---
 
-## 69. Taking Language Embedded 3D Gaussian Splatting into the Wild
+## 68. Taking Language Embedded 3D Gaussian Splatting into the Wild
 
 - **作者**: Yuze Wang, Yue Qi
 - **发布时间**: 2025-07-26
@@ -659,7 +649,7 @@
 
 ---
 
-## 70. LongSplat: Online Generalizable 3D Gaussian Splatting from Long Sequence Images
+## 69. LongSplat: Online Generalizable 3D Gaussian Splatting from Long Sequence Images
 
 - **作者**: Guichen Huang, Ruoyu Wang, Xiangjun Gao et al.
 - **发布时间**: 2025-07-22
@@ -668,7 +658,7 @@
 
 ---
 
-## 71. GCC: A 3DGS Inference Architecture with Gaussian-Wise and Cross-Stage Conditional Processing
+## 70. GCC: A 3DGS Inference Architecture with Gaussian-Wise and Cross-Stage Conditional Processing
 
 - **作者**: Minnan Pei, Gang Li, Junwen Si et al.
 - **发布时间**: 2025-07-21
@@ -678,7 +668,7 @@
 
 ---
 
-## 72. Adaptive 3D Gaussian Splatting Video Streaming
+## 71. Adaptive 3D Gaussian Splatting Video Streaming
 
 - **作者**: Han Gong, Qiyue Li, Zhi Liu et al.
 - **发布时间**: 2025-07-19
@@ -687,7 +677,7 @@
 
 ---
 
-## 73. A Mixed-Primitive-based Gaussian Splatting Method for Surface Reconstruction
+## 72. A Mixed-Primitive-based Gaussian Splatting Method for Surface Reconstruction
 
 - **作者**: Haoxuan Qu, Yujun Cai, Hossein Rahmani et al.
 - **发布时间**: 2025-07-15
@@ -696,7 +686,7 @@
 
 ---
 
-## 74. SD-GS: Structured Deformable 3D Gaussians for Efficient Dynamic Scene Reconstruction
+## 73. SD-GS: Structured Deformable 3D Gaussians for Efficient Dynamic Scene Reconstruction
 
 - **作者**: Wei Yao, Shuzhao Xie, Letian Li et al.
 - **发布时间**: 2025-07-10
@@ -705,7 +695,7 @@
 
 ---
 
-## 75. D-FCGS: Feedforward Compression of Dynamic Gaussian Splatting for Free-Viewpoint Videos
+## 74. D-FCGS: Feedforward Compression of Dynamic Gaussian Splatting for Free-Viewpoint Videos
 
 - **作者**: Wenkang Zhang, Yan Zhao, Qiang Wang et al.
 - **发布时间**: 2025-07-08
@@ -715,7 +705,7 @@
 
 ---
 
-## 76. GaussianVLM: Scene-centric 3D Vision-Language Models using Language-aligned Gaussian Splats for Embodied Reasoning and Beyond
+## 75. GaussianVLM: Scene-centric 3D Vision-Language Models using Language-aligned Gaussian Splats for Embodied Reasoning and Beyond
 
 - **作者**: Anna-Maria Halacheva, Jan-Nico Zaech, Xi Wang, Danda Pani Paudel, Luc Van Gool
 - **发布时间**: 2025-07-01
@@ -724,7 +714,7 @@
 
 ---
 
-## 77. LOD-GS: Level-of-Detail-Sensitive 3D Gaussian Splatting for Detail Conserved Anti-Aliasing
+## 76. LOD-GS: Level-of-Detail-Sensitive 3D Gaussian Splatting for Detail Conserved Anti-Aliasing
 
 - **作者**: Zhenya Yang, Bingchen Gong, Kai Chen
 - **发布时间**: 2025-07-01
@@ -733,7 +723,7 @@
 
 ---
 
-## 78. Confident Splatting: Confidence-Based Compression of 3D Gaussian Splatting via Learnable Beta Distributions
+## 77. Confident Splatting: Confidence-Based Compression of 3D Gaussian Splatting via Learnable Beta Distributions
 
 - **作者**: AmirHossein Naghi Razlighi, Elaheh Badali Golezani, Shohreh Kasaei
 - **发布时间**: 2025-06-28
@@ -743,7 +733,7 @@
 
 ---
 
-## 79. Part Segmentation and Motion Estimation for Articulated Objects with Dynamic 3D Gaussians
+## 78. Part Segmentation and Motion Estimation for Articulated Objects with Dynamic 3D Gaussians
 
 - **作者**: Jun-Jee Chao, Qingyuan Jiang, Volkan Isler
 - **发布时间**: 2025-06-28
@@ -752,7 +742,7 @@
 
 ---
 
-## 80. 3DGS-IEval-15K: A Large-scale Image Quality Evaluation Database for 3D Gaussian-Splatting
+## 79. 3DGS-IEval-15K: A Large-scale Image Quality Evaluation Database for 3D Gaussian-Splatting
 
 - **作者**: Yuke Xing, Jiarui Wang, Peizhi Niu et al.
 - **发布时间**: 2025-06-17
@@ -762,7 +752,7 @@
 
 ---
 
-## 81. HRGS: Hierarchical Gaussian Splatting for Memory-Efficient High-Resolution 3D Reconstruction
+## 80. HRGS: Hierarchical Gaussian Splatting for Memory-Efficient High-Resolution 3D Reconstruction
 
 - **作者**: Changbai Li, Haodong Zhu, Hanlin Chen et al.
 - **发布时间**: 2025-06-17
@@ -771,7 +761,7 @@
 
 ---
 
-## 82. Rasterizing Wireless Radiance Field via Deformable 2D Gaussian Splatting
+## 81. Rasterizing Wireless Radiance Field via Deformable 2D Gaussian Splatting
 
 - **作者**: Mufan Liu, Cixiao Zhang, Qi Yang et al.
 - **发布时间**: 2025-06-15
@@ -780,7 +770,7 @@
 
 ---
 
-## 83. GraphGSOcc: Semantic-Geometric Graph Transformer with Dynamic-Static Decoupling for 3D Gaussian Splatting-based Occupancy Prediction
+## 82. GraphGSOcc: Semantic-Geometric Graph Transformer with Dynamic-Static Decoupling for 3D Gaussian Splatting-based Occupancy Prediction
 
 - **作者**: Ke Song, Yunhe Wu, Chunchit Siu, Huiyuan Xiong
 - **发布时间**: 2025-06-13
@@ -789,7 +779,7 @@
 
 ---
 
-## 84. DynaSplat: Dynamic-Static Gaussian Splatting with Hierarchical Motion Decomposition for Scene Reconstruction
+## 83. DynaSplat: Dynamic-Static Gaussian Splatting with Hierarchical Motion Decomposition for Scene Reconstruction
 
 - **作者**: Junli Deng, Ping Shi, Qipei Li, Jinyang Guo
 - **发布时间**: 2025-06-11
@@ -798,7 +788,7 @@
 
 ---
 
-## 85. Gaussian Herding across Pens: An Optimal Transport Perspective on Global Gaussian Reduction for 3DGS
+## 84. Gaussian Herding across Pens: An Optimal Transport Perspective on Global Gaussian Reduction for 3DGS
 
 - **作者**: Tao Wang, Mengyu Li, Geduo Zeng, Cheng Meng, Qiong Zhang
 - **发布时间**: 2025-06-11
@@ -809,7 +799,7 @@
 
 ---
 
-## 86. TinySplat: Feedforward Approach for Generating Compact 3D Scene Representation
+## 85. TinySplat: Feedforward Approach for Generating Compact 3D Scene Representation
 
 - **作者**: Zetian Song, Jiaye Fu, Jiaqi Zhang et al.
 - **发布时间**: 2025-06-11
@@ -818,7 +808,7 @@
 
 ---
 
-## 87. SpeeDe3DGS: Speedy Deformable 3D Gaussian Splatting with Temporal Pruning and Motion Grouping
+## 86. SpeeDe3DGS: Speedy Deformable 3D Gaussian Splatting with Temporal Pruning and Motion Grouping
 
 - **作者**: Allen Tu, Haiyang Ying, Alex Hanson et al.
 - **发布时间**: 2025-06-09
@@ -828,7 +818,7 @@
 
 ---
 
-## 88. DSG-World: Learning a 3D Gaussian World Model from Dual State Videos
+## 87. DSG-World: Learning a 3D Gaussian World Model from Dual State Videos
 
 - **作者**: Wenhao Hu, Xuexiang Wen, Xi Li, Gaoang Wang
 - **发布时间**: 2025-06-05
@@ -837,7 +827,7 @@
 
 ---
 
-## 89. Multi-Spectral Gaussian Splatting with Neural Color Representation
+## 88. Multi-Spectral Gaussian Splatting with Neural Color Representation
 
 - **作者**: Lukas Meyer, Josef Grün, Maximilian Weiherer et al.
 - **发布时间**: 2025-06-03
@@ -847,7 +837,7 @@
 
 ---
 
-## 90. GSCodec Studio: A Modular Framework for Gaussian Splat Compression
+## 89. GSCodec Studio: A Modular Framework for Gaussian Splat Compression
 
 - **作者**: Sicheng Li, Chengzhen Wu, Hao Li et al.
 - **发布时间**: 2025-06-02
@@ -858,7 +848,7 @@
 
 ---
 
-## 91. CountingFruit: Language-Guided 3D Fruit Counting with Semantic Gaussian Splatting
+## 90. CountingFruit: Language-Guided 3D Fruit Counting with Semantic Gaussian Splatting
 
 - **作者**: Fengze Li, Yangle Liu, Jieming Ma et al.
 - **发布时间**: 2025-06-01
@@ -867,7 +857,7 @@
 
 ---
 
-## 92. Adaptive Voxelization for Transform coding of 3D Gaussian splatting data
+## 91. Adaptive Voxelization for Transform coding of 3D Gaussian splatting data
 
 - **作者**: Chenjunjie Wang, Shashank N. Sridhara, Eduardo Pavez, Antonio Ortega, Cheng Chang
 - **发布时间**: 2025-05-30
@@ -876,7 +866,7 @@
 
 ---
 
-## 93. TC-GS: A Faster Gaussian Splatting Module Utilizing Tensor Cores
+## 92. TC-GS: A Faster Gaussian Splatting Module Utilizing Tensor Cores
 
 - **作者**: Zimu Liao, Jifeng Ding, Siwei Cui et al.
 - **发布时间**: 2025-05-30
@@ -886,7 +876,7 @@
 
 ---
 
-## 94. Learning Hierarchical Sparse Transform Coding for 3DGS Compression
+## 93. Learning Hierarchical Sparse Transform Coding for 3DGS Compression
 
 - **作者**: Hao Xu, Xiaolin Wu, Xi Zhang
 - **发布时间**: 2025-05-28
@@ -896,7 +886,7 @@
 
 ---
 
-## 95. HaloGS: Loose Coupling of Compact Geometry and Gaussian Splats for 3D Scenes
+## 94. HaloGS: Loose Coupling of Compact Geometry and Gaussian Splats for 3D Scenes
 
 - **作者**: Changjian Jiang, Kerui Ren, Linning Xu et al.
 - **发布时间**: 2025-05-26
@@ -905,7 +895,7 @@
 
 ---
 
-## 96. VPGS-SLAM: Voxel-based Progressive 3D Gaussian SLAM in Large-Scale Scenes
+## 95. VPGS-SLAM: Voxel-based Progressive 3D Gaussian SLAM in Large-Scale Scenes
 
 - **作者**: Tianchen Deng, Wenhua Wu, Junjie He et al.
 - **发布时间**: 2025-05-25
@@ -915,7 +905,7 @@
 
 ---
 
-## 97. SplatCo: Structure-View Collaborative Gaussian Splatting for Detail-Preserving Rendering of Large-Scale Unbounded Scenes
+## 96. SplatCo: Structure-View Collaborative Gaussian Splatting for Detail-Preserving Rendering of Large-Scale Unbounded Scenes
 
 - **作者**: Haihong Xiao, Jianan Zou, Yuxin Zhou, Ying He, Wenxiong Kang
 - **发布时间**: 2025-05-23
@@ -924,7 +914,7 @@
 
 ---
 
-## 98. R3GS: Gaussian Splatting for Robust Reconstruction and Relocalization in Unconstrained Image Collections
+## 97. R3GS: Gaussian Splatting for Robust Reconstruction and Relocalization in Unconstrained Image Collections
 
 - **作者**: Xu yan, Zhaohui Wang, Rong Wei et al.
 - **发布时间**: 2025-05-21
@@ -934,7 +924,7 @@
 
 ---
 
-## 99. A Novel Benchmark and Dataset for Efficient 3D Gaussian Splatting with Gaussian Point Cloud Compression
+## 98. A Novel Benchmark and Dataset for Efficient 3D Gaussian Splatting with Gaussian Point Cloud Compression
 
 - **作者**: Kangli Wang, Shihao Li, Qianxi Yi, Wei Gao
 - **发布时间**: 2025-05-21
@@ -944,7 +934,7 @@
 
 ---
 
-## 100. EA-3DGS: Efficient and Adaptive 3D Gaussians with Highly Enhanced Quality for outdoor scenes
+## 99. EA-3DGS: Efficient and Adaptive 3D Gaussians with Highly Enhanced Quality for outdoor scenes
 
 - **作者**: Jianlin Guo, Haihong Xiao, Wenxiong Kang
 - **发布时间**: 2025-05-16
@@ -953,7 +943,7 @@
 
 ---
 
-## 101. ControlGS: Consistent Structural Compression Control for Deployment-Aware Gaussian Splatting
+## 100. ControlGS: Consistent Structural Compression Control for Deployment-Aware Gaussian Splatting
 
 - **作者**: Fengdi Zhang, Yibao Sun, Hongkun Cao, Ruqi Huang
 - **发布时间**: 2025-05-15
@@ -962,7 +952,7 @@
 
 ---
 
-## 102. Neural Video Compression using 2D Gaussian Splatting
+## 101. Neural Video Compression using 2D Gaussian Splatting
 
 - **作者**: Lakshya Gupta, Imran N. Junejo
 - **发布时间**: 2025-05-14
@@ -972,7 +962,7 @@
 
 ---
 
-## 103. ADC-GS: Anchor-Driven Deformable and Compressed Gaussian Splatting for Dynamic Scene Reconstruction
+## 102. ADC-GS: Anchor-Driven Deformable and Compressed Gaussian Splatting for Dynamic Scene Reconstruction
 
 - **作者**: He Huang, Qi Yang, Mufan Liu, Yiling Xu, Zhu Li
 - **发布时间**: 2025-05-13
@@ -982,7 +972,7 @@
 
 ---
 
-## 104. Virtualized 3D Gaussians: Flexible Cluster-based Level-of-Detail System for Real-Time Rendering of Composed Scenes
+## 103. Virtualized 3D Gaussians: Flexible Cluster-based Level-of-Detail System for Real-Time Rendering of Composed Scenes
 
 - **作者**: Xijie Yang, Linning Xu, Lihan Jiang, Dahua Lin, Bo Dai
 - **发布时间**: 2025-05-10
@@ -992,7 +982,7 @@
 
 ---
 
-## 105. GSsplat: Generalizable Semantic Gaussian Splatting for Novel-view Synthesis in 3D Scenes
+## 104. GSsplat: Generalizable Semantic Gaussian Splatting for Novel-view Synthesis in 3D Scenes
 
 - **作者**: Feng Xiao, Hongbin Xu, Wanlin Liang, Wenxiong Kang
 - **发布时间**: 2025-05-07
@@ -1001,7 +991,7 @@
 
 ---
 
-## 106. 3D Gaussian Splatting Data Compression with Mixture of Priors
+## 105. 3D Gaussian Splatting Data Compression with Mixture of Priors
 
 - **作者**: Lei Liu, Zhenghao Chen, Dong Xu
 - **发布时间**: 2025-05-06
@@ -1010,7 +1000,7 @@
 
 ---
 
-## 107. SignSplat: Rendering Sign Language via Gaussian Splatting
+## 106. SignSplat: Rendering Sign Language via Gaussian Splatting
 
 - **作者**: Maksym Ivashechkin, Oscar Mendez, Richard Bowden
 - **发布时间**: 2025-05-04
@@ -1019,7 +1009,7 @@
 
 ---
 
-## 108. 4DGS-CC: A Contextual Coding Framework for 4D Gaussian Splatting Data Compression
+## 107. 4DGS-CC: A Contextual Coding Framework for 4D Gaussian Splatting Data Compression
 
 - **作者**: Zicong Chen, Zhenghao Chen, Wei Jiang et al.
 - **发布时间**: 2025-04-26
@@ -1028,7 +1018,7 @@
 
 ---
 
-## 109. 3D Gaussian Head Avatars with Expressive Dynamic Appearances by Compact Tensorial Representations
+## 108. 3D Gaussian Head Avatars with Expressive Dynamic Appearances by Compact Tensorial Representations
 
 - **作者**: Yating Wang, Xuan Wang, Ran Yi et al.
 - **发布时间**: 2025-04-21
@@ -1037,7 +1027,7 @@
 
 ---
 
-## 110. Training-Free Hierarchical Scene Understanding for Gaussian Splatting with Superpoint Graphs
+## 109. Training-Free Hierarchical Scene Understanding for Gaussian Splatting with Superpoint Graphs
 
 - **作者**: Shaohui Dai, Yansong Qu, Zheyan Li et al.
 - **发布时间**: 2025-04-17
@@ -1047,7 +1037,7 @@
 
 ---
 
-## 111. CompGS++: Compressed Gaussian Splatting for Static and Dynamic Scene Representation
+## 110. CompGS++: Compressed Gaussian Splatting for Static and Dynamic Scene Representation
 
 - **作者**: Xiangrui Liu, Xinju Wu, Shiqi Wang, Zhu Li, Sam Kwong
 - **发布时间**: 2025-04-17
@@ -1057,7 +1047,7 @@
 
 ---
 
-## 112. Micro-splatting: Multistage Isotropy-informed Covariance Regularization Optimization for High-Fidelity 3D Gaussian Splatting
+## 111. Micro-splatting: Multistage Isotropy-informed Covariance Regularization Optimization for High-Fidelity 3D Gaussian Splatting
 
 - **作者**: Jee Won Lee, Hansol Lim, Sooyeun Yang, Jongseong Brad Choi
 - **发布时间**: 2025-04-08
@@ -1067,7 +1057,7 @@
 
 ---
 
-## 113. L3GS: Layered 3D Gaussian Splats for Efficient 3D Scene Delivery
+## 112. L3GS: Layered 3D Gaussian Splats for Efficient 3D Scene Delivery
 
 - **作者**: Yi-Zhen Tsai, Xuechen Zhang, Zheng Li, Jiasi Chen
 - **发布时间**: 2025-04-07
@@ -1076,7 +1066,7 @@
 
 ---
 
-## 114. 3D Gaussian Particle Approximation of VDB Datasets: A Study for Scientific Visualization
+## 113. 3D Gaussian Particle Approximation of VDB Datasets: A Study for Scientific Visualization
 
 - **作者**: Isha Sharma, Dieter Schmalstieg
 - **发布时间**: 2025-04-07
@@ -1085,7 +1075,7 @@
 
 ---
 
-## 115. Compressing 3D Gaussian Splatting by Noise-Substituted Vector Quantization
+## 114. Compressing 3D Gaussian Splatting by Noise-Substituted Vector Quantization
 
 - **作者**: Haishan Wang, Mohammad Hassan Vali, Arno Solin
 - **发布时间**: 2025-04-03
@@ -1095,7 +1085,7 @@
 
 ---
 
-## 116. NeuralGS: Bridging Neural Fields and 3D Gaussian Splatting for Compact 3D Representations
+## 115. NeuralGS: Bridging Neural Fields and 3D Gaussian Splatting for Compact 3D Representations
 
 - **作者**: Zhenyu Tang, Chaoran Feng, Xinhua Cheng et al.
 - **发布时间**: 2025-03-29
@@ -1105,7 +1095,7 @@
 
 ---
 
-## 117. Audio-Plane: Audio Factorization Plane Gaussian Splatting for Real-Time Talking Head Synthesis
+## 116. Audio-Plane: Audio Factorization Plane Gaussian Splatting for Real-Time Talking Head Synthesis
 
 - **作者**: Shuai Shen, Wanhua Li, Yunpeng Zhang, Yap-Peng Tan, Jiwen Lu
 - **发布时间**: 2025-03-28
@@ -1115,7 +1105,7 @@
 
 ---
 
-## 118. GS-LTS: 3D Gaussian Splatting-Based Adaptive Modeling for Long-Term Service Robots
+## 117. GS-LTS: 3D Gaussian Splatting-Based Adaptive Modeling for Long-Term Service Robots
 
 - **作者**: Bin Fu, Jialin Li, Bin Zhang, Ruiping Wang, Xilin Chen
 - **发布时间**: 2025-03-22
@@ -1124,7 +1114,7 @@
 
 ---
 
-## 119. ProtoGS: Efficient and High-Quality Rendering with 3D Gaussian Prototypes
+## 118. ProtoGS: Efficient and High-Quality Rendering with 3D Gaussian Prototypes
 
 - **作者**: Zhengqing Gao, Dongting Hu, Jia-Wang Bian et al.
 - **发布时间**: 2025-03-21
@@ -1133,7 +1123,7 @@
 
 ---
 
-## 120. Optimized Minimal 3D Gaussian Splatting
+## 119. Optimized Minimal 3D Gaussian Splatting
 
 - **作者**: Joo Chan Lee, Jong Hwan Ko, Eunbyung Park
 - **发布时间**: 2025-03-21
@@ -1143,7 +1133,7 @@
 
 ---
 
-## 121. SAGE: Semantic-Driven Adaptive Gaussian Splatting in Extended Reality
+## 120. SAGE: Semantic-Driven Adaptive Gaussian Splatting in Extended Reality
 
 - **作者**: Chiara Schiavo, Elena Camuffo, Leonardo Badia, Simone Milani
 - **发布时间**: 2025-03-20
@@ -1152,7 +1142,7 @@
 
 ---
 
-## 122. 1000+ FPS 4D Gaussian Splatting for Dynamic Scene Rendering
+## 121. 1000+ FPS 4D Gaussian Splatting for Dynamic Scene Rendering
 
 - **作者**: Yuheng Yuan, Qiuhong Shen, Xingyi Yang, Xinchao Wang
 - **发布时间**: 2025-03-20
@@ -1161,7 +1151,7 @@
 
 ---
 
-## 123. Improving Adaptive Density Control for 3D Gaussian Splatting
+## 122. Improving Adaptive Density Control for 3D Gaussian Splatting
 
 - **作者**: Glenn Grubert, Florian Barthel, Anna Hilsmann, Peter Eisert
 - **发布时间**: 2025-03-18
@@ -1170,7 +1160,7 @@
 
 ---
 
-## 124. Light4GS: Lightweight Compact 4D Gaussian Splatting Generation via Context Model
+## 123. Light4GS: Lightweight Compact 4D Gaussian Splatting Generation via Context Model
 
 - **作者**: Mufan Liu, Qi Yang, He Huang et al.
 - **发布时间**: 2025-03-18
@@ -1179,7 +1169,7 @@
 
 ---
 
-## 125. CAT-3DGS Pro: A New Benchmark for Efficient 3DGS Compression
+## 124. CAT-3DGS Pro: A New Benchmark for Efficient 3DGS Compression
 
 - **作者**: Yu-Ting Zhan, He-bi Yang, Cheng-Yuan Ho, Jui-Chiu Chiang, Wen-Hsiao Peng
 - **发布时间**: 2025-03-17
@@ -1188,7 +1178,7 @@
 
 ---
 
-## 126. CompMarkGS: Robust Watermarking for Compressed 3D Gaussian Splatting
+## 125. CompMarkGS: Robust Watermarking for Compressed 3D Gaussian Splatting
 
 - **作者**: Sumin In, Youngdong Jang, Utae Jeong et al.
 - **发布时间**: 2025-03-17
@@ -1198,7 +1188,7 @@
 
 ---
 
-## 127. PCGS: Progressive Compression of 3D Gaussian Splatting
+## 126. PCGS: Progressive Compression of 3D Gaussian Splatting
 
 - **作者**: Yihang Chen, Mengyao Li, Qianyi Wu et al.
 - **发布时间**: 2025-03-11
@@ -1209,7 +1199,7 @@
 
 ---
 
-## 128. MVGSR: Multi-View Consistency Gaussian Splatting for Robust Surface Reconstruction
+## 127. MVGSR: Multi-View Consistency Gaussian Splatting for Robust Surface Reconstruction
 
 - **作者**: Chenfeng Hou, Qi Xun Yeo, Mengqi Guo et al.
 - **发布时间**: 2025-03-11
@@ -1219,7 +1209,7 @@
 
 ---
 
-## 129. Feature-EndoGaussian: Feature Distilled Gaussian Splatting in Surgical Deformable Scene Reconstruction
+## 128. Feature-EndoGaussian: Feature Distilled Gaussian Splatting in Surgical Deformable Scene Reconstruction
 
 - **作者**: Kai Li, Junhao Wang, William Han, Ding Zhao
 - **发布时间**: 2025-03-08
@@ -1229,7 +1219,7 @@
 
 ---
 
-## 130. Progressively Deformable 2D Gaussian Splatting for Video Representation at Arbitrary Resolutions
+## 129. Progressively Deformable 2D Gaussian Splatting for Video Representation at Arbitrary Resolutions
 
 - **作者**: Mufan Liu, Qi Yang, Miaoran Zhao et al.
 - **发布时间**: 2025-03-07
@@ -1238,7 +1228,7 @@
 
 ---
 
-## 131. EvolvingGS: High-Fidelity Streamable Volumetric Video via Evolving 3D Gaussian Representation
+## 130. EvolvingGS: High-Fidelity Streamable Volumetric Video via Evolving 3D Gaussian Representation
 
 - **作者**: Chao Zhang, Yifeng Zhou, Shuheng Wang et al.
 - **发布时间**: 2025-03-07
@@ -1247,7 +1237,7 @@
 
 ---
 
-## 132. GaussianVideo: Efficient Video Representation and Compression by Gaussian Splatting
+## 131. GaussianVideo: Efficient Video Representation and Compression by Gaussian Splatting
 
 - **作者**: Inseo Lee, Youngyoon Choi, Joonseok Lee
 - **发布时间**: 2025-03-06
@@ -1256,7 +1246,7 @@
 
 ---
 
-## 133. GaussianGraph: 3D Gaussian-based Scene Graph Generation for Open-world Scene Understanding
+## 132. GaussianGraph: 3D Gaussian-based Scene Graph Generation for Open-world Scene Understanding
 
 - **作者**: Xihan Wang, Dianyi Yang, Yu Gao et al.
 - **发布时间**: 2025-03-06
@@ -1265,7 +1255,7 @@
 
 ---
 
-## 134. OpenGS-SLAM: Open-Set Dense Semantic SLAM with 3D Gaussian Splatting for Object-Level Scene Understanding
+## 133. OpenGS-SLAM: Open-Set Dense Semantic SLAM with 3D Gaussian Splatting for Object-Level Scene Understanding
 
 - **作者**: Dianyi Yang, Yu Gao, Xihan Wang et al.
 - **发布时间**: 2025-03-03
@@ -1274,7 +1264,7 @@
 
 ---
 
-## 135. LiteGS: A High-performance Framework to Train 3DGS in Subminutes via System and Algorithm Codesign
+## 134. LiteGS: A High-performance Framework to Train 3DGS in Subminutes via System and Algorithm Codesign
 
 - **作者**: Kaimin Liao, Hua Wang, Zhi Chen, Luchao Wang, Yaohua Tang
 - **发布时间**: 2025-03-03
@@ -1283,7 +1273,7 @@
 
 ---
 
-## 136. Compression in 3D Gaussian Splatting: A Survey of Methods, Trends, and Future Directions
+## 135. Compression in 3D Gaussian Splatting: A Survey of Methods, Trends, and Future Directions
 
 - **作者**: Muhammad Salman Ali, Chaoning Zhang, Marco Cagnazzo et al.
 - **发布时间**: 2025-02-26
@@ -1292,7 +1282,7 @@
 
 ---
 
-## 137. Pointmap Association and Piecewise-Plane Constraint for Consistent and Compact 3D Gaussian Segmentation Field
+## 136. Pointmap Association and Piecewise-Plane Constraint for Consistent and Compact 3D Gaussian Segmentation Field
 
 - **作者**: Wenhao Hu, Wenhao Chai, Shengyu Hao et al.
 - **发布时间**: 2025-02-22
@@ -1301,7 +1291,7 @@
 
 ---
 
-## 138. Hier-SLAM++: Neuro-Symbolic Semantic SLAM with a Hierarchically Categorical Gaussian Splatting
+## 137. Hier-SLAM++: Neuro-Symbolic Semantic SLAM with a Hierarchically Categorical Gaussian Splatting
 
 - **作者**: Boying Li, Vuong Chi Hao, Peter J. Stuckey, Ian Reid, Hamid Rezatofighi
 - **发布时间**: 2025-02-20
@@ -1311,7 +1301,7 @@
 
 ---
 
-## 139. GS-GVINS: A Tightly-integrated GNSS-Visual-Inertial Navigation System Augmented by 3D Gaussian Splatting
+## 138. GS-GVINS: A Tightly-integrated GNSS-Visual-Inertial Navigation System Augmented by 3D Gaussian Splatting
 
 - **作者**: Zelin Zhou, Saurav Uprety, Shichuang Nie, Hongzhou Yang
 - **发布时间**: 2025-02-16
@@ -1320,7 +1310,7 @@
 
 ---
 
-## 140. DenseSplat: Densifying Gaussian Splatting SLAM with Neural Radiance Prior
+## 139. DenseSplat: Densifying Gaussian Splatting SLAM with Neural Radiance Prior
 
 - **作者**: Mingrui Li, Shuhong Liu, Tianchen Deng, Hongyu Wang
 - **发布时间**: 2025-02-13
@@ -1330,7 +1320,7 @@
 
 ---
 
-## 141. PINGS: Gaussian Splatting Meets Distance Fields within a Point-Based Implicit Neural Map
+## 140. PINGS: Gaussian Splatting Meets Distance Fields within a Point-Based Implicit Neural Map
 
 - **作者**: Yue Pan, Xingguang Zhong, Liren Jin et al.
 - **发布时间**: 2025-02-09
@@ -1341,7 +1331,7 @@
 
 ---
 
-## 142. UVGS: Reimagining Unstructured 3D Gaussian Splatting using UV Mapping
+## 141. UVGS: Reimagining Unstructured 3D Gaussian Splatting using UV Mapping
 
 - **作者**: Aashish Rai, Dilin Wang, Mihir Jain et al.
 - **发布时间**: 2025-02-03
@@ -1351,7 +1341,7 @@
 
 ---
 
-## 143. CrowdSplat: Exploring Gaussian Splatting For Crowd Rendering
+## 142. CrowdSplat: Exploring Gaussian Splatting For Crowd Rendering
 
 - **作者**: Xiaohan Sun, Yinghan Xu, John Dingliana, Carol O'Sullivan
 - **发布时间**: 2025-01-29
@@ -1361,7 +1351,7 @@
 
 ---
 
-## 144. GaussianToken: An Effective Image Tokenizer with 2D Gaussian Splatting
+## 143. GaussianToken: An Effective Image Tokenizer with 2D Gaussian Splatting
 
 - **作者**: Jiajun Dong, Chengkun Wang, Wenzhao Zheng et al.
 - **发布时间**: 2025-01-26
@@ -1371,7 +1361,7 @@
 
 ---
 
-## 145. Sketch and Patch: Efficient 3D Gaussian Representation for Man-Made Scenes
+## 144. Sketch and Patch: Efficient 3D Gaussian Representation for Man-Made Scenes
 
 - **作者**: Yuang Shi, Simone Gasparini, Géraldine Morin, Chenggang Yang, Wei Tsang Ooi
 - **发布时间**: 2025-01-22
@@ -1380,7 +1370,7 @@
 
 ---
 
-## 146. GSVC: Efficient Video Representation and Compression Through 2D Gaussian Splatting
+## 145. GSVC: Efficient Video Representation and Compression Through 2D Gaussian Splatting
 
 - **作者**: Longan Wang, Yuang Shi, Wei Tsang Ooi
 - **发布时间**: 2025-01-21
@@ -1390,7 +1380,7 @@
 
 ---
 
-## 147. Object-Centric 2D Gaussian Splatting: Background Removal and Occlusion-Aware Pruning for Compact Object Models
+## 146. Object-Centric 2D Gaussian Splatting: Background Removal and Occlusion-Aware Pruning for Compact Object Models
 
 - **作者**: Marcel Rogge, Didier Stricker
 - **发布时间**: 2025-01-14
@@ -1400,7 +1390,7 @@
 
 ---
 
-## 148. GaussianVideo: Efficient Video Representation via Hierarchical Gaussian Splatting
+## 147. GaussianVideo: Efficient Video Representation via Hierarchical Gaussian Splatting
 
 - **作者**: Andrew Bond, Jui-Hsien Wang, Long Mai, Erkut Erdem, Aykut Erdem
 - **发布时间**: 2025-01-08
@@ -1410,7 +1400,7 @@
 
 ---
 
-## 149. Compression of 3D Gaussian Splatting with Optimized Feature Planes and Standard Video Codecs
+## 148. Compression of 3D Gaussian Splatting with Optimized Feature Planes and Standard Video Codecs
 
 - **作者**: Soonbin Lee, Fangwen Shu, Yago Sanchez, Thomas Schierl, Cornelius Hellge
 - **发布时间**: 2025-01-06
@@ -1419,7 +1409,7 @@
 
 ---
 
-## 150. 4DRGS: 4D Radiative Gaussian Splatting for Efficient 3D Vessel Reconstruction from Sparse-View Dynamic DSA Images
+## 149. 4DRGS: 4D Radiative Gaussian Splatting for Efficient 3D Vessel Reconstruction from Sparse-View Dynamic DSA Images
 
 - **作者**: Zhentao Liu, Ruyi Zha, Huangxuan Zhao, Hongdong Li, Zhiming Cui
 - **发布时间**: 2024-12-17
@@ -1429,7 +1419,7 @@
 
 ---
 
-## 151. CLIP-GS: CLIP-Informed Gaussian Splatting for View-Consistent 3D Indoor Semantic Understanding
+## 150. CLIP-GS: CLIP-Informed Gaussian Splatting for View-Consistent 3D Indoor Semantic Understanding
 
 - **作者**: Guibiao Liao, Jiankun Li, Zhenyu Bao et al.
 - **发布时间**: 2024-04-22
